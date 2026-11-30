@@ -4,7 +4,7 @@
         alias='fita_banco',
         partition_by={
             "field": "updated_at",
-            "data_type": "date",
+            "data_type": "timestamp",
             "granularity": "month",
         },
         tags=["raw", "ergon", "fita_banco", "salarios", "financeiro"],

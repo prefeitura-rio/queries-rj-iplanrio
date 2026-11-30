@@ -8,6 +8,7 @@
 }}
 
 SELECT
+    DISTINCT
     SAFE_CAST(profispront AS STRING) AS id_profissional_prontuario,
     SAFE_CAST(chavepront AS STRING) AS id_prontuario,
     SAFE_CAST(crm AS STRING) AS crm,

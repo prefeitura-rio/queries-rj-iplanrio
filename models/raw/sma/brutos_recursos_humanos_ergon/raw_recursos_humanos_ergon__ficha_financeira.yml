@@ -62,8 +62,8 @@ models:
         description: Código da empresa.
         data_type: string
         quote: true
-      - name: data_particao
-        description: Data da partição dos dados.
-        data_type: date
+      - name: updated_at
+        description: Data e hora da última atualização do registro.
+        data_type: timestamp
 
 

@@ -26,7 +26,7 @@ SELECT
     t.valor,
     t.correcao,
     t.id_empresa,
-    t.data_particao
+    DATE(t.updated_at) AS data_particao
 FROM {{ ref('raw_recursos_humanos_ergon__ficha_financeira') }} AS t
 inner join {{ ref('mart_recursos_humanos_ergon_pgm__vinculo') }} AS v on v.id_funcionario = t.id_funcionario and t.id_vinculo = v.id_vinculo
 

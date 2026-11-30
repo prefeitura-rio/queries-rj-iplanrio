@@ -3,7 +3,7 @@
     config(
         partition_by={
             "field": "updated_at",
-            "data_type": "date",
+            "data_type": "timestamp",
             "granularity": "month",
         },
         alias='vantagens',
@@ -39,5 +39,5 @@ SELECT
     safe_cast (replace(flex_campo_05, ',', '.') AS numeric) AS valor_incorporado,
     safe_cast (emp_codigo AS string) AS id_empresa,
     safe_cast (chavevant AS string) AS id_vantagem,
-    DATETIME(_prefect_extracted_at) AS updated_at
+    _prefect_extracted_at AS updated_at
 FROM {{ source('brutos_recursos_humanos_ergon', 'vantagens') }} AS t

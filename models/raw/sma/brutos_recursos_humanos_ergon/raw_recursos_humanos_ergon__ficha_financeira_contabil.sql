@@ -4,7 +4,7 @@
         alias='ficha_financeira_contabil',
         partition_by={
             "field": "updated_at",
-            "data_type": "date",
+            "data_type": "timestamp",
             "granularity": "month",
         },
         tags=["raw", "ergon", "ficha_financeira_contabil", "salarios"],
