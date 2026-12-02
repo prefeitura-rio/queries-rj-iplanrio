@@ -392,7 +392,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__user_internal") }}'
         data_type: string
       - name: main_organizational_unit
-        description: '{{ doc("czrm_salesforce__col__main_organizational_unit") }}'
+        description: '{{ doc("czrm_salesforce__col__account__main_organizational_unit") }}'
         data_type: string
       - name: user_external
         description: '{{ doc("czrm_salesforce__col__user_external") }}'
@@ -876,13 +876,13 @@ models:
         description: '{{ doc("czrm_salesforce__col__telefone_institucional") }}'
         data_type: string
       - name: record_type_developer_name
-        description: '{{ doc("czrm_salesforce__col__record_type_developer_name") }}'
+        description: '{{ doc("czrm_salesforce__col__organizational_unity__record_type_developer_name") }}'
         data_type: string
       - name: wo_update_event_bundle
         description: '{{ doc("czrm_salesforce__col__wo_update_event_bundle") }}'
         data_type: string
       - name: main_organizational_unit
-        description: '{{ doc("czrm_salesforce__col__main_organizational_unit") }}'
+        description: '{{ doc("czrm_salesforce__col__organizational_unity__main_organizational_unit") }}'
         data_type: string
       - name: unity_type
         description: '{{ doc("czrm_salesforce__col__unity_type") }}'
@@ -1080,13 +1080,13 @@ models:
         description: '{{ doc("czrm_salesforce__col__field_label_name") }}'
         data_type: string
       - name: integracao_ativa
-        description: '{{ doc("czrm_salesforce__col__integracao_ativa") }}'
+        description: '{{ doc("czrm_salesforce__col__service_attribute_library__integracao_ativa") }}'
         data_type: boolean
       - name: field_type
         description: '{{ doc("czrm_salesforce__col__field_type") }}'
         data_type: string
       - name: unique_key
-        description: '{{ doc("czrm_salesforce__col__unique_key") }}'
+        description: '{{ doc("czrm_salesforce__col__service_attribute_library__unique_key") }}'
         data_type: string
       - name: validation_regex
         description: '{{ doc("czrm_salesforce__col__validation_regex") }}'
@@ -1098,7 +1098,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__global_help_text") }}'
         data_type: string
       - name: is_active
-        description: '{{ doc("czrm_salesforce__col__is_active") }}'
+        description: '{{ doc("czrm_salesforce__col__service_attribute_library__is_active") }}'
         data_type: boolean
       - name: valores_cadastrados
         description: '{{ doc("czrm_salesforce__col__valores_cadastrados") }}'
@@ -1255,7 +1255,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__esta_na_fila") }}'
         data_type: boolean
       - name: record_type_developer_name
-        description: '{{ doc("czrm_salesforce__col__record_type_developer_name") }}'
+        description: '{{ doc("czrm_salesforce__col__service_case__record_type_developer_name") }}'
         data_type: string
       - name: qtd_emails_recebidos
         description: '{{ doc("czrm_salesforce__col__qtd_emails_recebidos") }}'
@@ -1336,7 +1336,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__solicitante_telefone") }}'
         data_type: string
       - name: tem_dados_departamentais
-        description: '{{ doc("czrm_salesforce__col__tem_dados_departamentais") }}'
+        description: '{{ doc("czrm_salesforce__col__service_case__tem_dados_departamentais") }}'
         data_type: boolean
       - name: esqueleto
         description: '{{ doc("czrm_salesforce__col__esqueleto") }}'
@@ -1394,10 +1394,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
         data_type: datetime
       - name: is_active
-        description: '{{ doc("czrm_salesforce__col__is_active") }}'
-        data_type: boolean
-      - name: available_for_citizen
-        description: '{{ doc("czrm_salesforce__col__available_for_citizen") }}'
+        description: '{{ doc("czrm_salesforce__col__service_catalog__is_active") }}'
         data_type: boolean
       - name: slug
         description: '{{ doc("czrm_salesforce__col__slug") }}'
@@ -1411,9 +1408,6 @@ models:
       - name: service_hierarchy
         description: '{{ doc("czrm_salesforce__col__service_hierarchy") }}'
         data_type: string
-      - name: internal_only
-        description: '{{ doc("czrm_salesforce__col__internal_only") }}'
-        data_type: boolean
       - name: sgrc_legacy_crm_subtype_id
         description: '{{ doc("czrm_salesforce__col__sgrc_legacy_crm_subtype_id") }}'
         data_type: string
@@ -1442,7 +1436,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__responsible_org_unit") }}'
         data_type: string
       - name: record_type_developer_name
-        description: '{{ doc("czrm_salesforce__col__record_type_developer_name") }}'
+        description: '{{ doc("czrm_salesforce__col__service_catalog__record_type_developer_name") }}'
         data_type: string
       - name: _airbyte_extracted_at
         description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
@@ -1718,8 +1712,6 @@ models:
       - name: user_preferences_disable_message_email
         description: '{{ doc("czrm_salesforce__col__user_preferences_disable_message_email") }}'
         data_type: boolean
-      - name: user_preferences_dismiss_record_channels_suggested_objects
-        data_type: boolean
       - name: user_preferences_disable_bookmark_email
         description: '{{ doc("czrm_salesforce__col__user_preferences_disable_bookmark_email") }}'
         data_type: boolean
@@ -1737,8 +1729,6 @@ models:
         data_type: boolean
       - name: user_preferences_disable_file_share_notifications_for_api
         description: '{{ doc("czrm_salesforce__col__user_preferences_disable_file_share_notifications_for_api") }}'
-        data_type: boolean
-      - name: user_preferences_enable_lwr_lex_pilot
         data_type: boolean
       - name: user_preferences_show_title_to_external_users
         description: '{{ doc("czrm_salesforce__col__user_preferences_show_title_to_external_users") }}'
@@ -1896,12 +1886,6 @@ models:
       - name: user_preferences_has_sent_warning_email240
         description: '{{ doc("czrm_salesforce__col__user_preferences_has_sent_warning_email240") }}'
         data_type: boolean
-      - name: user_preferences_dismiss_personal_space_legal_message
-        data_type: boolean
-      - name: user_preferences_dismiss_reuse_update_reminder_modal
-        data_type: boolean
-      - name: user_preferences_override_default_page_context
-        data_type: boolean
       - name: user_preferences_bre_lookup_table_welcome_mat
         description: '{{ doc("czrm_salesforce__col__user_preferences_bre_lookup_table_welcome_mat") }}'
         data_type: boolean
@@ -1914,18 +1898,8 @@ models:
       - name: user_preferences_hide_online_sales_app_welcome_mat
         description: '{{ doc("czrm_salesforce__col__user_preferences_hide_online_sales_app_welcome_mat") }}'
         data_type: boolean
-      - name: user_preferences_hide_managed_eca_mobile_pub_modal
-        data_type: boolean
-      - name: user_preferences_gen_ai_summarization_user_consent
-        data_type: boolean
-      - name: user_preferences_hide_flow_type_change_confirmation_modal
-        data_type: boolean
       - name: user_preferences_show_forecasting_rounded_amounts
         description: '{{ doc("czrm_salesforce__col__user_preferences_show_forecasting_rounded_amounts") }}'
-        data_type: boolean
-      - name: has_user_verified_phone
-        data_type: boolean
-      - name: has_user_verified_email
         data_type: boolean
       - name: is_partner
         description: '{{ doc("czrm_salesforce__col__is_partner") }}'
@@ -2000,7 +1974,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__nome_ficticio") }}'
         data_type: string
       - name: main_organizational_unit
-        description: '{{ doc("czrm_salesforce__col__main_organizational_unit") }}'
+        description: '{{ doc("czrm_salesforce__col__user__main_organizational_unit") }}'
         data_type: string
       - name: et4ae5_default_et_page
         description: '{{ doc("czrm_salesforce__col__et4ae5_default_et_page") }}'
@@ -2030,7 +2004,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__is_external_public_servant") }}'
         data_type: boolean
       - name: cpf
-        description: '{{ doc("czrm_salesforce__col__cpf") }}'
+        description: '{{ doc("czrm_salesforce__col__user__cpf") }}'
         data_type: string
       - name: canal_preferencial
         description: '{{ doc("czrm_salesforce__col__canal_preferencial") }}'
@@ -2244,7 +2218,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__service") }}'
         data_type: string
       - name: main_organizational_unit
-        description: '{{ doc("czrm_salesforce__col__main_organizational_unit") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__main_organizational_unit") }}'
         data_type: string
       - name: service_hyperlink
         description: '{{ doc("czrm_salesforce__col__service_hyperlink") }}'
@@ -2259,7 +2233,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__last_update_status") }}'
         data_type: string
       - name: origin
-        description: '{{ doc("czrm_salesforce__col__origin") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__origin") }}'
         data_type: string
       - name: assigned_uo
         description: '{{ doc("czrm_salesforce__col__assigned_uo") }}'
@@ -2286,7 +2260,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__close_reason") }}'
         data_type: string
       - name: categoria
-        description: '{{ doc("czrm_salesforce__col__categoria") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__categoria") }}'
         data_type: string
       - name: service_catalog_formula
         description: '{{ doc("czrm_salesforce__col__service_catalog_formula") }}'
@@ -2310,7 +2284,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__operador_matricula") }}'
         data_type: string
       - name: operador_nome
-        description: '{{ doc("czrm_salesforce__col__operador_nome") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__operador_nome") }}'
         data_type: string
       - name: address_type
         description: '{{ doc("czrm_salesforce__col__address_type") }}'
@@ -2352,7 +2326,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__operador_origem") }}'
         data_type: string
       - name: is_anonymous
-        description: '{{ doc("czrm_salesforce__col__is_anonymous") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__is_anonymous") }}'
         data_type: boolean
       - name: latitude_display
         description: '{{ doc("czrm_salesforce__col__latitude_display") }}'
@@ -2388,16 +2362,16 @@ models:
         description: '{{ doc("czrm_salesforce__col__motivo_nao_execucao") }}'
         data_type: string
       - name: operador_telefone
-        description: '{{ doc("czrm_salesforce__col__operador_telefone") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__operador_telefone") }}'
         data_type: string
       - name: solicitante_nome
         description: '{{ doc("czrm_salesforce__col__solicitante_nome") }}'
         data_type: string
       - name: solicitante_telefone
-        description: '{{ doc("czrm_salesforce__col__solicitante_telefone") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__solicitante_telefone") }}'
         data_type: string
       - name: tem_dados_departamentais
-        description: '{{ doc("czrm_salesforce__col__tem_dados_departamentais") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order__tem_dados_departamentais") }}'
         data_type: boolean
       - name: service_hyperlink_without_category
         description: '{{ doc("czrm_salesforce__col__service_hyperlink_without_category") }}'
@@ -2467,7 +2441,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
         data_type: datetime
       - name: work_order
-        description: '{{ doc("czrm_salesforce__col__work_order") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order_attribute_answer__work_order") }}'
         data_type: string
       - name: answered_at
         description: '{{ doc("czrm_salesforce__col__answered_at") }}'
@@ -2604,7 +2578,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__name") }}'
         data_type: string
       - name: created_date
-        description: '{{ doc("czrm_salesforce__col__created_date") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order_update__created_date") }}'
         data_type: datetime
       - name: created_by_id
         description: '{{ doc("czrm_salesforce__col__created_by_id") }}'
@@ -2625,7 +2599,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
         data_type: datetime
       - name: work_order
-        description: '{{ doc("czrm_salesforce__col__work_order") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order_update__work_order") }}'
         data_type: string
         data_tests:
           - not_null:
@@ -2651,7 +2625,7 @@ models:
         description: '{{ doc("czrm_salesforce__col__event_comments") }}'
         data_type: string
       - name: status
-        description: '{{ doc("czrm_salesforce__col__status") }}'
+        description: '{{ doc("czrm_salesforce__col__work_order_update__status") }}'
         data_type: string
       - name: allow_citizen_visibility
         description: '{{ doc("czrm_salesforce__col__allow_citizen_visibility") }}'
@@ -2695,9 +2669,6 @@ models:
       - name: cancellation_datetime
         description: '{{ doc("czrm_salesforce__col__cancellation_datetime") }}'
         data_type: datetime
-      - name: transfer_target
-        description: '{{ doc("czrm_salesforce__col__transfer_target") }}'
-        data_type: string
       - name: modified_comments
         description: '{{ doc("czrm_salesforce__col__modified_comments") }}'
         data_type: string
@@ -2728,12 +2699,18 @@ models:
       - name: publication_datetime
         description: '{{ doc("czrm_salesforce__col__publication_datetime") }}'
         data_type: datetime
-      - name: origin_service
-        description: '{{ doc("czrm_salesforce__col__origin_service") }}'
-        data_type: string
       - name: data_criacao
         description: '{{ doc("czrm_salesforce__col__data_criacao") }}'
         data_type: datetime
+      - name: origin_service_category
+        description: '{{ doc("czrm_salesforce__col__origin_service_category") }}'
+        data_type: string
+      - name: target_service_category
+        description: '{{ doc("czrm_salesforce__col__target_service_category") }}'
+        data_type: string
+      - name: event_name
+        description: '{{ doc("czrm_salesforce__col__event_name") }}'
+        data_type: string
       - name: notificacao_proprietario_sent
         description: '{{ doc("czrm_salesforce__col__notificacao_proprietario_sent") }}'
         data_type: boolean
@@ -2760,6 +2737,675 @@ models:
         data_type: string
       - name: form_answers_json
         description: '{{ doc("czrm_salesforce__col__form_answers_json") }}'
+        data_type: string
+      - name: _airbyte_extracted_at
+        description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
+        data_type: datetime
+
+  - name: raw_czrm_staging__administrative_division
+    description: '{{ doc("czrm_salesforce__administrative_division") }}'
+    columns:
+      - name: id
+        description: '{{ doc("czrm_salesforce__col__id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: raw_czrm_staging__administrative_division__id__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_czrm_staging__administrative_division__id__not_null
+              config:
+                severity: error
+      - name: owner_id
+        description: '{{ doc("czrm_salesforce__col__owner_id") }}'
+        data_type: string
+      - name: is_deleted
+        description: '{{ doc("czrm_salesforce__col__is_deleted") }}'
+        data_type: boolean
+      - name: nome
+        description: '{{ doc("czrm_salesforce__col__nome") }}'
+        data_type: string
+      - name: created_date
+        description: '{{ doc("czrm_salesforce__col__created_date") }}'
+        data_type: datetime
+      - name: created_by_id
+        description: '{{ doc("czrm_salesforce__col__created_by_id") }}'
+        data_type: string
+      - name: last_modified_date
+        description: '{{ doc("czrm_salesforce__col__last_modified_date") }}'
+        data_type: datetime
+      - name: last_modified_by_id
+        description: '{{ doc("czrm_salesforce__col__last_modified_by_id") }}'
+        data_type: string
+      - name: system_modstamp
+        description: '{{ doc("czrm_salesforce__col__system_modstamp") }}'
+        data_type: datetime
+      - name: last_viewed_date
+        description: '{{ doc("czrm_salesforce__col__last_viewed_date") }}'
+        data_type: datetime
+      - name: last_referenced_date
+        description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
+        data_type: datetime
+      - name: type
+        description: '{{ doc("czrm_salesforce__col__type") }}'
+        data_type: string
+      - name: nome_completo
+        description: '{{ doc("czrm_salesforce__col__administrative_division__nome_completo") }}'
+        data_type: string
+      - name: codigo_ipp
+        description: '{{ doc("czrm_salesforce__col__codigo_ipp") }}'
+        data_type: string
+      - name: ipp_source_field_name
+        description: '{{ doc("czrm_salesforce__col__ipp_source_field_name") }}'
+        data_type: string
+      - name: _airbyte_extracted_at
+        description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
+        data_type: datetime
+
+  - name: raw_czrm_staging__csat
+    description: '{{ doc("czrm_salesforce__csat") }}'
+    columns:
+      - name: id
+        description: '{{ doc("czrm_salesforce__col__id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: raw_czrm_staging__csat__id__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_czrm_staging__csat__id__not_null
+              config:
+                severity: error
+      - name: owner_id
+        description: '{{ doc("czrm_salesforce__col__owner_id") }}'
+        data_type: string
+      - name: is_deleted
+        description: '{{ doc("czrm_salesforce__col__is_deleted") }}'
+        data_type: boolean
+      - name: numero_pesquisa
+        description: '{{ doc("czrm_salesforce__col__numero_pesquisa") }}'
+        data_type: string
+      - name: created_date
+        description: '{{ doc("czrm_salesforce__col__created_date") }}'
+        data_type: datetime
+      - name: created_by_id
+        description: '{{ doc("czrm_salesforce__col__created_by_id") }}'
+        data_type: string
+      - name: last_modified_date
+        description: '{{ doc("czrm_salesforce__col__last_modified_date") }}'
+        data_type: datetime
+      - name: last_modified_by_id
+        description: '{{ doc("czrm_salesforce__col__last_modified_by_id") }}'
+        data_type: string
+      - name: system_modstamp
+        description: '{{ doc("czrm_salesforce__col__system_modstamp") }}'
+        data_type: datetime
+      - name: last_viewed_date
+        description: '{{ doc("czrm_salesforce__col__last_viewed_date") }}'
+        data_type: datetime
+      - name: last_referenced_date
+        description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
+        data_type: datetime
+      - name: caso_avaliado_id
+        description: '{{ doc("czrm_salesforce__col__caso_avaliado_id") }}'
+        data_type: string
+      - name: servico_avaliado_id
+        description: '{{ doc("czrm_salesforce__col__servico_avaliado_id") }}'
+        data_type: string
+      - name: sessao_de_mensagem_avaliada_id
+        description: '{{ doc("czrm_salesforce__col__sessao_de_mensagem_avaliada_id") }}'
+        data_type: string
+      - name: responsavel_pelo_atendimento_id
+        description: '{{ doc("czrm_salesforce__col__responsavel_pelo_atendimento_id") }}'
+        data_type: string
+      - name: uo_responsavel
+        description: '{{ doc("czrm_salesforce__col__uo_responsavel") }}'
+        data_type: string
+      - name: protocolo
+        description: '{{ doc("czrm_salesforce__col__protocolo") }}'
+        data_type: string
+      - name: canal
+        description: '{{ doc("czrm_salesforce__col__canal") }}'
+        data_type: string
+      - name: nome_da_pesquisa
+        description: '{{ doc("czrm_salesforce__col__nome_da_pesquisa") }}'
+        data_type: string
+      - name: data_da_resposta
+        description: '{{ doc("czrm_salesforce__col__data_da_resposta") }}'
+        data_type: datetime
+      - name: nota_media
+        description: '{{ doc("czrm_salesforce__col__nota_media") }}'
+        data_type: numeric
+      - name: quantidade_de_notas
+        description: '{{ doc("czrm_salesforce__col__quantidade_de_notas") }}'
+        data_type: numeric
+      - name: soma_das_notas
+        description: '{{ doc("czrm_salesforce__col__soma_das_notas") }}'
+        data_type: numeric
+      - name: closing_event
+        description: '{{ doc("czrm_salesforce__col__closing_event") }}'
+        data_type: string
+      - name: _airbyte_extracted_at
+        description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
+        data_type: datetime
+
+  - name: raw_czrm_staging__csat_answer
+    description: '{{ doc("czrm_salesforce__csat_answer") }}'
+    columns:
+      - name: id
+        description: '{{ doc("czrm_salesforce__col__id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: raw_czrm_staging__csat_answer__id__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_czrm_staging__csat_answer__id__not_null
+              config:
+                severity: error
+      - name: is_deleted
+        description: '{{ doc("czrm_salesforce__col__is_deleted") }}'
+        data_type: boolean
+      - name: numero_resposta
+        description: '{{ doc("czrm_salesforce__col__numero_resposta") }}'
+        data_type: string
+      - name: created_date
+        description: '{{ doc("czrm_salesforce__col__created_date") }}'
+        data_type: datetime
+      - name: created_by_id
+        description: '{{ doc("czrm_salesforce__col__created_by_id") }}'
+        data_type: string
+      - name: last_modified_date
+        description: '{{ doc("czrm_salesforce__col__last_modified_date") }}'
+        data_type: datetime
+      - name: last_modified_by_id
+        description: '{{ doc("czrm_salesforce__col__last_modified_by_id") }}'
+        data_type: string
+      - name: system_modstamp
+        description: '{{ doc("czrm_salesforce__col__system_modstamp") }}'
+        data_type: datetime
+      - name: last_viewed_date
+        description: '{{ doc("czrm_salesforce__col__last_viewed_date") }}'
+        data_type: datetime
+      - name: last_referenced_date
+        description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
+        data_type: datetime
+      - name: pesquisa_de_satisfacao_id
+        description: '{{ doc("czrm_salesforce__col__pesquisa_de_satisfacao_id") }}'
+        data_type: string
+      - name: pergunta
+        description: '{{ doc("czrm_salesforce__col__pergunta") }}'
+        data_type: string
+      - name: ordem_da_pergunta
+        description: '{{ doc("czrm_salesforce__col__ordem_da_pergunta") }}'
+        data_type: numeric
+      - name: nota
+        description: '{{ doc("czrm_salesforce__col__nota") }}'
+        data_type: numeric
+      - name: tipo_da_resposta
+        description: '{{ doc("czrm_salesforce__col__tipo_da_resposta") }}'
+        data_type: string
+      - name: resposta_texto
+        description: '{{ doc("czrm_salesforce__col__resposta_texto") }}'
+        data_type: string
+      - name: resposta_texto_resumida
+        description: '{{ doc("czrm_salesforce__col__resposta_texto_resumida") }}'
+        data_type: string
+      - name: resposta_multipicklist
+        description: '{{ doc("czrm_salesforce__col__resposta_multipicklist") }}'
+        data_type: string
+      - name: _airbyte_extracted_at
+        description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
+        data_type: datetime
+
+  - name: raw_czrm_staging__service_category_config
+    description: '{{ doc("czrm_salesforce__service_category_config") }}'
+    columns:
+      - name: id
+        description: '{{ doc("czrm_salesforce__col__id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: raw_czrm_staging__service_category_config__id__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_czrm_staging__service_category_config__id__not_null
+              config:
+                severity: error
+      - name: codigo
+        description: '{{ doc("czrm_salesforce__col__codigo") }}'
+        data_type: string
+      - name: created_date
+        description: '{{ doc("czrm_salesforce__col__created_date") }}'
+        data_type: datetime
+      - name: created_by_id
+        description: '{{ doc("czrm_salesforce__col__created_by_id") }}'
+        data_type: string
+      - name: last_modified_date
+        description: '{{ doc("czrm_salesforce__col__last_modified_date") }}'
+        data_type: datetime
+      - name: last_modified_by_id
+        description: '{{ doc("czrm_salesforce__col__last_modified_by_id") }}'
+        data_type: string
+      - name: system_modstamp
+        description: '{{ doc("czrm_salesforce__col__system_modstamp") }}'
+        data_type: datetime
+      - name: is_deleted
+        description: '{{ doc("czrm_salesforce__col__is_deleted") }}'
+        data_type: boolean
+      - name: service_id
+        description: '{{ doc("czrm_salesforce__col__service_id") }}'
+        data_type: string
+      - name: categoria
+        description: '{{ doc("czrm_salesforce__col__service_category_config__categoria") }}'
+        data_type: string
+      - name: servico_nome
+        description: '{{ doc("czrm_salesforce__col__servico_nome") }}'
+        data_type: string
+      - name: servico_hierarquia
+        description: '{{ doc("czrm_salesforce__col__servico_hierarquia") }}'
+        data_type: string
+      - name: orgao_central
+        description: '{{ doc("czrm_salesforce__col__orgao_central") }}'
+        data_type: string
+      - name: self_service_channels
+        description: '{{ doc("czrm_salesforce__col__self_service_channels") }}'
+        data_type: string
+      - name: allows_internal_opening
+        description: '{{ doc("czrm_salesforce__col__allows_internal_opening") }}'
+        data_type: boolean
+      - name: allows_anonymity
+        description: '{{ doc("czrm_salesforce__col__allows_anonymity") }}'
+        data_type: boolean
+      - name: is_active
+        description: '{{ doc("czrm_salesforce__col__service_category_config__is_active") }}'
+        data_type: boolean
+      - name: is_confidential
+        description: '{{ doc("czrm_salesforce__col__service_category_config__is_confidential") }}'
+        data_type: boolean
+      - name: service_deadline
+        description: '{{ doc("czrm_salesforce__col__service_deadline") }}'
+        data_type: numeric
+      - name: entitlement_process
+        description: '{{ doc("czrm_salesforce__col__entitlement_process") }}'
+        data_type: string
+      - name: business_hours_id
+        description: '{{ doc("czrm_salesforce__col__service_category_config__business_hours_id") }}'
+        data_type: string
+      - name: has_equivalence
+        description: '{{ doc("czrm_salesforce__col__has_equivalence") }}'
+        data_type: boolean
+      - name: equivalence_mechanism
+        description: '{{ doc("czrm_salesforce__col__equivalence_mechanism") }}'
+        data_type: string
+      - name: equivalence_radius
+        description: '{{ doc("czrm_salesforce__col__equivalence_radius") }}'
+        data_type: numeric
+      - name: equivalence_max_window
+        description: '{{ doc("czrm_salesforce__col__equivalence_max_window") }}'
+        data_type: numeric
+      - name: duplicate_scope
+        description: '{{ doc("czrm_salesforce__col__duplicate_scope") }}'
+        data_type: string
+      - name: routing_type
+        description: '{{ doc("czrm_salesforce__col__routing_type") }}'
+        data_type: string
+      - name: transfer_sla_block_percent
+        description: '{{ doc("czrm_salesforce__col__transfer_sla_block_percent") }}'
+        data_type: numeric
+      - name: is_ai_enabled
+        description: '{{ doc("czrm_salesforce__col__is_ai_enabled") }}'
+        data_type: boolean
+      - name: ask_for_attachment
+        description: '{{ doc("czrm_salesforce__col__ask_for_attachment") }}'
+        data_type: boolean
+      - name: ai_instructions
+        description: '{{ doc("czrm_salesforce__col__ai_instructions") }}'
+        data_type: string
+      - name: permitir_transferencia_sem_formulario
+        description: '{{ doc("czrm_salesforce__col__permitir_transferencia_sem_formulario") }}'
+        data_type: boolean
+      - name: integracao_ativa
+        description: '{{ doc("czrm_salesforce__col__service_category_config__integracao_ativa") }}'
+        data_type: boolean
+      - name: tipo_externo
+        description: '{{ doc("czrm_salesforce__col__tipo_externo") }}'
+        data_type: string
+      - name: subtipo_externo
+        description: '{{ doc("czrm_salesforce__col__subtipo_externo") }}'
+        data_type: string
+      - name: external_integration_key
+        description: '{{ doc("czrm_salesforce__col__service_category_config__external_integration_key") }}'
+        data_type: string
+      - name: unique_key
+        description: '{{ doc("czrm_salesforce__col__service_category_config__unique_key") }}'
+        data_type: string
+      - name: sgrc_legacy_crm_category_id
+        description: '{{ doc("czrm_salesforce__col__sgrc_legacy_crm_category_id") }}'
+        data_type: string
+      - name: sgrc_classificacao_id
+        description: '{{ doc("czrm_salesforce__col__sgrc_classificacao_id") }}'
+        data_type: string
+      - name: work_order_update_event_bundle_id
+        description: '{{ doc("czrm_salesforce__col__work_order_update_event_bundle_id") }}'
+        data_type: string
+      - name: form_fields_count
+        description: '{{ doc("czrm_salesforce__col__form_fields_count") }}'
+        data_type: numeric
+      - name: _airbyte_extracted_at
+        description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
+        data_type: datetime
+
+  - name: raw_czrm_staging__knowledge_article
+    description: '{{ doc("czrm_salesforce__knowledge_article") }}'
+    columns:
+      - name: id
+        description: '{{ doc("czrm_salesforce__col__id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: raw_czrm_staging__knowledge_article__id__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_czrm_staging__knowledge_article__id__not_null
+              config:
+                severity: error
+      - name: knowledge_article_id
+        description: '{{ doc("czrm_salesforce__col__knowledge_article_id") }}'
+        data_type: string
+      - name: article_number
+        description: '{{ doc("czrm_salesforce__col__article_number") }}'
+        data_type: string
+      - name: titulo
+        description: '{{ doc("czrm_salesforce__col__titulo") }}'
+        data_type: string
+      - name: resumo
+        description: '{{ doc("czrm_salesforce__col__resumo") }}'
+        data_type: string
+      - name: url_name
+        description: '{{ doc("czrm_salesforce__col__url_name") }}'
+        data_type: string
+      - name: publish_status
+        description: '{{ doc("czrm_salesforce__col__publish_status") }}'
+        data_type: string
+      - name: is_latest_version
+        description: '{{ doc("czrm_salesforce__col__is_latest_version") }}'
+        data_type: boolean
+      - name: language
+        description: '{{ doc("czrm_salesforce__col__language") }}'
+        data_type: string
+      - name: record_type_id
+        description: '{{ doc("czrm_salesforce__col__record_type_id") }}'
+        data_type: string
+      - name: created_date
+        description: '{{ doc("czrm_salesforce__col__created_date") }}'
+        data_type: datetime
+      - name: last_modified_date
+        description: '{{ doc("czrm_salesforce__col__last_modified_date") }}'
+        data_type: datetime
+      - name: system_modstamp
+        description: '{{ doc("czrm_salesforce__col__system_modstamp") }}'
+        data_type: datetime
+      - name: is_deleted
+        description: '{{ doc("czrm_salesforce__col__is_deleted") }}'
+        data_type: boolean
+      - name: created_by_id
+        description: '{{ doc("czrm_salesforce__col__created_by_id") }}'
+        data_type: string
+      - name: last_modified_by_id
+        description: '{{ doc("czrm_salesforce__col__last_modified_by_id") }}'
+        data_type: string
+      - name: owner_id
+        description: '{{ doc("czrm_salesforce__col__owner_id") }}'
+        data_type: string
+      - name: article_created_date
+        description: '{{ doc("czrm_salesforce__col__article_created_date") }}'
+        data_type: datetime
+      - name: article_created_by_id
+        description: '{{ doc("czrm_salesforce__col__article_created_by_id") }}'
+        data_type: string
+      - name: first_published_date
+        description: '{{ doc("czrm_salesforce__col__first_published_date") }}'
+        data_type: datetime
+      - name: last_published_date
+        description: '{{ doc("czrm_salesforce__col__last_published_date") }}'
+        data_type: datetime
+      - name: version_number
+        description: '{{ doc("czrm_salesforce__col__version_number") }}'
+        data_type: int64
+      - name: validation_status
+        description: '{{ doc("czrm_salesforce__col__validation_status") }}'
+        data_type: string
+      - name: next_review_date
+        description: '{{ doc("czrm_salesforce__col__next_review_date") }}'
+        data_type: datetime
+      - name: article_total_view_count
+        description: '{{ doc("czrm_salesforce__col__article_total_view_count") }}'
+        data_type: int64
+      - name: service_summary
+        description: '{{ doc("czrm_salesforce__col__service_summary") }}'
+        data_type: string
+      - name: service_channels
+        description: '{{ doc("czrm_salesforce__col__service_channels") }}'
+        data_type: string
+      - name: service_exclusions
+        description: '{{ doc("czrm_salesforce__col__service_exclusions") }}'
+        data_type: string
+      - name: service_result
+        description: '{{ doc("czrm_salesforce__col__service_result") }}'
+        data_type: string
+      - name: required_docs
+        description: '{{ doc("czrm_salesforce__col__required_docs") }}'
+        data_type: string
+      - name: service_time_text
+        description: '{{ doc("czrm_salesforce__col__service_time_text") }}'
+        data_type: string
+      - name: service_time_value
+        description: '{{ doc("czrm_salesforce__col__service_time_value") }}'
+        data_type: numeric
+      - name: service_time_unit
+        description: '{{ doc("czrm_salesforce__col__service_time_unit") }}'
+        data_type: string
+      - name: target_audience
+        description: '{{ doc("czrm_salesforce__col__target_audience") }}'
+        data_type: string
+      - name: theme_n1
+        description: '{{ doc("czrm_salesforce__col__theme_n1") }}'
+        data_type: string
+      - name: theme_n2
+        description: '{{ doc("czrm_salesforce__col__theme_n2") }}'
+        data_type: string
+      - name: support_theme
+        description: '{{ doc("czrm_salesforce__col__support_theme") }}'
+        data_type: string
+      - name: support_section
+        description: '{{ doc("czrm_salesforce__col__support_section") }}'
+        data_type: string
+      - name: status_badge
+        description: '{{ doc("czrm_salesforce__col__status_badge") }}'
+        data_type: string
+      - name: validation_badge
+        description: '{{ doc("czrm_salesforce__col__validation_badge") }}'
+        data_type: string
+      - name: legislation
+        description: '{{ doc("czrm_salesforce__col__legislation") }}'
+        data_type: string
+      - name: full_description
+        description: '{{ doc("czrm_salesforce__col__full_description") }}'
+        data_type: string
+      - name: how_to_request
+        description: '{{ doc("czrm_salesforce__col__how_to_request") }}'
+        data_type: string
+      - name: external_links
+        description: '{{ doc("czrm_salesforce__col__external_links") }}'
+        data_type: string
+      - name: answer
+        description: '{{ doc("czrm_salesforce__col__answer") }}'
+        data_type: string
+      - name: internal_script
+        description: '{{ doc("czrm_salesforce__col__internal_script") }}'
+        data_type: string
+      - name: service_catalog_id
+        description: '{{ doc("czrm_salesforce__col__service_catalog_id") }}'
+        data_type: string
+      - name: responsible_org_unit
+        description: '{{ doc("czrm_salesforce__col__knowledge_article__responsible_org_unit") }}'
+        data_type: string
+      - name: responsible_org_unit_shortname
+        description: '{{ doc("czrm_salesforce__col__responsible_org_unit_shortname") }}'
+        data_type: string
+      - name: autoservice_category_id
+        description: '{{ doc("czrm_salesforce__col__autoservice_category_id") }}'
+        data_type: string
+      - name: service_slug
+        description: '{{ doc("czrm_salesforce__col__service_slug") }}'
+        data_type: string
+      - name: slug
+        description: '{{ doc("czrm_salesforce__col__knowledge_article__slug") }}'
+        data_type: string
+      - name: article_type
+        description: '{{ doc("czrm_salesforce__col__article_type") }}'
+        data_type: string
+      - name: question
+        description: '{{ doc("czrm_salesforce__col__question") }}'
+        data_type: string
+      - name: question_variations
+        description: '{{ doc("czrm_salesforce__col__question_variations") }}'
+        data_type: string
+      - name: procedure_audience
+        description: '{{ doc("czrm_salesforce__col__procedure_audience") }}'
+        data_type: string
+      - name: procedure_purpose
+        description: '{{ doc("czrm_salesforce__col__procedure_purpose") }}'
+        data_type: string
+      - name: procedure_steps
+        description: '{{ doc("czrm_salesforce__col__procedure_steps") }}'
+        data_type: string
+      - name: procedure_warnings
+        description: '{{ doc("czrm_salesforce__col__procedure_warnings") }}'
+        data_type: string
+      - name: cost_type
+        description: '{{ doc("czrm_salesforce__col__cost_type") }}'
+        data_type: string
+      - name: cost_value
+        description: '{{ doc("czrm_salesforce__col__cost_value") }}'
+        data_type: numeric
+      - name: cost_value_text
+        description: '{{ doc("czrm_salesforce__col__cost_value_text") }}'
+        data_type: string
+      - name: is_free_formula
+        description: '{{ doc("czrm_salesforce__col__is_free_formula") }}'
+        data_type: boolean
+      - name: content_theme
+        description: '{{ doc("czrm_salesforce__col__content_theme") }}'
+        data_type: string
+      - name: content_source
+        description: '{{ doc("czrm_salesforce__col__content_source") }}'
+        data_type: string
+      - name: content_valid_until
+        description: '{{ doc("czrm_salesforce__col__content_valid_until") }}'
+        data_type: date
+      - name: content_verified_on
+        description: '{{ doc("czrm_salesforce__col__content_verified_on") }}'
+        data_type: date
+      - name: scheduled_publication_date
+        description: '{{ doc("czrm_salesforce__col__scheduled_publication_date") }}'
+        data_type: datetime
+      - name: fixar_destaque
+        description: '{{ doc("czrm_salesforce__col__fixar_destaque") }}'
+        data_type: boolean
+      - name: posicao_home
+        description: '{{ doc("czrm_salesforce__col__posicao_home") }}'
+        data_type: numeric
+      - name: approval_submission_comments
+        description: '{{ doc("czrm_salesforce__col__approval_submission_comments") }}'
+        data_type: string
+      - name: approval_decision_comments
+        description: '{{ doc("czrm_salesforce__col__approval_decision_comments") }}'
+        data_type: string
+      - name: approval_rejection_reason
+        description: '{{ doc("czrm_salesforce__col__approval_rejection_reason") }}'
+        data_type: string
+      - name: campaign_key
+        description: '{{ doc("czrm_salesforce__col__campaign_key") }}'
+        data_type: string
+      - name: content_key
+        description: '{{ doc("czrm_salesforce__col__content_key") }}'
+        data_type: string
+      - name: content_event_name
+        description: '{{ doc("czrm_salesforce__col__content_event_name") }}'
+        data_type: string
+      - name: legacy_pref_rio_id
+        description: '{{ doc("czrm_salesforce__col__legacy_pref_rio_id") }}'
+        data_type: string
+      - name: url_prefrio_pre_golive
+        description: '{{ doc("czrm_salesforce__col__url_prefrio_pre_golive") }}'
+        data_type: string
+      - name: record_type_developer_name
+        description: '{{ doc("czrm_salesforce__col__knowledge_article__record_type_developer_name") }}'
+        data_type: string
+      - name: titulo_do_servico_automatico
+        description: '{{ doc("czrm_salesforce__col__titulo_do_servico_automatico") }}'
+        data_type: boolean
+      - name: _airbyte_extracted_at
+        description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
+        data_type: datetime
+
+  - name: raw_czrm_staging__work_order_update_event
+    description: '{{ doc("czrm_salesforce__work_order_update_event") }}'
+    columns:
+      - name: id
+        description: '{{ doc("czrm_salesforce__col__id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: raw_czrm_staging__work_order_update_event__id__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_czrm_staging__work_order_update_event__id__not_null
+              config:
+                severity: error
+      - name: is_deleted
+        description: '{{ doc("czrm_salesforce__col__is_deleted") }}'
+        data_type: boolean
+      - name: name
+        description: '{{ doc("czrm_salesforce__col__work_order_update_event__name") }}'
+        data_type: string
+      - name: owner_id
+        description: '{{ doc("czrm_salesforce__col__owner_id") }}'
+        data_type: string
+      - name: created_date
+        description: '{{ doc("czrm_salesforce__col__created_date") }}'
+        data_type: datetime
+      - name: created_by_id
+        description: '{{ doc("czrm_salesforce__col__created_by_id") }}'
+        data_type: string
+      - name: last_modified_date
+        description: '{{ doc("czrm_salesforce__col__last_modified_date") }}'
+        data_type: datetime
+      - name: last_modified_by_id
+        description: '{{ doc("czrm_salesforce__col__last_modified_by_id") }}'
+        data_type: string
+      - name: system_modstamp
+        description: '{{ doc("czrm_salesforce__col__system_modstamp") }}'
+        data_type: datetime
+      - name: last_viewed_date
+        description: '{{ doc("czrm_salesforce__col__last_viewed_date") }}'
+        data_type: datetime
+      - name: last_referenced_date
+        description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
+        data_type: datetime
+      - name: event_type
+        description: '{{ doc("czrm_salesforce__col__work_order_update_event__event_type") }}'
+        data_type: string
+      - name: unique_key
+        description: '{{ doc("czrm_salesforce__col__work_order_update_event__unique_key") }}'
         data_type: string
       - name: _airbyte_extracted_at
         description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
