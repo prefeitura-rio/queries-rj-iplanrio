@@ -67,3 +67,9 @@ models:
       - name: evento_nome
         data_type: string
         description: 'Nome legível do evento de andamento (WorkOrderUpdate_Event__c.Name), ex.: Poda de árvore executada.'
+      - name: categoria_origem_id
+        data_type: string
+        description: 'Categoria de serviço de origem da transferência (Service_Category_Config__c vigente antes da transferência).'
+      - name: categoria_origem
+        data_type: string
+        description: 'Categoria de origem da transferência (ex.: Solicitação, Reclamação).'

@@ -17,6 +17,8 @@ select
     a.publication_datetime                          as publicado_em,
     sco.service_id                                  as servico_origem_id,
     sco.servico_nome                                as servico_origem,
+    a.origin_service_category                       as categoria_origem_id,
+    sco.categoria                                   as categoria_origem,
     stc.service_id                                  as servico_destino_id,
     stc.servico_nome                                as servico_destino,
     a.target_service_category                       as categoria_destino_id,
@@ -37,7 +39,7 @@ left join (
     from {{ ref(ref_prefix ~ 'user') }}
 ) u on a.created_by_id = u.id
 left join (
-    select id, service_id, servico_nome
+    select id, service_id, servico_nome, categoria
     from {{ ref(ref_prefix ~ 'service_category_config') }}
 ) sco on a.origin_service_category = sco.id
 left join (
