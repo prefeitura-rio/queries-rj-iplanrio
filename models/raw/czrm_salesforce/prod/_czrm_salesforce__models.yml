@@ -2701,8 +2701,8 @@ models:
       - name: cancellation_datetime
         description: '{{ doc("czrm_salesforce__col__cancellation_datetime") }}'
         data_type: datetime
-      - name: transfer_target
-        description: '{{ doc("czrm_salesforce__col__transfer_target") }}'
+      - name: target_service_category
+        description: '{{ doc("czrm_salesforce__col__target_service_category") }}'
         data_type: string
       - name: modified_comments
         description: '{{ doc("czrm_salesforce__col__modified_comments") }}'
@@ -2734,8 +2734,8 @@ models:
       - name: publication_datetime
         description: '{{ doc("czrm_salesforce__col__publication_datetime") }}'
         data_type: datetime
-      - name: origin_service
-        description: '{{ doc("czrm_salesforce__col__origin_service") }}'
+      - name: origin_service_category
+        description: '{{ doc("czrm_salesforce__col__origin_service_category") }}'
         data_type: string
       - name: data_criacao
         description: '{{ doc("czrm_salesforce__col__data_criacao") }}'

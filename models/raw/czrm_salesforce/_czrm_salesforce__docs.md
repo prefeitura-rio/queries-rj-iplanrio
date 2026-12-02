@@ -1254,8 +1254,8 @@ Telefone do operador informado pelo orgao no reverso departamental (m14).
 Origem do protocolo
 {% enddocs %}
 
-{% docs czrm_salesforce__col__origin_service %}
-Serviço de origem de uma transferência de OS (Event_Type__c = Transfer_WO). Gravado no registro do andamento com o WorkOrder.Service__c vigente no momento da solicitação, porque a aprovação da transferência sobrescreve o serviço da OS com o destino e a origem deixaria de ser recuperável. Permite exibir \"Transferida de [origem] para [destino]\" na linha do tempo.
+{% docs czrm_salesforce__col__origin_service_category %}
+Categoria de serviço em que a OS estava antes de uma transferência (`Event_Type__c = Transfer_WO`). Substitui o antigo `origin_service`. O serviço de origem sai da própria categoria: `service_category_config.service_id`.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__os_owner %}
@@ -2030,8 +2030,8 @@ Preço total
 Campo exclusivo para registrar a transação recebida de sistemas externos dos órgãos através de integração com Mulesoft
 {% enddocs %}
 
-{% docs czrm_salesforce__col__transfer_target %}
-Armazena o ID do serviço destino e da categoria config para transferência de OS. Formato: {serviceId},{categoryConfigId}.
+{% docs czrm_salesforce__col__target_service_category %}
+Categoria de serviço (`Service_Category_Config__c`) de destino de uma transferência de OS. Substitui o antigo `transfer_target` (texto `serviceId,categoryConfigId`). O serviço de destino sai da própria categoria: `service_category_config.service_id`, pois a categoria aponta para o serviço.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__unique_key %}
