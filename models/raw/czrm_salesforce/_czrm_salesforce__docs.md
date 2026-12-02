@@ -62,8 +62,36 @@ Tabela raw do objeto Salesforce correspondente a work_order_relationship.
 Tabela raw do objeto Salesforce correspondente a work_order_update.
 {% enddocs %}
 
+{% docs czrm_salesforce__administrative_division %}
+Tabela raw do objeto Salesforce correspondente a administrative_division.
+{% enddocs %}
+
+{% docs czrm_salesforce__csat %}
+Tabela raw do objeto Salesforce correspondente a csat.
+{% enddocs %}
+
+{% docs czrm_salesforce__csat_answer %}
+Tabela raw do objeto Salesforce correspondente a csat_answer.
+{% enddocs %}
+
+{% docs czrm_salesforce__service_category_config %}
+Tabela raw do objeto Salesforce correspondente a service_category_config.
+{% enddocs %}
+
+{% docs czrm_salesforce__knowledge_article %}
+Tabela raw do objeto Salesforce correspondente a knowledge_article.
+{% enddocs %}
+
+{% docs czrm_salesforce__work_order_update_event %}
+Tabela raw do objeto Salesforce correspondente a work_order_update_event.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__about_me %}
 Sobre mim
+{% enddocs %}
+
+{% docs czrm_salesforce__col__account__main_organizational_unit %}
+Órgão central do servidor (sincronizado do User.main_organizational_unit__c). Picklist governada pelo GVS main_organizational_unit.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__account_id %}
@@ -98,6 +126,14 @@ Momento em que o enriquecimento de endereco via IPP foi TENTADO (sucesso, diverg
 Tipo do endereco da ocorrencia: Casa, Condominio ou Vila.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__administrative_division__nome_completo %}
+Nome completo da divisão, com o tipo por extenso
+{% enddocs %}
+
+{% docs czrm_salesforce__col__ai_instructions %}
+Instruções enviadas ao agente para este serviço
+{% enddocs %}
+
 {% docs czrm_salesforce__col__alias %}
 Apelido
 {% enddocs %}
@@ -106,8 +142,20 @@ Apelido
 Campo flag preenchido via flow no momento da criação do registro de andamento da OS e que replica a configuração de visibilidade definida no objeto.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__allows_anonymity %}
+Permite abertura sem CPF/dados pessoais
+{% enddocs %}
+
+{% docs czrm_salesforce__col__allows_internal_opening %}
+Se o atendente pode abrir esta categoria no wizard
+{% enddocs %}
+
 {% docs czrm_salesforce__col__annual_revenue %}
 Receita anual
+{% enddocs %}
+
+{% docs czrm_salesforce__col__answer %}
+Resposta em texto do artigo — o corpo exibido quando o artigo é uma pergunta (FAQ).
 {% enddocs %}
 
 {% docs czrm_salesforce__col__answered_at %}
@@ -116,6 +164,10 @@ Data e hora em que a resposta foi registrada na Ordem de Serviço.
 
 {% docs czrm_salesforce__col__ap %}
 Lookup para o registro de recorte administrativo do tipo AP
+{% enddocs %}
+
+{% docs czrm_salesforce__col__approval_decision_comments %}
+Comentário da decisão de aprovação
 {% enddocs %}
 
 {% docs czrm_salesforce__col__approval_outcome %}
@@ -130,6 +182,14 @@ Campo preenchido via flow sempre que é iniciado um processo de aprovação para
 ID do Group (Queue) de aprovação desta UO (UO_<SHORTNAME>_APPROVAL). Preenchido pelo SyncUOSetup (criação da UO) ou pelo QueueMembershipService.ApprovalQueueJob. Usado pelos fluxos de aprovação para resolver o aprovador dos Andamentos da OS.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__approval_rejection_reason %}
+Por que o artigo foi devolvido na última aprovação. Corrija e reenvie.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__approval_submission_comments %}
+Comentário enviado ao aprovador
+{% enddocs %}
+
 {% docs czrm_salesforce__col__approve_decision_datetime %}
 Campo preenchido via flow sempre que é finalizado um processo de aprovação para o registro de andamento
 {% enddocs %}
@@ -140,6 +200,30 @@ Caso o evento tenha passado por um processo de aprovação é armazenado neste c
 
 {% docs czrm_salesforce__col__aps %}
 Lookup para o registro de recorte administrativo do tipo APS (Área Programática)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__article_created_by_id %}
+Usuário que criou o artigo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__article_created_date %}
+Data de criação do artigo (não da versão)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__article_number %}
+Número do artigo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__article_total_view_count %}
+Total de visualizações do artigo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__article_type %}
+Tipo do artigo (carta, FAQ, procedimento)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__ask_for_attachment %}
+Agente pede foto/vídeo do local
 {% enddocs %}
 
 {% docs czrm_salesforce__col__asset_id %}
@@ -178,8 +262,8 @@ Ordem de exibição do atributo no formulário no momento da resposta. Permite r
 Tipo do atributo (Text, TextArea, Number, Date, DateTime, Picklist, Multipicklist, Checkbox, Phone, Email, Endereco, Customizado) no momento da resposta. Define qual campo de valor está preenchido nesta linha.
 {% enddocs %}
 
-{% docs czrm_salesforce__col__available_for_citizen %}
-Define se o serviço ficará visível para solicitação direta nos canais de atendimento ao cidadão.
+{% docs czrm_salesforce__col__autoservice_category_id %}
+Categoria do serviço habilitada para abertura de chamado
 {% enddocs %}
 
 {% docs czrm_salesforce__col__badge_text %}
@@ -254,8 +338,16 @@ Campo técnico que permite que alguns flows executem sem esbarrar em regras de v
 ID do call center
 {% enddocs %}
 
+{% docs czrm_salesforce__col__campaign_key %}
+Chave da campanha (minúsculas, sem espaço), igual à cadastrada em HSM Campanha. Todas as perguntas da mesma campanha usam a mesma chave.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__can_store_pii_elsewhere %}
 Permitido armazenar dados pessoais em outros locais
+{% enddocs %}
+
+{% docs czrm_salesforce__col__canal %}
+Canal em que a pesquisa foi respondida
 {% enddocs %}
 
 {% docs czrm_salesforce__col__canal_atendimento %}
@@ -286,6 +378,10 @@ Número do protocolo
 Tipo do protocolo
 {% enddocs %}
 
+{% docs czrm_salesforce__col__caso_avaliado_id %}
+Protocolo avaliado (`Case`)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__categoria %}
 Campo N1 para catalogação do protocolo
 {% enddocs %}
@@ -303,11 +399,15 @@ Cidade
 {% enddocs %}
 
 {% docs czrm_salesforce__col__close_reason %}
-Motivo de fechamento
+Motivo de Fechamento
 {% enddocs %}
 
 {% docs czrm_salesforce__col__closed_date %}
 Data de fechamento
+{% enddocs %}
+
+{% docs czrm_salesforce__col__closing_event %}
+Evento de fechamento que disparou a pesquisa
 {% enddocs %}
 
 {% docs czrm_salesforce__col__codbairro %}
@@ -316,6 +416,14 @@ Código com zero à esquerda (ex: \"013\"). External ID para upsert.
 
 {% docs czrm_salesforce__col__codbnum %}
 Código inteiro. Chave de join com cod_bairro do Logradouro__c.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__codigo %}
+Código da categoria (auto-number, ex.: CAT-00005)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__codigo_ipp %}
+Código da divisão no IPP
 {% enddocs %}
 
 {% docs czrm_salesforce__col__comentarios_de_solucao %}
@@ -374,8 +482,44 @@ Origem de criação
 ID do Group (Queue) de aprovacao de conteudo desta UO (UO_<SHORTNAME>_APV_CONTENT). Preenchido somente em UOs do tipo Orgao (N1).
 {% enddocs %}
 
+{% docs czrm_salesforce__col__content_event_name %}
+Só para evento com data. Depois do último dia (Conteúdo válido até), o agente responde que o evento já acabou.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__content_key %}
+Chave estável do item de conteúdo (ex.: smde-01-003). Usada pela carga/recarga.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__content_source %}
+Origem do conteúdo (órgão/documento e data).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__content_theme %}
+Bloco temático do conteúdo de turismo (blocos do FAQ Riotur/SMDE).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__content_valid_until %}
+Após esta data a entrada deixa de ser devolvida ao agente (com Nome do evento, vira aviso de evento encerrado por 60 dias). Vazio = sem validade definida.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__content_verified_on %}
+Data em que os dados (preços, horários, datas) foram verificados pela fonte.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__convictions_count %}
 Número de condenações
+{% enddocs %}
+
+{% docs czrm_salesforce__col__cost_type %}
+Classificação do custo do serviço
+{% enddocs %}
+
+{% docs czrm_salesforce__col__cost_value %}
+Valor em reais (preencher apenas se Tipo de Custo = Pago)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__cost_value_text %}
+Valor do custo em texto livre, quando não é um valor numérico fixo
 {% enddocs %}
 
 {% docs czrm_salesforce__col__country %}
@@ -410,12 +554,16 @@ Nome do LWC customizado a renderizar quando Field_Type__c = Customizado.
 Campo `Created_date__c` do Salesforce. Na prática coincide com `created_date` em todas as linhas observadas — a distinção documentada na origem ("data informada pelo órgão") não se confirma nos dados.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__data_da_resposta %}
+Data/hora em que o cidadão respondeu
+{% enddocs %}
+
 {% docs czrm_salesforce__col__data_fechamento %}
 Data/hora em que a WorkOrder foi fechada (status Fechado ou Cancelado). Gravado automaticamente no after insert/update. É a fonte da janela pós-fechamento de Ouvidoria (CZRM-2369). Não confundir com WorkOrder.EndDate, que não é populado nesta org.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__data_hora_andamento %}
-Referência de negócio do andamento (dataHora do órgão), com checagem de sanidade. Não usar Publication_Datetime__c.
+Data e hora do andamento informada pelo órgão externo (dataHora do payload da integração), após checagem de sanidade. É a referência de negócio do fato para relatórios com o órgão. Não é a data de criação do registro (`created_date`) nem a data de publicação (`publication_datetime`); não serve para definir o andamento mais recente (regra canônica: `created_date` DESC, `id` DESC, excluindo Rascunho). Preenchida apenas em andamentos vindos de integração — fica vazia em todo andamento criado no CRM.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__data_hora_de_resolucao %}
@@ -447,7 +595,7 @@ Campo de área de texto que recebe a descrição resumida do caso a partir de um
 {% enddocs %}
 
 {% docs czrm_salesforce__col__description %}
-Descrição da conta
+Descrição do registro
 {% enddocs %}
 
 {% docs czrm_salesforce__col__detalhe %}
@@ -488,6 +636,10 @@ Enviar e-mail aos membros
 
 {% docs czrm_salesforce__col__door_number %}
 Numero da porta separado do logradouro. Compatibilidade com SGRC.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__duplicate_scope %}
+Escopo do controle de duplicidade
 {% enddocs %}
 
 {% docs czrm_salesforce__col__duration %}
@@ -578,8 +730,24 @@ Fim do dia
 ID do direito
 {% enddocs %}
 
+{% docs czrm_salesforce__col__entitlement_process %}
+Unidade do prazo (dias ou horas)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__equivalence_analysis_at %}
 Momento em que a analise de equivalencia pos-criacao terminou (com ou sem agrupamento). O gate do m1 usa este carimbo para nao liberar a ocorrencia antes da relationship existir - evita chamado duplicado no orgao.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__equivalence_max_window %}
+Janela retroativa (dias) para equivalência
+{% enddocs %}
+
+{% docs czrm_salesforce__col__equivalence_mechanism %}
+Mecanismo de equivalência (logradouro+número, raio...)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__equivalence_radius %}
+Raio em metros para equivalência por proximidade
 {% enddocs %}
 
 {% docs czrm_salesforce__col__equivalent_count %}
@@ -595,31 +763,31 @@ Campo que indica se o caso está ou não em uma fila
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_default_et_page %}
-Página padrão do Marketing Cloud
+Default Marketing Cloud Page
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_default_mid %}
-MID padrão
+Default MID
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_exact_target_for_app_exchange_admin %}
-Marketing Cloud para administrador do AppExchange
+Marketing Cloud for AppExchange Admin
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_exact_target_for_app_exchange_user %}
-Marketing Cloud para usuário do AppExchange
+Marketing Cloud for AppExchange User
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_exact_target_o_auth_token %}
-Descontinuado
+@deprecated
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_exact_target_username %}
-Nome de usuário do Marketing Cloud
+Marketing Cloud Username
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_has_opted_out_of_mobile %}
-Cancelar recebimento mobile
+Mobile Opt Out
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_has_opted_out_of_mobile_pc %}
@@ -627,7 +795,7 @@ Cancelar recebimento mobile
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_mobile_country_code %}
-Código de país do celular
+Mobile Country Code
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_mobile_country_code_pc %}
@@ -635,15 +803,19 @@ Código de país do celular
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_valid_exact_target_admin %}
-Administrador válido do Marketing Cloud
+Valid Marketing Cloud Admin
 {% enddocs %}
 
 {% docs czrm_salesforce__col__et4ae5_valid_exact_target_user %}
-Usuário válido do Marketing Cloud
+Valid Marketing Cloud User
 {% enddocs %}
 
 {% docs czrm_salesforce__col__event_comments %}
 Campo de texto longo que permite o registro do relato associado ao andamento. Acomoda pareceres descritivos e também interações via portal do cidadão.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__event_name %}
+Event_Name__c: lookup para o tipo de evento (work_order_update_event), que traz o nome legível do andamento
 {% enddocs %}
 
 {% docs czrm_salesforce__col__event_type %}
@@ -666,6 +838,10 @@ URL/endpoint do webservice de integração definido no SGRC. Preenchido apenas p
 Chave de idempotência da resposta, composta por Ordem de Serviço + Atributo (ou chave própria para atributos customizados como o COMLURB). Usada para upsert sem duplicar linhas.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__external_links %}
+JSON array de hyperlinks externos do serviço. Editado via componente LWC.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__external_ticket_id %}
 Número do chamado no sistema do órgão (codigoOcorrencia). Referência; não parear com a categoria do serviço.
 {% enddocs %}
@@ -683,7 +859,7 @@ Nome da favela/comunidade onde a ocorrencia esta localizada. Preenchido do IPP F
 {% enddocs %}
 
 {% docs czrm_salesforce__col__fax %}
-Fax da conta
+Fax
 {% enddocs %}
 
 {% docs czrm_salesforce__col__federation_identifier %}
@@ -702,6 +878,14 @@ Define o data type do campo (Text, Picklist, etc.) que será exibido no formulá
 Nome
 {% enddocs %}
 
+{% docs czrm_salesforce__col__first_published_date %}
+Primeira publicação do artigo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__fixar_destaque %}
+Fixa o artigo como destaque
+{% enddocs %}
+
 {% docs czrm_salesforce__col__forecast_enabled %}
 Permitir previsão
 {% enddocs %}
@@ -710,20 +894,28 @@ Permitir previsão
 Guarda o JSON das respostas do formulario do servico de destino preenchidas na transferencia, ate a aprovacao da WOU. Ao aprovar, as respostas sao gravadas em WorkOrder_Attribute_Answer__c antes de montar o payload do orgao.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__form_fields_count %}
+Quantidade de campos no formulário do serviço
+{% enddocs %}
+
 {% docs czrm_salesforce__col__form_section %}
 Define em qual agrupamento visual do formulário dinâmico este atributo será exibido. Esta informação é consumida pelo componente LWC para organizar os campos em seções (Accordions) na tela de atendimento, separando dados do cidadão, informações gerais da ocorrência e campos técnicos específicos.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__fsl_is_fill_in_candidate %}
-É candidato a preenchimento
+Is Fill In Candidate
 {% enddocs %}
 
 {% docs czrm_salesforce__col__fsl_prevent_geocoding_for_chatter_actions %}
-Impedir geocodificação para ações do Chatter
+Prevent Geocoding For Chatter Actions
 {% enddocs %}
 
 {% docs czrm_salesforce__col__fsl_scheduling_priority %}
-Prioridade de agendamento
+Scheduling Priority
+{% enddocs %}
+
+{% docs czrm_salesforce__col__full_description %}
+Descrição completa do serviço exibida no Portal
 {% enddocs %}
 
 {% docs czrm_salesforce__col__full_photo_url %}
@@ -766,6 +958,10 @@ Tipo
 Campo fórmula que indica se houve um processo de aprovação para o registgro de andamento.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__has_equivalence %}
+Se o sistema busca chamados similares antes de abrir
+{% enddocs %}
+
 {% docs czrm_salesforce__col__has_equivalents %}
 Indica que esta OS e uma agrupadora, ou seja, possui OS equivalentes vinculadas a ela (WorkOrder_Relationship__c com Tipo = Equivalencia). Derivado de Equivalent_Count__c, por isso e sempre consistente com o vinculo real.
 {% enddocs %}
@@ -798,8 +994,12 @@ Retenção de privacidade
 Telefone residencial
 {% enddocs %}
 
+{% docs czrm_salesforce__col__how_to_request %}
+Instruções para o cidadão solicitar o serviço
+{% enddocs %}
+
 {% docs czrm_salesforce__col__id %}
-ID da conta
+ID do registro
 {% enddocs %}
 
 {% docs czrm_salesforce__col__ignore_validation_rule %}
@@ -842,8 +1042,12 @@ Número do chamado usado na integração = base + WorkOrderNumber. Fonte da faix
 Origem do chamado quando criado pela integração (marcador anti-loop). Ex.: DEFESA.
 {% enddocs %}
 
-{% docs czrm_salesforce__col__internal_only %}
-Somente abertura interna: quando marcado, o serviço não fica disponível para abertura de chamado pelo cidadão. Substitui Available_For_Citizen__c (semântica invertida).
+{% docs czrm_salesforce__col__internal_script %}
+Roteiro interno de atendimento para a ouvidoria. Invisível para o usuário de integração do Portal.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__ipp_source_field_name %}
+Nome do campo de origem no IPP (rastreio de carga)
 {% enddocs %}
 
 {% docs czrm_salesforce__col__ipp_street_name %}
@@ -856,6 +1060,10 @@ Indica que o estagio de abrangencia foi executado com sucesso para esta WO.
 
 {% docs czrm_salesforce__col__is_active %}
 Ativo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__is_ai_enabled %}
+Categoria habilitada para o agente de IA
 {% enddocs %}
 
 {% docs czrm_salesforce__col__is_anonymous %}
@@ -902,6 +1110,10 @@ Indica se a conta pertence a um servidor da PCRJ com acesso externo (via portal 
 Indica se o local da ocorrencia esta dentro de uma area de favela/comunidade. Preenchido automaticamente pelo mapa via GeoJSON/IPP.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__is_free_formula %}
+Fórmula que indica se o serviço é gratuito, derivada do tipo de custo — substitui o antigo Is_Free__c
+{% enddocs %}
+
 {% docs czrm_salesforce__col__is_home_owner %}
 É proprietário de imóvel
 {% enddocs %}
@@ -912,6 +1124,10 @@ Verdadeiro quando a resposta pertence à seção interna (Atualização da OS), 
 
 {% docs czrm_salesforce__col__is_lai %}
 Sinaliza que este serviço faz parte do fluxo de Acesso à Informação (LAI). Usado pela API de consulta de chamados para classificar a ordem de serviço como \"Acesso à Informação\" na UI do Portal, sem alterar a categoria interna do serviço.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__is_latest_version %}
+Se esta é a versão atual do artigo
 {% enddocs %}
 
 {% docs czrm_salesforce__col__is_partner %}
@@ -943,7 +1159,7 @@ Indica se a Person Account presta serviço público (servidor/terceirizado/consu
 {% enddocs %}
 
 {% docs czrm_salesforce__col__is_reiteracao %}
-Reiteração
+Reiteracao
 {% enddocs %}
 
 {% docs czrm_salesforce__col__is_replicated %}
@@ -984,6 +1200,22 @@ ID do contato Jigsaw
 
 {% docs czrm_salesforce__col__justification %}
 Justificativa selecionada para o andamento. Vinculada ao catálogo global de justificativas. Preenchida quando o evento configurado possui justificativas associadas via Event_Config_Justification__c.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__knowledge_article__record_type_developer_name %}
+Developer name do tipo de registro (evita join)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__knowledge_article__responsible_org_unit %}
+Órgão responsável pela carta (texto)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__knowledge_article__slug %}
+Slug do artigo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__knowledge_article_id %}
+ID do artigo (estável entre versões)
 {% enddocs %}
 
 {% docs czrm_salesforce__col__landmark %}
@@ -1030,6 +1262,10 @@ Data da última modificação
 Sobrenome
 {% enddocs %}
 
+{% docs czrm_salesforce__col__last_published_date %}
+Última publicação
+{% enddocs %}
+
 {% docs czrm_salesforce__col__last_referenced_date %}
 Data da última referência
 {% enddocs %}
@@ -1056,6 +1292,14 @@ Latitude
 
 {% docs czrm_salesforce__col__latitude_display %}
 Exibe a latitude do endereco da OS em formato texto.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__legacy_pref_rio_id %}
+ID do artigo no sistema legado do Pref.Rio. Utilizado para migração incremental e upsert.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__legislation %}
+JSON array de referências legislativas do serviço. Editado via componente LWC.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__line_item_count %}
@@ -1118,10 +1362,6 @@ Estado/Província de correspondência
 Logradouro de correspondência
 {% enddocs %}
 
-{% docs czrm_salesforce__col__main_organizational_unit %}
-Órgão central do servidor (sincronizado do User.main_organizational_unit__c). Picklist governada pelo GVS main_organizational_unit.
-{% enddocs %}
-
 {% docs czrm_salesforce__col__manager_id %}
 ID do gerente
 {% enddocs %}
@@ -1167,7 +1407,7 @@ Motivo pelo qual o serviço não pôde ser executado. Preenchido pelo executor n
 {% enddocs %}
 
 {% docs czrm_salesforce__col__name %}
-Nome da conta
+Nome do registro (campo Name do objeto no Salesforce; em alguns objetos é um código auto-numerado)
 {% enddocs %}
 
 {% docs czrm_salesforce__col__namespace_prefix %}
@@ -1186,8 +1426,16 @@ Exclusivo do Record Type 'Órgão'. Classifica a natureza institucional da UO.
 Bairro
 {% enddocs %}
 
+{% docs czrm_salesforce__col__next_review_date %}
+Próxima data de revisão do conteúdo
+{% enddocs %}
+
 {% docs czrm_salesforce__col__no_number %}
 Indica que o local da ocorrencia nao possui numero. Quando marcado, o campo de nome de via nao oficial pode ser preenchido.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__nome %}
+Nome da divisão administrativa (ex.: Subprefeitura da Zona Norte I)
 {% enddocs %}
 
 {% docs czrm_salesforce__col__nome_cidadao_assinatura %}
@@ -1196,6 +1444,10 @@ Campo que define o nome do usuário que abriu o ticket, consolidando dos campos 
 
 {% docs czrm_salesforce__col__nome_completo %}
 Campo fórmula para exibir o nome completo sem exibir o campo de tratamento.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__nome_da_pesquisa %}
+Nome da pesquisa aplicada
 {% enddocs %}
 
 {% docs czrm_salesforce__col__nome_do_proprietario %}
@@ -1210,12 +1462,28 @@ Campo para compor o template padrão de resposta por e-mail
 Campo de nome fictício para ser usado por alguns times de atendimento que tem como procedimento não expor o nome real do atendente (Ex: Fila do atendimento Táxi Rio).
 {% enddocs %}
 
+{% docs czrm_salesforce__col__nota %}
+Nota atribuída à pergunta
+{% enddocs %}
+
+{% docs czrm_salesforce__col__nota_media %}
+Nota média da pesquisa (fórmula/rollup)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__notificacao_proprietario_sent %}
 Indica se a notificação ao proprietário da OS sobre a resposta a um andamento externo já foi processada, evitando reenvios em retriggers do registro.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__number_of_employees %}
 Funcionários
+{% enddocs %}
+
+{% docs czrm_salesforce__col__numero_pesquisa %}
+Número da pesquisa
+{% enddocs %}
+
+{% docs czrm_salesforce__col__numero_resposta %}
+Número da resposta
 {% enddocs %}
 
 {% docs czrm_salesforce__col__occupation %}
@@ -1250,12 +1518,28 @@ Origem do operador informado pelo órgão no reverso (ex.: PCRJ). Texto livre; n
 Telefone do operador informado pelo orgao no reverso departamental (m14).
 {% enddocs %}
 
-{% docs czrm_salesforce__col__origin %}
-Origem do protocolo
+{% docs czrm_salesforce__col__ordem_da_pergunta %}
+Ordem da pergunta no formulário
 {% enddocs %}
 
-{% docs czrm_salesforce__col__origin_service %}
-Serviço de origem de uma transferência de OS (Event_Type__c = Transfer_WO). Gravado no registro do andamento com o WorkOrder.Service__c vigente no momento da solicitação, porque a aprovação da transferência sobrescreve o serviço da OS com o destino e a origem deixaria de ser recuperável. Permite exibir \"Transferida de [origem] para [destino]\" na linha do tempo.
+{% docs czrm_salesforce__col__organizational_unity__main_organizational_unit %}
+Órgão central da Unidade Organizacional. Campo sincronizado com GVS main_organizational_unit (inclui SINC-RIO).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__organizational_unity__record_type_developer_name %}
+Indica o nome API do tipo de registro de Unidade Organizacional
+{% enddocs %}
+
+{% docs czrm_salesforce__col__orgao_central %}
+Órgão central do serviço (fórmula)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__origin %}
+Origem (canal) do protocolo ou da OS
+{% enddocs %}
+
+{% docs czrm_salesforce__col__origin_service_category %}
+Categoria de serviço em que a OS estava antes de uma transferência (`Event_Type__c = Transfer_WO`). Substitui o antigo `origin_service`. O serviço de origem sai da própria categoria: `service_category_config.service_id`.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__os_owner %}
@@ -1283,7 +1567,7 @@ Propriedade
 {% enddocs %}
 
 {% docs czrm_salesforce__col__parent_id %}
-ID da conta pai
+ID do registro pai (conta pai em account; protocolo pai em service_case)
 {% enddocs %}
 
 {% docs czrm_salesforce__col__parent_uo %}
@@ -1302,8 +1586,16 @@ Numero do passaporte do cidadao estrangeiro. Obrigatorio quando IsTourist__c = t
 Data de expiração da senha
 {% enddocs %}
 
+{% docs czrm_salesforce__col__pergunta %}
+Texto da pergunta
+{% enddocs %}
+
 {% docs czrm_salesforce__col__permite_atribuir_chamados %}
 Indica se a UO está habilitada para receber demandas através de filas ou se é uma UO de caráter somente gerencial
+{% enddocs %}
+
+{% docs czrm_salesforce__col__permitir_transferencia_sem_formulario %}
+Permite transferir sem preencher o formulário de destino
 {% enddocs %}
 
 {% docs czrm_salesforce__col__person_assistant_name %}
@@ -1462,8 +1754,12 @@ Pronomes
 Título
 {% enddocs %}
 
+{% docs czrm_salesforce__col__pesquisa_de_satisfacao_id %}
+Pesquisa (`CSAT__c`) à qual a resposta pertence (Master-Detail)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__phone %}
-Telefone da conta.
+Telefone
 {% enddocs %}
 
 {% docs czrm_salesforce__col__phone_1 %}
@@ -1502,6 +1798,10 @@ URL da foto
 Nível de papel no portal.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__posicao_home %}
+1 a 10. Vazio = não exibir na home. Posições repetidas são desempatadas pela data de publicação mais recente.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__possui_data_hora_resolucao_formula %}
 campo formula para controlar o campo data/hora resolução no layout do caso
 {% enddocs %}
@@ -1530,6 +1830,26 @@ ID do catálogo de preços
 Prioridade
 {% enddocs %}
 
+{% docs czrm_salesforce__col__procedure_audience %}
+Quem deve seguir ou executar este procedimento.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__procedure_purpose %}
+Objetivo do procedimento.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__procedure_steps %}
+Passos do procedimento, na ordem em que devem ser executados.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__procedure_warnings %}
+Avisos e ressalvas que o leitor precisa saber antes de seguir o procedimento.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__protocolo %}
+Número do protocolo como texto
+{% enddocs %}
+
 {% docs czrm_salesforce__col__protocolo_formula %}
 Gera o número de protocolo oficial no formato RIO-YY-XXXXXXXX
 {% enddocs %}
@@ -1555,7 +1875,11 @@ Codigo do Logradouro (CL) IPP da via da ocorrencia. Preenchido via enriqueciment
 {% enddocs %}
 
 {% docs czrm_salesforce__col__publication_datetime %}
-Data e hora em que o andamento foi publicado. Preenchido via flow quando o status passa para Publicado, com ou sem aprovação. Campo único de publicação (CZRM-2306).
+Data e hora em que o andamento passou para o status Publicado, por qualquer caminho (registro sem aprovação, aprovação pela tela, aprovação em lote, step de fundo ou integração). Gravada por flow (CZRM-2306) e não sobrescrita depois. É a data de publicação, não a do fato, e pode ser posterior a `created_date`. Não usar como referência de negócio do andamento (essa é `data_hora_andamento`) nem para ordenar a linha do tempo (usar `created_date`).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__publish_status %}
+Status de publicação: Online, Draft, Archived
 {% enddocs %}
 
 {% docs czrm_salesforce__col__qtd_emails_enviados %}
@@ -1564,6 +1888,18 @@ Campo que mede a quantidade de emails enviados dentro de um protocolo
 
 {% docs czrm_salesforce__col__qtd_emails_recebidos %}
 Campo que mede a quantidade de e-mails recebidos dentro de um protocolo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__quantidade_de_notas %}
+Quantidade de notas que compõem a média
+{% enddocs %}
+
+{% docs czrm_salesforce__col__question %}
+Pergunta que o artigo responde (FAQ). Inclua as palavras-chave que o cidadão usaria na busca.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__question_variations %}
+Reformulações da pergunta (pt-BR e inglês), separadas por " | ". Indexadas pela busca do agente (turismo_search).
 {% enddocs %}
 
 {% docs czrm_salesforce__col__queue_id %}
@@ -1598,10 +1934,6 @@ E-mails de informações do administrador
 E-mails informativos
 {% enddocs %}
 
-{% docs czrm_salesforce__col__record_type_developer_name %}
-Indica o nome API do tipo de registro de Unidade Organizacional
-{% enddocs %}
-
 {% docs czrm_salesforce__col__record_type_id %}
 ID do tipo de registro
 {% enddocs %}
@@ -1622,6 +1954,14 @@ OS citada por este andamento quando ele é registrado em outra OS (ex.: aviso de
 ID do contato superior (hierarquia de contatos).
 {% enddocs %}
 
+{% docs czrm_salesforce__col__required_docs %}
+Documentos que o cidadão precisa apresentar
+{% enddocs %}
+
+{% docs czrm_salesforce__col__responsavel_pelo_atendimento_id %}
+Usuário responsável pelo atendimento avaliado
+{% enddocs %}
+
 {% docs czrm_salesforce__col__response_deadline %}
 Armazena a data e hora limite calculada para resposta do cidadão. Campo só é aplicável quanto o tipo de andamento é \"Pedido de informação\". Caso não haja resposta dentro desse prazo, a ordem de serviço é cancelada automaticamente.
 {% enddocs %}
@@ -1638,6 +1978,26 @@ Andamento de origem (pedido de informação ao servidor) que esta resposta atend
 Órgão municipal (Nível 1) que detém a responsabilidade administrativa sobre a execução do serviço.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__responsible_org_unit_shortname %}
+Sigla do órgão responsável
+{% enddocs %}
+
+{% docs czrm_salesforce__col__resposta_multipicklist %}
+Valores selecionados na múltipla escolha
+{% enddocs %}
+
+{% docs czrm_salesforce__col__resposta_texto %}
+Resposta em texto livre
+{% enddocs %}
+
+{% docs czrm_salesforce__col__resposta_texto_resumida %}
+Resposta em texto, versão resumida
+{% enddocs %}
+
+{% docs czrm_salesforce__col__resumo %}
+Resumo do artigo
+{% enddocs %}
+
 {% docs czrm_salesforce__col__role_id %}
 Guarda o ID do papel associado à UO
 {% enddocs %}
@@ -1650,6 +2010,10 @@ ID da ordem de serviço raiz
 CZRM-1785. Marcado quando o roteamento por abrangencia nao concluiu e a OS foi atribuida a fila de falhas de roteamento. Diferente de Is_Abrangencia__c, que apenas indica que o estagio de roteamento foi executado.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__routing_type %}
+Tipo de roteamento (fila/UO ou fechado no ato)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__rp %}
 Lookup para o registro de recorte administrativo do tipo RP
 {% enddocs %}
@@ -1658,8 +2022,16 @@ Lookup para o registro de recorte administrativo do tipo RP
 Tratamento
 {% enddocs %}
 
+{% docs czrm_salesforce__col__scheduled_publication_date %}
+Data agendada para publicação
+{% enddocs %}
+
 {% docs czrm_salesforce__col__section %}
 Seção do formulário dinâmico à qual o atributo pertencia (abertura ou atualização da OS). Usada para separar as respostas visíveis ao cidadão das internas.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__self_service_channels %}
+Canais em que o cidadão pode abrir: Portal, WhatsApp_Texto, WhatsApp_Voz
 {% enddocs %}
 
 {% docs czrm_salesforce__col__send_individual_data %}
@@ -1686,16 +2058,88 @@ Quantidade de agendamentos de serviço
 Atributo do formulário dinâmico respondido nesta linha. Chave usada pelo roteamento condicional e pelo SLA para localizar o valor da resposta.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__service_attribute_library__integracao_ativa %}
+Atributo usado no mapeamento de integração (IDA). Edição travada no Painel SUBTD.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_attribute_library__is_active %}
+Define se o campo está disponível para uso. Caso desativado, não aparecerá no formulário.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_attribute_library__unique_key %}
+Slug do rótulo do atributo, gerado por trigger (SlugService). Usado para impedir dois atributos com o mesmo rótulo dentro da org. Não é referencial externo — para integração use SGRC_Attribute_Id__c.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_case__record_type_developer_name %}
+Indica o developer name do tipo de registro do caso
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_case__tem_dados_departamentais %}
+True quando o protocolo do reverso possui dados departamentais (solicitante/operador nome ou telefone). Governa a visibilidade condicional no layout.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_catalog__is_active %}
+Controle de disponibilidade. Se desmarcado, o serviço é removido das opções de seleção no sistema.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_catalog__record_type_developer_name %}
+Indica o nome API do tipo de registro de Unidade Organizacional.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__service_catalog_formula %}
 Nome e categoria do serviço em texto puro. Consumido por e-mails transacionais (nova solicitação, andamento da OS, pedido de informação) — NÃO adicionar HYPERLINK() aqui, pois o valor é injetado sem sanitização no corpo dos e-mails. Para exibição clicável em UI usar Service_Hyperlink__c.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_catalog_id %}
+Serviço do catálogo ao qual a carta se refere
 {% enddocs %}
 
 {% docs czrm_salesforce__col__service_category %}
 Categoria do serviço (Solicitação, Reclamação, Informação, etc.). Define o SLA, regras de roteamento, campos de formulário e outros parâmetros aplicáveis a esta OS.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__service_category_config__business_hours_id %}
+Calendário de atendimento usado no prazo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_category_config__categoria %}
+Categoria da manifestação (`Solicitação`, `Reclamação`, `Denúncia`...) — **é o rótulo que o usuário vê**
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_category_config__external_integration_key %}
+Chave de integração externa
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_category_config__integracao_ativa %}
+Registro usado na integração (edição travada no painel)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_category_config__is_active %}
+Categoria ativa
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_category_config__is_confidential %}
+Chamados desta categoria são sigilosos
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_category_config__unique_key %}
+Chave técnica única do registro
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_channels %}
+JSON array de canais de atendimento do serviço. Editado via componente LWC.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__service_contract_id %}
 ID do contrato de serviço
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_deadline %}
+Prazo de atendimento (valor numérico)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_exclusions %}
+O que o serviço não cobre / limitações
 {% enddocs %}
 
 {% docs czrm_salesforce__col__service_form_config %}
@@ -1718,8 +2162,60 @@ Campo fórmula que permite exibição de hyperlink para o registro a partir de l
 Exibe o nome do serviço como hyperlink para a categoria do serviço. Uso exclusivo de UI (compact layout, list views). NÃO usar em e-mails ou comunicações externas: o valor contém marcação HTML de âncora.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__service_id %}
+Serviço (`Service_Catalog__c`) ao qual a categoria pertence (Master-Detail)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__service_name %}
 Campo preenchido via flow com intuito de permitr gravar o nome do serviço com mais de 80 caracteres. Terceiro nível de classificação (N3), identificando especificamente o serviço que está sendo solicitado.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_result %}
+O que o cidadão recebe ao final da solicitação
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_slug %}
+Slug do serviço no portal
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_summary %}
+Breve descrição exibida no card do serviço no Portal
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_time_text %}
+Use quando o prazo não puder ser expresso em número + unidade. Ex.: Até 24 horas (emergência) ou até 15 dias corridos (preventiva).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_time_unit %}
+Unidade do prazo de atendimento
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_time_value %}
+Quantidade de tempo para atendimento (ex: 15, 30, 90)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__servico_avaliado_id %}
+OS avaliada (`WorkOrder`)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__servico_hierarquia %}
+Hierarquia Tema > Subtema > Serviço em texto único
+{% enddocs %}
+
+{% docs czrm_salesforce__col__servico_nome %}
+Nome do serviço (fórmula, evita join)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__sessao_de_mensagem_avaliada_id %}
+Sessão de mensageria avaliada, quando a pesquisa veio de chat
+{% enddocs %}
+
+{% docs czrm_salesforce__col__sgrc_classificacao_id %}
+ID da classificação no SGRC
+{% enddocs %}
+
+{% docs czrm_salesforce__col__sgrc_legacy_crm_category_id %}
+ID da categoria no SGRC (legado)
 {% enddocs %}
 
 {% docs czrm_salesforce__col__sgrc_legacy_crm_subtype_id %}
@@ -1842,6 +2338,10 @@ Nome do solicitante do reverso (m14). Texto livre - sem Person Account/CPF.
 Telefone do solicitante informado pelo orgao no reverso departamental (m14).
 {% enddocs %}
 
+{% docs czrm_salesforce__col__soma_das_notas %}
+Soma das notas que compõem a média
+{% enddocs %}
+
 {% docs czrm_salesforce__col__source_id %}
 ID da origem do protocolo
 {% enddocs %}
@@ -1870,16 +2370,20 @@ Estado/Província
 Status
 {% enddocs %}
 
+{% docs czrm_salesforce__col__status_badge %}
+Selo de status exibido no card do portal
+{% enddocs %}
+
 {% docs czrm_salesforce__col__status_category %}
 Categoria do status
 {% enddocs %}
 
 {% docs czrm_salesforce__col__status_especifico_orgao %}
-statusEspecifico cru informado pelo órgão (contrato da VOLTA — não perder). Base do de-para CMT1.
+Texto literal do status enviado pelo órgão (ex.: `ABERTA-ENCAMINHADA`, `DEVOLVIDO (11)`), preservado como contrato de volta. Não é padronizado — varia caixa, sufixo e grafia — e serve para auditoria e como base do de-para, não para agrupar ou filtrar.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__status_normalizado %}
-Status do órgão já normalizado (de-para 1 / CMT1). Distingue casos que reusam o mesmo evento (ex.: 21 x 16).
+Status do órgão traduzido para a lista canônica do CRM. Primeiro de-para em `Integration_Status_Map__mdt` (92 registros, chave `Sigla__c` + status bruto, curinga `*`); depois `Integration_Event_Map__mdt` (13 registros), que define qual evento de andamento do Salesforce é criado e qual status a OS assume. É o campo para agrupar e medir — nunca o status específico do órgão.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__stay_in_touch_note %}
@@ -1930,6 +2434,10 @@ Segundo nível de classificação (N2), que detalha a área do serviço vinculad
 Campo fórmula que permite exibição do subtema sem formato lookup.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__subtipo_externo %}
+Subtipo informado pelo órgão (contrato de integração)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__subtotal %}
 Subtotal
 {% enddocs %}
@@ -1950,6 +2458,14 @@ Nome
 Telefone
 {% enddocs %}
 
+{% docs czrm_salesforce__col__support_section %}
+Seção do suporte (classificação interna)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__support_theme %}
+Tema do suporte (classificação interna)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__survey_invitation_sent %}
 Indica se houve envio de convite de pesquisa para esse protocolo.
 {% enddocs %}
@@ -1960,6 +2476,10 @@ Carimbo de modificação do sistema
 
 {% docs czrm_salesforce__col__target_account %}
 Servidor destinatário individual de um andamento externo (\"Pedido de informação ao servidor\"). Mutuamente exclusivo com Target_Group__c.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__target_audience %}
+Público(s) ao qual o serviço se destina
 {% enddocs %}
 
 {% docs czrm_salesforce__col__target_group %}
@@ -1978,16 +2498,20 @@ Imposto
 Contato telefônico geral não pessoal do órgão (permanente ao longo das gestões)
 {% enddocs %}
 
-{% docs czrm_salesforce__col__tem_dados_departamentais %}
-True quando o protocolo do reverso possui dados departamentais (solicitante/operador nome ou telefone). Governa a visibilidade condicional no layout.
-{% enddocs %}
-
 {% docs czrm_salesforce__col__theme %}
 Primeiro nível de classificação (N1), agrupando serviços por grandes áreas temáticas da prefeitura.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__theme_formula %}
 Campo fórmula que permite exibição do tema sem formato lookup.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__theme_n1 %}
+Tema (N1) do serviço, em texto
+{% enddocs %}
+
+{% docs czrm_salesforce__col__theme_n2 %}
+Subtema (N2) do serviço, em texto
 {% enddocs %}
 
 {% docs czrm_salesforce__col__ticker_symbol %}
@@ -2002,12 +2526,20 @@ Fuso horário
 Indica a natureza do vínculo entre as ordens de serviço.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__tipo_da_resposta %}
+Tipo da resposta (nota, texto, múltipla escolha...)
+{% enddocs %}
+
 {% docs czrm_salesforce__col__tipo_de_registro_name_formula %}
 Campo formula que indica o tipo de registro do caso. Criado para impedir que usuários tentem converter o tipo de registro a partir do layout da página
 {% enddocs %}
 
 {% docs czrm_salesforce__col__tipo_de_usuario %}
 Indica o perfil do usuário que está entrando em contato
+{% enddocs %}
+
+{% docs czrm_salesforce__col__tipo_externo %}
+Tipo informado pelo órgão (contrato de integração)
 {% enddocs %}
 
 {% docs czrm_salesforce__col__tipo_solicitante %}
@@ -2022,6 +2554,14 @@ Título
 Nível de senioridade
 {% enddocs %}
 
+{% docs czrm_salesforce__col__titulo %}
+Título do artigo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__titulo_do_servico_automatico %}
+Marque para o título do artigo ser sempre o nome do serviço. Desmarque para digitar um título próprio (até 120 caracteres).
+{% enddocs %}
+
 {% docs czrm_salesforce__col__total_price %}
 Preço total
 {% enddocs %}
@@ -2030,12 +2570,20 @@ Preço total
 Campo exclusivo para registrar a transação recebida de sistemas externos dos órgãos através de integração com Mulesoft
 {% enddocs %}
 
-{% docs czrm_salesforce__col__transfer_target %}
-Armazena o ID do serviço destino e da categoria config para transferência de OS. Formato: {serviceId},{categoryConfigId}.
+{% docs czrm_salesforce__col__target_service_category %}
+Categoria de serviço (`Service_Category_Config__c`) de destino de uma transferência de OS. Substitui o antigo `transfer_target` (texto `serviceId,categoryConfigId`). O serviço de destino sai da própria categoria: `service_category_config.service_id`, pois a categoria aponta para o serviço.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__transfer_sla_block_percent %}
+Percentual do prazo que trava a transferência
+{% enddocs %}
+
+{% docs czrm_salesforce__col__type %}
+Tipo do recorte: Subprefeitura, Área de Planejamento (AP), APS, RA, CRE...
 {% enddocs %}
 
 {% docs czrm_salesforce__col__unique_key %}
-Slug do rótulo do atributo, gerado por trigger (SlugService). Usado para impedir dois atributos com o mesmo rótulo dentro da org. Não é referencial externo — para integração use SGRC_Attribute_Id__c.
+Chave composta gerada automaticamente (Record Type + ID do Tema + ID do Subtema + Nome do Serviço) que garante a unicidade da combinação. Impede a criação de registros duplicados para o mesmo serviço dentro da mesma hierarquia. Preenchida por Flow Before Save — não editar manualmente.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__unity_type %}
@@ -2044,6 +2592,26 @@ Indica o tipo da unidade organizacional: Órgão (N1), Unidade Administrativa (s
 
 {% docs czrm_salesforce__col__uo_informada_orgao %}
 Unidade organizacional informada pelo órgão no andamento (siglaUnidadeOrganizacional). Texto, sem match com a base do Salesforce.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__uo_responsavel %}
+UO responsável — **texto livre**, não é lookup; para cruzar use a OS
+{% enddocs %}
+
+{% docs czrm_salesforce__col__url_name %}
+Slug da URL do artigo
+{% enddocs %}
+
+{% docs czrm_salesforce__col__url_prefrio_pre_golive %}
+URL canônica do artigo no portal Pref.Rio (carta de serviços), capturada no pré go-live. Origem: data.slug + categoria do BigQuery.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__user__cpf %}
+Chave de ligação (External ID) entre User e Person Account por CPF. NÃO único: permite até 2 Users do mesmo CPF (1 interno + 1 externo); a cardinalidade é garantida por Validation Rule.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__user__main_organizational_unit %}
+Órgão central ao qual o usuário pertence. Obrigatório para controle de licenças e agrupamento.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__user_external %}
@@ -2426,12 +2994,20 @@ Tipo de usuário
 Nome de usuário
 {% enddocs %}
 
+{% docs czrm_salesforce__col__validation_badge %}
+Selo de validação do conteúdo
+{% enddocs %}
+
 {% docs czrm_salesforce__col__validation_error_message %}
 Mensagem de erro padrão exibida quando o Regex falha.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__validation_regex %}
 Expressão regular para validar o formato do dado inserido pelo usuário.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__validation_status %}
+Status de validação do artigo
 {% enddocs %}
 
 {% docs czrm_salesforce__col__valores_cadastrados %}
@@ -2474,6 +3050,10 @@ Valor da resposta para atributos do tipo Number. Tipado para permitir somas e ag
 Valor da resposta para atributos dos tipos Text, Phone, Email e Picklist.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__version_number %}
+Número da versão
+{% enddocs %}
+
 {% docs czrm_salesforce__col__website %}
 Website
 {% enddocs %}
@@ -2494,7 +3074,39 @@ Ordem de serviço destino do vínculo (a WO relacionada).
 Quando preenchido, indica que existe um pacote de eventos de andamento padrão para todos os serviços daquele órgão
 {% enddocs %}
 
-{% docs czrm_salesforce__col__work_order %}
+{% docs czrm_salesforce__col__work_order__categoria %}
+Indica a categoria do serviço associado a ordem do serviço
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order__is_anonymous %}
+Indica que a ordem de serviço foi aberta anonimamente
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order__main_organizational_unit %}
+Órgão central responsável pelo serviço
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order__operador_nome %}
+Nome do operador informado pelo órgão no reverso (texto; não é usuário do Salesforce).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order__operador_telefone %}
+Telefone do operador informado pelo orgao no reverso (m14).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order__origin %}
+Canal de origem onde o serviço foi ingressado.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order__solicitante_telefone %}
+Telefone do solicitante informado pelo orgao no reverso (m14).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order__tem_dados_departamentais %}
+True quando a OS do reverso possui dados departamentais (solicitante/operador nome ou telefone). Governa a visibilidade condicional no layout.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order_attribute_answer__work_order %}
 Ordem de Serviço à qual a resposta do atributo pertence. Relacionamento Mestre-Detalhe: herda o compartilhamento da OS e é excluído em cascata com ela.
 {% enddocs %}
 
@@ -2502,3 +3114,30 @@ Ordem de Serviço à qual a resposta do atributo pertence. Relacionamento Mestre
 Número da ordem de serviço
 {% enddocs %}
 
+{% docs czrm_salesforce__col__work_order_update__created_date %}
+Campo formula que indica a data e hora de criação da OS (campo original não aparece na flexipage)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order_update__status %}
+Situação do registro de andamento no fluxo do CRM: Publicado, Aguardando aprovação, Rejeitado, Cancelado, Rascunho, Aguardando resposta, Resposta recebida, Aguardando aceite no órgão, Aguardando retorno do órgão ou Devolvido. Registros só são considerados oficiais quando o status é Publicado. Não confundir com o status da OS (`work_order.status`) nem com o status informado pelo órgão (`status_normalizado`).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order_update__work_order %}
+Relacionamento que vincula o presente andamento ao registro mestre da Ordem de Serviço (WorkOrder).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order_update_event__event_type %}
+Tipo do evento (Event_Type__c), classificação técnica do andamento
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order_update_event__name %}
+Nome do evento de andamento (texto que o usuário vê)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order_update_event__unique_key %}
+Chave técnica única do evento (Unique_Key__c)
+{% enddocs %}
+
+{% docs czrm_salesforce__col__work_order_update_event_bundle_id %}
+Pacote de eventos de andamento associado
+{% enddocs %}
