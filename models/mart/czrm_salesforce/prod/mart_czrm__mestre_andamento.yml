@@ -9,7 +9,7 @@ models:
         description: '{{ doc("czrm_salesforce__mart__col__andamento_id") }}'
       - name: os_id
         data_type: string
-        description: '{{ doc("czrm_salesforce__mart__col__os_id") }}'
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_andamento__os_id") }}'
       - name: numero_os
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__numero_os") }}'
@@ -24,7 +24,7 @@ models:
         description: '{{ doc("czrm_salesforce__mart__col__tipo") }}'
       - name: status
         data_type: string
-        description: '{{ doc("czrm_salesforce__mart__col__status") }}'
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_andamento__status") }}'
       - name: titulo
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__titulo") }}'
@@ -46,3 +46,30 @@ models:
       - name: publicado_em
         data_type: datetime
         description: '{{ doc("czrm_salesforce__mart__col__publicado_em") }}'
+      - name: servico_origem_id
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__servico_origem_id") }}'
+      - name: servico_origem
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__servico_origem") }}'
+      - name: categoria_origem_id
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__categoria_origem_id") }}'
+      - name: categoria_origem
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__categoria_origem") }}'
+      - name: servico_destino_id
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__servico_destino_id") }}'
+      - name: servico_destino
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__servico_destino") }}'
+      - name: categoria_destino_id
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__categoria_destino_id") }}'
+      - name: categoria_destino
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__categoria_destino") }}'
+      - name: evento_nome
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__evento_nome") }}'

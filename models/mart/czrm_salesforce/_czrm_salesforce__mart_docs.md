@@ -15,11 +15,27 @@ Data/hora da última alteração da OS (`SystemModstamp`), em UTC. Muda a cada e
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__bairro %}
-Nome do bairro do local da ocorrência.
+Nome do bairro do local da ocorrência, obtido pela FK `neighborhood`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__canal_atendimento %}
-Canal de atendimento da OS (valor de API de Case.Origin). Gravado na criação: copiado do chamado pelo WorkOrderTrigger (WorkOrderOriginService) quando a OS tem chamado e o campo vem vazio; OS sem chamado grava o próprio canal.
+Canal de atendimento da OS (valor de API de Case.Origin). Gravado na criação: copiado do chamado pelo WorkOrderTrigger (WorkOrderOriginService) quando a OS tem chamado e o campo vem vazio; OS sem chamado grava o próprio canal. Substitui a leitura da fórmula Origin__c, que continua existindo.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__categoria_destino %}
+Categoria de destino da transferência (ex.: Solicitação, Reclamação).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__categoria_destino_id %}
+Categoria de serviço de destino da transferência (Service_Category_Config__c).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__categoria_origem %}
+Categoria de origem da transferência (ex.: Solicitação, Reclamação).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__categoria_origem_id %}
+Categoria de serviço de origem da transferência (Service_Category_Config__c vigente antes da transferência).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__cep %}
@@ -31,15 +47,15 @@ Município do local da ocorrência.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__codigo_logradouro %}
-Código do Logradouro (CL) IPP da via da ocorrência.
+Codigo do Logradouro (CL) IPP da via da ocorrencia. Preenchido via enriquecimento Apex apos confirmacao do endereco.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__complemento %}
-Complemento do endereço da ocorrência.
+Complemento do endereco da ocorrencia (apto, bloco, sala, casa, etc.).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__cpf %}
-CPF do cidadão.
+Campo de identificação única (CPF) do cidadão. Configurado como ID Externo para integração com sistemas externos.=. Possui Regra de Validação para garantir exatamente 11 dígitos numéricos.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__criado_em %}
@@ -55,31 +71,35 @@ Data do andamento: `coalesce(data_hora_andamento, created_date)`. Usa a data inf
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__descricao %}
-Relato do andamento: `coalesce(modified_comments, event_comments)`.
+Relato atual do andamento. Preenchido automaticamente na criação com o relato original e atualizado quando o Despachador Central aprova com modificação.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__descricao_wo %}
-Texto livre com a descrição da solicitação/problema registrado na OS.
+Texto livre com a descrição da solicitação/problema registrado na OS. Pode vir vazio ou com texto de teste.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__dono_nome %}
-Nome de quem está com a OS: o usuário ou a fila.
+Nome de quem está com a OS: o usuário, quando atribuída a uma pessoa, ou a fila, quando atribuída a um grupo.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__e_equivalencia %}
-Indica que esta OS foi agrupada por uma OS agrupadora (é membro de um agrupamento de equivalência). NÃO indica que a OS é agrupadora: para isso ver `qtd_equivalentes > 0`. A agrupadora permanece com este campo false.
+Indica que esta OS foi agrupada por uma OS agrupadora (e membro de um agrupamento de equivalencia). NAO indica que a OS e agrupadora: para isso usar Has_Equivalents__c. A agrupadora permanece com este campo false.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__email %}
-E-mail do cidadão.
+E-mail do cidadão (conta do tipo pessoa).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__encerrada %}
 Indica se a ordem de serviço está fechada considerando os status Fechado e Cancelado (o IsClosed nativo não trata Cancelado).
 {% enddocs %}
 
+{% docs czrm_salesforce__mart__col__evento_nome %}
+Nome legível do evento de andamento (WorkOrderUpdate_Event__c.Name), ex.: Poda de árvore executada.
+{% enddocs %}
+
 {% docs czrm_salesforce__mart__col__favela %}
-Nome da favela/comunidade onde a ocorrência está localizada.
+Nome da favela/comunidade onde a ocorrencia esta localizada. Preenchido do IPP Favelas_Urbanizacao ou GeoJSON local.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__fechada_em %}
@@ -87,11 +107,11 @@ Data/hora em que a WorkOrder foi fechada (status Fechado ou Cancelado). Gravado 
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__fila %}
-Nome da fila responsável pela OS.
+Nome da fila responsável pela OS. Preenchido apenas quando o dono é um grupo; vazio quando a OS está com uma pessoa.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__informado_em %}
-Data/hora do evento informada pelo órgão (`Data_Hora_Andamento__c`).
+Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__latitude %}
@@ -99,11 +119,19 @@ Latitude do local da ocorrência, em graus decimais (WGS84).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__logradouro %}
-Nome do logradouro sem o número.
+Nome do logradouro sem o número (ex.: `Avenida Olegário Maciel`), extraído pelo enriquecimento de endereço (Google Places).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__longitude %}
 Longitude do local da ocorrência, em graus decimais (WGS84).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__mestre_andamento__os_id %}
+Relacionamento que vincula o andamento à OS correspondente (`WorkOrder_c__c`).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__mestre_andamento__status %}
+Status do órgão normalizado (`Status_Normalizado__c`). Só existe em andamentos que carregam status do órgão (~18%).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__motivo_encerramento %}
@@ -111,11 +139,11 @@ Motivo informado no encerramento da OS (ex.: `Fechado com solução`, `Cancelado
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__nome_completo %}
-Nome completo do cidadão.
+Campo fórmula para exibir o nome completo sem exibir o campo de tratamento.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__numero %}
-Número da porta separado do logradouro.
+Número da porta separado do logradouro (ex.: `37`, `700`). Compatibilidade com o SGRC.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__numero_os %}
@@ -135,19 +163,19 @@ Chave da OS no Salesforce (`WorkOrder.Id`, 18 caracteres). Identifica a linha e 
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__os_pai_numero %}
-Número da OS pai, quando a OS é filha de outra.
+Número da OS pai, quando a OS é filha de outra (`parent_work_order_id`). Vazio nas OSs sem pai.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__precisao_geo %}
-Indica se a geolocalização do endereço foi obtida com precisão ROOFTOP.
+Indica se a geolocalizacao do endereco foi obtida com precisao ROOFTOP
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__prioridade %}
-Prioridade da OS. Valores normalizados: `Baixa`, `Média`, `Alta`.
+Prioridade da OS. Os valores misturam português e inglês (ex.: `Média`, `Low`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_assunto %}
-Assunto do protocolo.
+Assunto do protocolo, como registrado no atendimento.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_criado_em %}
@@ -159,15 +187,15 @@ Verdadeiro quando o protocolo está fechado.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_fechado_em %}
-Data/hora de fechamento do protocolo, em UTC.
+Data/hora de fechamento do protocolo (`ClosedDate`), em UTC. Vazio enquanto o protocolo está aberto.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_origem %}
-Canal de origem do protocolo.
+Canal de origem do protocolo (ex.: `App`, `Web`, `Telefone`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_prioridade %}
-Prioridade do protocolo.
+Prioridade do protocolo. Frequentemente vazia.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_status %}
@@ -179,19 +207,19 @@ Data/hora em que o andamento virou oficial (`publication_datetime`). Pode ser po
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__qtd_andamentos %}
-Quantidade de andamentos registrados para a OS.
+Quantidade de andamentos registrados para a OS (contagem em `work_order_update`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__qtd_equivalentes %}
-Quantidade de WOs equivalentes vinculadas a esta WO agrupadora.
+Quantidade de WOs equivalentes vinculadas a esta WO agrupadora (vinculos com Tipo = Equivalencia).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__qtd_respostas %}
-Quantidade de respostas do formulário de atributos vinculadas à OS.
+Quantidade de respostas do formulário de atributos vinculadas à OS (EAV em `work_order_attribute_answer`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__referencia %}
-Ponto de referência do local da ocorrência.
+Ponto de referencia do local da ocorrencia para facilitar a localizacao (ex: proximo ao mercado, em frente a praca).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__regiao_administrativa %}
@@ -199,27 +227,43 @@ Lookup para o registro de recorte administrativo do tipo RA.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__respostas_internas %}
-Quantidade de respostas que pertencem à seção interna (Atualização da OS), preenchida pelo despachador e não visível ao cidadão.
+Verdadeiro quando a resposta pertence à seção interna (Atualização da OS), preenchida pelo despachador e não visível ao cidadão.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__respostas_json %}
-Respostas do formulário em JSON, no formato `[{"campo": ..., "valor": ...}]`.
+Respostas do formulário em JSON, no formato `[{"campo": ..., "valor": ...}]`. Uma linha por OS; cada item corresponde a um atributo preenchido.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__sem_numero %}
-Indica que o local da ocorrência não possui número.
+Indica que o local da ocorrência não possui número. Quando marcado, o nome de via não oficial pode ser preenchido.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__servico %}
-Terceiro nível de classificação (N3), identificando especificamente o serviço que está sendo solicitado.
+Campo preenchido via flow com intuito de permitr gravar o nome do serviço com mais de 80 caracteres. Terceiro nível de classificação (N3), identificando especificamente o serviço que está sendo solicitado.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__servico_destino %}
+Nome do serviço de destino da transferência (servico_nome da categoria de destino).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__servico_destino_id %}
+Serviço de destino da transferência (service_id da categoria de destino).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__servico_origem %}
+Nome do serviço de origem da transferência (servico_nome da categoria de origem).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__servico_origem_id %}
+Serviço de origem da transferência (service_id da categoria de origem). Vazio quando o andamento não é transferência ou é anterior à gravação da categoria de origem.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__servico_subtema %}
-Segundo nível de classificação (N2), que detalha a área do serviço vinculada ao Tema selecionado.
+Segundo nível de classificação (N2), que detalha a área do serviço vinculada ao Tema selecionado. Vem como texto (`Subtheme_formula__c`), não como ID.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__servico_tema %}
-Primeiro nível de classificação (N1), agrupando serviços por grandes áreas temáticas da prefeitura.
+Primeiro nível de classificação (N1), agrupando serviços por grandes áreas temáticas da prefeitura. Vem como texto (`Theme_formula__c`), não como ID.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__situacao %}
@@ -227,15 +271,15 @@ Situação do andamento no CRM (`Status__c`): Publicado, Aguardando aprovação,
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__sla_prazo %}
-Data/hora limite para atendimento da OS.
+Data/hora limite para atendimento da OS, calculada a partir do SLA do serviço. Pode aparecer preenchida em OSs já fechadas.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__solicitante_nome %}
-Nome do solicitante do reverso (m14).
+Nome do solicitante do reverso (m14). Texto livre - sem Person Account/CPF.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__solicitante_telefone %}
-Telefone do solicitante informado pelo órgão no reverso (m14).
+Telefone do solicitante informado pelo orgao no reverso (m14).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__status %}
@@ -247,19 +291,19 @@ Lookup para o registro de recorte administrativo do tipo Subprefeitura.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__telefone_1 %}
-Telefone principal do cidadão.
+Telefone principal do cidadao. Substitui o campo PersonMobilePhone. Formato hibrido: celular (55 + DDD + 9 + 8 digitos = 13) ou fixo (55 + DDD + 8 digitos = 12). Utilizado como primeiro canal de contato e para higienizacao de cadastro.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__telefone_1_tipo %}
-Tipo do telefone principal (Celular ou Fixo).
+Identifica automaticamente o tipo do Telefone principal com base no numero de digitos: 13 digitos = Celular (55+DDD+9+8), 12 digitos = Fixo (55+DDD+8).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__telefone_2 %}
-Telefone secundário do cidadão.
+Telefone secundario do cidadao. Formato hibrido: celular (55+DDD+9+8 digitos) ou fixo (55+DDD+8 digitos). Utilizado no processo de higienizacao: se Phone_1__c falhar, Phone_2__c e promovido para Phone_1__c.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__telefone_3 %}
-Telefone terciário do cidadão.
+Telefone terciario do cidadao. Formato hibrido: celular (55+DDD+9+8 digitos) ou fixo (55+DDD+8 digitos). Utilizado no processo de higienizacao como terceira opcao apos Phone_1__c e Phone_2__c.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__tipo %}
@@ -283,7 +327,7 @@ Unidade federativa (UF) do local da ocorrência.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento %}
-Código do andamento mais recente (`WorkOrderUpdate__c.Name`, formato `AOS-00000`). Não é título nem resumo: o texto do andamento está em `descricao` do `mestre_andamento`.
+Código do andamento mais recente (`WorkOrderUpdate__c.Name`, formato `AOS-00000`). Não é título nem resumo: o texto do andamento está em `event_comments` / `modified_comments`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_em %}
@@ -291,7 +335,7 @@ Data do andamento mais recente: `coalesce(data_hora_andamento, created_date)`. U
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_informado_em %}
-Data/hora do evento informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM.
+Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_publicado_em %}
@@ -311,14 +355,13 @@ Tipo do evento de andamento (`Event_Type__c`): `Close_WO`, `Partial_Update`, `In
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__uo_nome %}
-Nome da unidade organizacional (UO) responsável pela execução.
+Nome da unidade organizacional (UO) responsável pela execução. Em muitas unidades operacionais o nome é o próprio código (ex.: `17aGC`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__uo_sigla %}
-Nome reduzido da unidade organizacional.
+Nome reduzido da unidade organizacional, usado como identificador único para filas de atendimento. Máximo 40 caracteres.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__visivel_cidadao %}
 Campo fórmula que verifica se a configuração do evento permite visibilidade para o cidadão e se o evento de andamento já encontra-se publicado.
 {% enddocs %}
-
