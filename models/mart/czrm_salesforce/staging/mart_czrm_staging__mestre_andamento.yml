@@ -46,3 +46,24 @@ models:
       - name: publicado_em
         data_type: datetime
         description: '{{ doc("czrm_salesforce__mart__col__publicado_em") }}'
+      - name: servico_origem_id
+        data_type: string
+        description: 'Serviço de origem da transferência (service_id da categoria de origem). Vazio quando o andamento não é transferência ou é anterior à gravação da categoria de origem.'
+      - name: servico_origem
+        data_type: string
+        description: 'Nome do serviço de origem da transferência (servico_nome da categoria de origem).'
+      - name: servico_destino_id
+        data_type: string
+        description: 'Serviço de destino da transferência (service_id da categoria de destino).'
+      - name: servico_destino
+        data_type: string
+        description: 'Nome do serviço de destino da transferência (servico_nome da categoria de destino).'
+      - name: categoria_destino_id
+        data_type: string
+        description: 'Categoria de serviço de destino da transferência (Service_Category_Config__c).'
+      - name: categoria_destino
+        data_type: string
+        description: 'Categoria de destino da transferência (ex.: Solicitação, Reclamação).'
+      - name: evento_nome
+        data_type: string
+        description: 'Nome legível do evento de andamento (WorkOrderUpdate_Event__c.Name), ex.: Poda de árvore executada.'

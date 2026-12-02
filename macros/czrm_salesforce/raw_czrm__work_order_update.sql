@@ -31,6 +31,7 @@ SELECT
     cast(Response_To__c AS string) AS response_to,
     datetime(Cancellation_Datetime__c, 'UTC') AS cancellation_datetime,
     cast(Target_Service_Category__c AS string) AS target_service_category,
+    cast(Event_Name__c AS string) AS event_name,
     cast(Modified_comments__c AS string) AS modified_comments,
     cast(Is_Replicated__c AS boolean) AS is_replicated,
     cast(Email_Notification_Sent__c AS boolean) AS email_notification_sent,

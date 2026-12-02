@@ -36,6 +36,8 @@ sources:
         freshness:
           # warn_after: {count: 45, period: minute}
           # error_after: {count: 90, period: minute}
+      - name: WorkOrderUpdate_Event__c
+      - name: Service_Category_Config__c
       - name: WorkOrder_Attribute_Answer__c
       - name: WorkOrder_Relationship__c
         freshness:
@@ -77,6 +79,8 @@ sources:
         freshness:
           # warn_after: {count: 45, period: minute}
           # error_after: {count: 90, period: minute}
+      - name: WorkOrderUpdate_Event__c
+      - name: Service_Category_Config__c
       - name: WorkOrder_Attribute_Answer__c
       - name: WorkOrder_Relationship__c
         freshness:

@@ -2704,6 +2704,9 @@ models:
       - name: target_service_category
         description: '{{ doc("czrm_salesforce__col__target_service_category") }}'
         data_type: string
+      - name: event_name
+        data_type: string
+        description: 'Event_Name__c: lookup para o tipo de evento (work_order_update_event), que traz o nome legível do andamento'
       - name: modified_comments
         description: '{{ doc("czrm_salesforce__col__modified_comments") }}'
         data_type: string
@@ -2770,3 +2773,193 @@ models:
       - name: _airbyte_extracted_at
         description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'
         data_type: datetime
+  - name: raw_czrm__service_category_config
+    description: '1 linha por categoria do serviço (`Name` = `CAT-00005`)'
+    columns:
+      - name: id
+        data_type: string
+        description: 'Record ID'
+        data_tests:
+          - unique
+          - not_null
+      - name: codigo
+        data_type: string
+        description: 'Código da categoria (auto-number, ex.: CAT-00005)'
+      - name: created_date
+        data_type: datetime
+        description: 'Data de criação do registro'
+      - name: created_by_id
+        data_type: string
+        description: 'ID do usuário que criou'
+      - name: last_modified_date
+        data_type: datetime
+        description: 'Data da última modificação'
+      - name: last_modified_by_id
+        data_type: string
+        description: 'ID do usuário da última modificação'
+      - name: system_modstamp
+        data_type: datetime
+        description: 'Carimbo de modificação (cursor do incremental)'
+      - name: is_deleted
+        data_type: boolean
+        description: 'Excluído (flag do Salesforce; chega via queryAll)'
+      - name: service_id
+        data_type: string
+        description: 'Serviço (`Service_Catalog__c`) ao qual a categoria pertence (Master-Detail)'
+        data_tests:
+          - relationships:
+              to: ref('raw_czrm__service_catalog')
+              field: id
+              config:
+                severity: warn
+      - name: categoria
+        data_type: string
+        description: 'Categoria da manifestação (`Solicitação`, `Reclamação`, `Denúncia`...) — **é o rótulo que o usuário vê**'
+      - name: servico_nome
+        data_type: string
+        description: 'Nome do serviço (fórmula, evita join)'
+      - name: servico_hierarquia
+        data_type: string
+        description: 'Hierarquia Tema > Subtema > Serviço em texto único'
+      - name: orgao_central
+        data_type: string
+        description: 'Órgão central do serviço (fórmula)'
+      - name: self_service_channels
+        data_type: string
+        description: 'Canais em que o cidadão pode abrir: Portal, WhatsApp_Texto, WhatsApp_Voz'
+      - name: allows_internal_opening
+        data_type: boolean
+        description: 'Se o atendente pode abrir esta categoria no wizard'
+      - name: allows_anonymity
+        data_type: boolean
+        description: 'Permite abertura sem CPF/dados pessoais'
+      - name: is_active
+        data_type: boolean
+        description: 'Categoria ativa'
+      - name: is_confidential
+        data_type: boolean
+        description: 'Chamados desta categoria são sigilosos'
+      - name: service_deadline
+        data_type: numeric
+        description: 'Prazo de atendimento (valor numérico)'
+      - name: entitlement_process
+        data_type: string
+        description: 'Unidade do prazo (dias ou horas)'
+      - name: business_hours_id
+        data_type: string
+        description: 'Calendário de atendimento usado no prazo'
+      - name: has_equivalence
+        data_type: boolean
+        description: 'Se o sistema busca chamados similares antes de abrir'
+      - name: equivalence_mechanism
+        data_type: string
+        description: 'Mecanismo de equivalência (logradouro+número, raio...)'
+      - name: equivalence_radius
+        data_type: numeric
+        description: 'Raio em metros para equivalência por proximidade'
+      - name: equivalence_max_window
+        data_type: numeric
+        description: 'Janela retroativa (dias) para equivalência'
+      - name: block_duplicate_requests
+        data_type: boolean
+        description: 'Bloqueia novo chamado do mesmo cidadão'
+      - name: duplicate_scope
+        data_type: string
+        description: 'Escopo do controle de duplicidade'
+      - name: routing_type
+        data_type: string
+        description: 'Tipo de roteamento (fila/UO ou fechado no ato)'
+      - name: transfer_sla_block_percent
+        data_type: numeric
+        description: 'Percentual do prazo que trava a transferência'
+      - name: is_ai_enabled
+        data_type: boolean
+        description: 'Categoria habilitada para o agente de IA'
+      - name: ask_for_attachment
+        data_type: boolean
+        description: 'Agente pede foto/vídeo do local'
+      - name: ai_instructions
+        data_type: string
+        description: 'Instruções enviadas ao agente para este serviço'
+      - name: permitir_transferencia_sem_formulario
+        data_type: boolean
+        description: 'Permite transferir sem preencher o formulário de destino'
+      - name: integracao_ativa
+        data_type: boolean
+        description: 'Registro usado na integração (edição travada no painel)'
+      - name: tipo_externo
+        data_type: string
+        description: 'Tipo informado pelo órgão (contrato de integração)'
+      - name: subtipo_externo
+        data_type: string
+        description: 'Subtipo informado pelo órgão (contrato de integração)'
+      - name: external_integration_key
+        data_type: string
+        description: 'Chave de integração externa'
+      - name: unique_key
+        data_type: string
+        description: 'Chave técnica única do registro'
+      - name: sgrc_legacy_crm_category_id
+        data_type: string
+        description: 'ID da categoria no SGRC (legado)'
+      - name: sgrc_classificacao_id
+        data_type: string
+        description: 'ID da classificação no SGRC'
+      - name: work_order_update_event_bundle_id
+        data_type: string
+        description: 'Pacote de eventos de andamento associado'
+      - name: form_fields_count
+        data_type: numeric
+        description: 'Quantidade de campos no formulário do serviço'
+      - name: _airbyte_extracted_at
+        data_type: datetime
+        description: 'Data/hora da extração no Airbyte (controle de carga)'
+
+  - name: raw_czrm__work_order_update_event
+    description: 'Tipos de evento de andamento (WorkOrderUpdate_Event__c). Traz o nome legível do evento (ex.: Poda de árvore executada) para o campo event_name da work_order_update.'
+    columns:
+      - name: id
+        data_type: string
+        description: 'Record ID'
+        data_tests:
+          - unique
+          - not_null
+      - name: is_deleted
+        data_type: boolean
+        description: 'Excluído (flag do Salesforce; chega via queryAll)'
+      - name: name
+        data_type: string
+        description: 'Nome do evento de andamento (texto que o usuário vê)'
+      - name: owner_id
+        data_type: string
+        description: 'ID do proprietário'
+      - name: created_date
+        data_type: datetime
+        description: 'Data de criação do registro'
+      - name: created_by_id
+        data_type: string
+        description: 'ID do usuário que criou'
+      - name: last_modified_date
+        data_type: datetime
+        description: 'Data da última modificação'
+      - name: last_modified_by_id
+        data_type: string
+        description: 'ID do usuário da última modificação'
+      - name: system_modstamp
+        data_type: datetime
+        description: 'Carimbo de modificação (cursor do incremental)'
+      - name: last_viewed_date
+        data_type: datetime
+        description: 'Data da última visualização'
+      - name: last_referenced_date
+        data_type: datetime
+        description: 'Data da última referência'
+      - name: event_type
+        data_type: string
+        description: 'Tipo do evento (Event_Type__c), classificação técnica do andamento'
+      - name: unique_key
+        data_type: string
+        description: 'Chave técnica única do evento (Unique_Key__c)'
+      - name: _airbyte_extracted_at
+        data_type: datetime
+        description: 'Data/hora da extração no Airbyte (controle de carga)'
