@@ -45,7 +45,7 @@ with
     NULLIF(REGEXP_REPLACE(his, r',', '.'), 'Sem Informação') AS historia,
     NULLIF(REGEXP_REPLACE(efi, r',', '.'), 'Sem Informação') AS educacao_fisica,
     NULLIF(REGEXP_REPLACE(ing, r',', '.'), 'Sem Informação') AS ingles,
-    NULLIF(REGEXP_REPLACE(esp, r',', '.'), 'Sem Informação') AS espanho,
+    NULLIF(REGEXP_REPLACE(esp, r',', '.'), 'Sem Informação') AS espanhol,
     NULLIF(REGEXP_REPLACE(fra, r',', '.'), 'Sem Informação') AS frances,
     NULLIF(REGEXP_REPLACE(ale, r',', '.'), 'Sem Informação') AS alemao,
     NULLIF(REGEXP_REPLACE(le, r',', '.'), 'Sem Informação') AS lingua_estrangeira,
