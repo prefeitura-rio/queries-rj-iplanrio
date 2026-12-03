@@ -62,3 +62,6 @@ sources:
       - name: CLS_AlunoAvaliacaoTurma
         config:
           loaded_at_field: CAST(_prefect_extracted_at AS TIMESTAMP)
+      - name: VW_BI_Avaliacao
+        config:
+          loaded_at_field: CAST(_prefect_extracted_at AS TIMESTAMP)
