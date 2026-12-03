@@ -18,13 +18,13 @@ with
     SUBSTR(SHA256(
         CONCAT(
             '{{ var("HASH_SEED") }}',
-            TRIM(alu_id)
+            REGEXP_REPLACE(TRIM(alu_id), r'\.0$', '')
         )
     ), 2,17) as  id_aluno,
     SUBSTR(SHA256(
         CONCAT(
             '{{ var("HASH_SEED") }}',
-            TRIM(alu_id),
+            REGEXP_REPLACE(TRIM(alu_id), r'\.0$', ''),
             SAFE_CAST(TRIM(ano) AS STRING)
         )
     ), 2,17) as  id_aluno_ano,
@@ -62,8 +62,11 @@ with
 
     SAFE_CAST(REGEXP_REPLACE(frequencia, r',', '.') AS FLOAT64) AS frequencia,
     SAFE_CAST(REGEXP_REPLACE(freq_acumulada, r',', '.') AS FLOAT64) AS freq_acumulada,
-    SAFE_CAST(data_particao AS DATE) data_particao
-from {{ source("brutos_gestao_escolar_staging", "VW_BI_Avaliacao") }}),
+    SAFE_CAST(data_particao AS DATE) data_particao,
+    _prefect_extracted_at
+from {{ source("brutos_gestao_escolar_staging", "VW_BI_Avaliacao") }}
+where safe_cast(ano as int64) >= 2023
+    ),
     renamed as (
         select
             {{ dbt_utils.generate_surrogate_key(["to_hex(id_aluno)", "ano", "coc", "id_matricula_turma"]) }}
@@ -83,9 +86,10 @@ number AS (
             PARTITION BY
                 to_hex(id_aluno),
                 ano,
+                coc,
                 id_matricula_turma
             ORDER BY
-                data_particao DESC
+                _prefect_extracted_at DESC
         ) AS row_number
     FROM
         renamed
@@ -93,10 +97,10 @@ number AS (
 SELECT
     *
 EXCEPT
-(row_number)
+(row_number, _prefect_extracted_at)
 FROM
     number
 WHERE
     row_number = 1
     AND frequencia IS NOT NULL
--- where frequencia is not null AND id not in ('62a7db3b4f1622e90314ccc68e788492')
+

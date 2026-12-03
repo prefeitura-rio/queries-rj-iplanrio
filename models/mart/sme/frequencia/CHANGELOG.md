@@ -4,6 +4,64 @@ Todas as mudanças notáveis nos modelos `sme/frequencia` são documentadas nest
 
 > O formato utilizado para documentação segue as boas práticas de [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
+### 🧪 Melhoria
+
+#### Commit: `9050985` + `2e21a43` - 03/12/2026
+**refactor(sme/gestao_escolar): move avaliacao to raw source**
+
+Move a avaliação do SGA para a camada raw de `gestao_escolar`, removendo o modelo duplicado em `educacao_basica`, e ajusta os testes e o particionamento dos modelos de frequência.
+
+**Arquivos modificados:**
+- `models/mart/sme/frequencia/mart_frequencia__frq_frequencia.sql`
+- `models/raw/sme/educacao_basica/_educacao_basica__source.yml`
+- `models/raw/sme/educacao_basica/gestao_escolar_vw_bi_avaliacao.sql` (removido)
+- `models/raw/sme/educacao_basica/gestao_escolar_vw_bi_avaliacao.yml` (removido)
+- `models/raw/sme/gestao_escolar/_raw_gestao_escolar__sources.yml`
+- `models/raw/sme/gestao_escolar/gestao_escolar__avaliacao.sql`
+- `models/raw/sme/gestao_escolar/gestao_escolar__avaliacao.yml`
+- `models/raw/sme/gestao_escolar/gestao_escolar__turma.sql`
+- `models/raw/sme/gestao_escolar/gestao_escolar__vw_bi_aluno.sql`
+- `tests/singular/int__freq_acumulada_dias_letivos__freq_coc_fechados_igual.sql`
+- `tests/singular/int_frequencia__freq_acumulada_dias_letivos__todos_alunos_presentes.sql`
+
+**Mudanças aplicadas:**
+1. **Avaliação movida para a camada raw** (`gestao_escolar__avaliacao`)
+   - Antes: o modelo `gestao_escolar_vw_bi_avaliacao` (em `educacao_basica`) lia o source `gestao_escolar_staging`
+   - Agora: `gestao_escolar__avaliacao` lê `brutos_gestao_escolar_staging.VW_BI_Avaliacao`, declarada em `_raw_gestao_escolar__sources.yml` com `loaded_at_field` em `_prefect_extracted_at`
+   - O source duplicado `gestao_escolar_staging` e o modelo antigo (`.sql` e `.yml`) foram removidos
+2. **`gestao_escolar__avaliacao.sql`**
+   - Antes: lia `educacao_basica_staging.avaliacao`, com `id_aluno` e `id_aluno_ano` hasheados no `select` final e partição anual por `data_particao`
+   - Agora: o CTE `source` lê `brutos_gestao_escolar_staging.VW_BI_Avaliacao` e concentra os casts, o hash e os `NULLIF(..., 'Sem Informação')`; o CTE `renamed` gera as chaves `id` e `id_aluno_ano_coc`; o CTE `number` deduplica por `to_hex(id_aluno), ano, coc, id_matricula_turma`, mantendo a linha de maior `_prefect_extracted_at` (`row_number = 1`); a coluna `_prefect_extracted_at` é usada só no dedupe e não aparece no resultado, e o `select` final descarta linhas com `frequencia` nula
+   - `alu_id` e `coc` (id numérico) viram `id_aluno` e `id_coc`; `tpc_nome` vira `coc`
+   - `id_aluno` e `id_aluno_ano` são hashes (`SHA256` com `HASH_SEED`, `substr` 2 a 17), como nos demais modelos; o tipo é `BYTES`. O `alu_id` perde o sufixo `.0` (`REGEXP_REPLACE(TRIM(alu_id), r'\.0$', '')`) antes do hash
+   - Corrigidos o `id_aluno` duplicado (cru e hasheado), o `select` ausente no CTE `renamed` e o `EXCEPT (id_aluno)`, que removeria o `id_aluno` hasheado
+   - Chaves surrogate `id` e `id_aluno_ano_coc` calculadas com `to_hex(id_aluno)`, pois o `generate_surrogate_key` falha com `Invalid cast of bytes to UTF8 string` ao receber BYTES
+   - Novas colunas: `lingua_estrangeira`, `artes` e `freq_acumulada`
+   - Removida a configuração de partição por `data_particao`
+   - O `.yml` passa a descrever as colunas reais do modelo, com descrições e os testes `unique` (`id`) e `between 0 e 100` (`frequencia` e `freq_acumulada`)
+3. **Testes singulares** (`freq_coc_fechados_igual` e `todos_alunos_presentes`)
+   - `ref` passa de `gestao_escolar_vw_bi_avaliacao` para `gestao_escolar__avaliacao`, e o comentário do topo acompanha o novo nome
+   - O SGA passa a expor `id_aluno` (hash) e `id_coc`; os testes usam essas colunas no lugar de `alu_id` e `coc`
+   - O `id_aluno` do lake continua o `alu_id` cru. O CTE `lake` calcula `id_aluno_hash` com a mesma expressão do modelo (`SHA256` com `HASH_SEED`, `trim`, remoção de `.0` e `substr` 2 a 17)
+   - O join antes comparava `cast(sga.alu_id as string) = cast(lake.id_aluno as string)`; agora é `sga.id_aluno = lake.id_aluno_hash`, e o COC compara `sga.id_coc` com `lake.id_tipo_calendario`
+   - `freq_coc_fechados_igual`: `final` agrupa por `id_aluno, ano, id_coc` e mantém `having min(abs(freq_sga - freq_lake)) >= 0.1`
+   - `todos_alunos_presentes`: `final` lista `distinct id_aluno, ano, id_coc` com `freq_lake is null`
+   - O filtro (ano 2026, COC 1, 2 e 3) e os limites (`warn_if > 0`, `error_if > 5000`) não mudam. A saída dos testes passa a mostrar o `id_aluno` hasheado
+4. **Particionamento**
+   - `mart_frequencia__frq_frequencia`: particionado por `data_aula`, que passa de `DATETIME` para `DATE`
+   - `gestao_escolar__turma`: particionado por range em `ano` (1997 a 2030)
+5. **`gestao_escolar__vw_bi_aluno`**
+   - Nova coluna `Data_mov`
+
+**Impacto:**
+- Consumidores de `gestao_escolar_vw_bi_avaliacao` precisam passar a usar `gestao_escolar__avaliacao`
+- Os valores de `id` e `id_aluno_ano_coc` mudam, pois o hash do `id_aluno` mudou
+- O tipo de `data_aula` em `frq_frequencia` muda de `DATETIME` para `DATE`
+- Nenhuma mudança na regra de cálculo da frequência acumulada
+
+
+---
+
 ### 🗑️ Remoção
 
 #### Commit: `bdcf0c4` - 17/11/2026
