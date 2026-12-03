@@ -2,5 +2,161 @@ version: 2
 
 models:
   - name: gestao_escolar__avaliacao
-    description: "**Origem:** GestaoEscolar.dbo.avaliacao \n"
+    description: "**Origem:** GestaoEscolar.dbo.VW_BI_Avaliacao \n Avaliações (notas, conceitos e frequência) por aluno, turma e período de avaliação (COC)."
+    columns:
+      - name: id
+        description: "Chave surrogate da avaliação (hash de id_aluno, ano, coc e id_matricula_turma). PK desta tabela."
+        data_type: string
+        tests:
+          - unique:
+              name: gestao_escolar_staging_vw_bi_avaliacao__id__unique
 
+      - name: id_aluno_ano_coc
+        description: "Chave surrogate (hash de id_aluno, ano e coc)."
+        data_type: string
+
+      - name: ano
+        description: "Ano letivo da avaliação."
+        data_type: int64
+
+      - name: id_turma
+        description: "Identificador da turma (tur_id)."
+        data_type: string
+
+      - name: id_aluno
+        description: "Identificador anonimizado do aluno (SHA256 com HASH_SEED do alu_id, truncado)."
+        data_type: bytes
+
+      - name: id_aluno_ano
+        description: "Identificador anonimizado do aluno por ano (SHA256 com HASH_SEED de alu_id e ano, truncado)."
+        data_type: bytes
+
+      - name: id_matricula_turma
+        description: "Identificador da matrícula do aluno na turma (mtu_id)."
+        data_type: string
+
+      - name: id_curriculo
+        description: "Identificador do currículo (cur_id)."
+        data_type: string
+
+      - name: id_curriculo_periodo
+        description: "Identificador do período do currículo (crp_id)."
+        data_type: string
+
+      - name: id_coc
+        description: "Identificador do COC (Conselho de Classe), período de avaliação."
+        data_type: string
+
+      - name: coc
+        description: "Nome do COC. ex.: 1º COC."
+        data_type: string
+
+      - name: id_turma_escola
+        description: "Código da turma na escola (tur_codigo)."
+        data_type: string
+
+      - name: conceito
+        description: "Conceito final do aluno. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: nota_fundamental_1
+        description: "Nota global do Ensino Fundamental 1 (glb). Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: matematica
+        description: "Nota ou conceito em Matemática. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: portugues
+        description: "Nota ou conceito em Língua Portuguesa. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: ciencias
+        description: "Nota ou conceito em Ciências. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: geografia
+        description: "Nota ou conceito em Geografia. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: historia
+        description: "Nota ou conceito em História. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: educacao_fisica
+        description: "Nota ou conceito em Educação Física. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: ingles
+        description: "Nota ou conceito em Inglês. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: espanhol
+        description: "Nota ou conceito em Espanhol. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: frances
+        description: "Nota ou conceito em Francês. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: alemao
+        description: "Nota ou conceito em Alemão. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: lingua_estrangeira
+        description: "Nota ou conceito em Língua Estrangeira. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: artes_visuais
+        description: "Nota ou conceito em Artes Visuais. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: artes_plasticas
+        description: "Nota ou conceito em Artes Plásticas. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: artes_cenicas
+        description: "Nota ou conceito em Artes Cênicas. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: teatro
+        description: "Nota ou conceito em Teatro. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: musica
+        description: "Nota ou conceito em Música. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: artes
+        description: "Nota ou conceito em Artes. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: reuniao_pais
+        description: "Indicador de participação dos responsáveis na reunião de pais. Nulo quando 'Sem Informação'."
+        data_type: string
+
+      - name: frequencia
+        description: "Percentual de frequência do aluno no período (0 a 100)."
+        data_type: float64
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: gestao_escolar_staging_vw_bi_avaliacao__frequencia__between_0_100
+              arguments:
+                min_value: 0
+                max_value: 100
+                strictly: false
+
+      - name: freq_acumulada
+        description: "Percentual de frequência acumulada do aluno no ano (0 a 100)."
+        data_type: float64
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: gestao_escolar_staging_vw_bi_avaliacao__freq_acumulado__between_0_100
+              arguments:
+                min_value: 0
+                max_value: 100
+                strictly: false
+
+      - name: data_particao
+        description: "Data de partição da carga da origem."
+        data_type: date
