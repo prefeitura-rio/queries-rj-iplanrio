@@ -1057,3 +1057,49 @@ models:
           - unique
       - name: no_tipo
         description: Nome do tipo.
+  - name: raw_adm_central_atendimento_1746__classificacao_cenario_sla
+    description: "**Descrição**: Cenários de SLA por classificação de chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_cenario
+        description: Descrição do cenário de SLA.
+      - name: fl_ativo
+        description: Flag que indica se o cenário está ativo.
+      - name: fl_padrao
+        description: Flag que indica se o cenário é o padrão da classificação.
+      - name: fl_prazo_corrido
+        description: Flag que indica se o prazo é em dias corridos.
+      - name: fl_prazo_corrido_bonus
+        description: Flag que indica se o prazo de bônus é em dias corridos.
+      - name: ic_prazo_tipo
+        description: Indicador do tipo de prazo.
+      - name: ic_prazo_tipo_bonus
+        description: Indicador do tipo de prazo de bônus.
+      - name: ic_prazo_unidade_tempo
+        description: Indicador da unidade de tempo do prazo.
+      - name: ic_prazo_unidade_tempo_bonus
+        description: Indicador da unidade de tempo do prazo de bônus.
+      - name: id_cenario
+        description: Identificador único do cenário de SLA.
+        tests:
+          - not_null
+          - unique
+      - name: id_classificacao_fk
+        description: Identificador da classificação (chave estrangeira).
+      - name: nu_prazo
+        description: Número do prazo.
+      - name: nu_prazo_bonus
+        description: Número do prazo de bônus.
+  - name: raw_adm_central_atendimento_1746__territorialidade
+    description: "**Descrição**: Territorialidades (áreas de planejamento) cadastradas no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_area_planejamento
+        description: Descrição da área de planejamento.
+      - name: fl_ativo
+        description: Flag que indica se a territorialidade está ativa.
+      - name: id_territorialidade
+        description: Identificador único da territorialidade.
+        tests:
+          - not_null
+          - unique
+      - name: no_area_planejamento
+        description: Nome da área de planejamento.
