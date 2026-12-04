@@ -20,9 +20,6 @@ sources:
           # warn_after: {count: 45, period: minute}
           # error_after: {count: 90, period: minute}
       - name: Contact
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: Group
       - name: Individual
       - name: RecordType
@@ -31,18 +28,6 @@ sources:
       - name: Organizational_Unity__c
       - name: Service_Attribute_Library__c
       - name: Service_Catalog__c
-      - name: Service_Category_Config__c
-      - name: Administrative_Division__c
-      - name: CSAT__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
-      - name: CSAT_Answers__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
-      - name: Knowledge__kav
-      - name: WorkOrderUpdate_Event__c
       - name: WorkOrder
         freshness:
           # warn_after: {count: 45, period: minute}
@@ -52,9 +37,6 @@ sources:
           # warn_after: {count: 45, period: minute}
           # error_after: {count: 90, period: minute}
       - name: WorkOrder_Attribute_Answer__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: WorkOrder_Relationship__c
         freshness:
           # warn_after: {count: 45, period: minute}
@@ -79,9 +61,6 @@ sources:
           # warn_after: {count: 45, period: minute}
           # error_after: {count: 90, period: minute}
       - name: Contact
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: Group
       - name: Individual
       - name: RecordType
@@ -90,18 +69,6 @@ sources:
       - name: Organizational_Unity__c
       - name: Service_Attribute_Library__c
       - name: Service_Catalog__c
-      - name: Service_Category_Config__c
-      - name: Administrative_Division__c
-      - name: CSAT__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
-      - name: CSAT_Answers__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
-      - name: Knowledge__kav
-      - name: WorkOrderUpdate_Event__c
       - name: WorkOrder
         freshness:
           # warn_after: {count: 45, period: minute}
@@ -111,9 +78,6 @@ sources:
           # warn_after: {count: 45, period: minute}
           # error_after: {count: 90, period: minute}
       - name: WorkOrder_Attribute_Answer__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: WorkOrder_Relationship__c
         freshness:
           # warn_after: {count: 45, period: minute}
