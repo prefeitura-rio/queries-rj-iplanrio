@@ -1,4 +1,7 @@
--- CONSISTÊNCIA DE APONTAMENTOS 
+-- CONSISTÊNCIA DE APONTAMENTOS
+-- Grave: duplicidade, cancelamento, cnpj_inativo, valor_pago_excedente (> R$ 10.000) ou NF Não Encontrada
+-- Leve: emissao_divergente, valor_divergente ou excedente de valor pago <= R$ 10.000
+-- `emissao_anterior_abertura` é informativo e não entra na classificação
 
 -- 1. Incoerência de Grave: condição grave ativa, mas resultado não é 'Grave'
 SELECT
@@ -12,7 +15,6 @@ WHERE (
     OR apontamento_cancelamento_indicador IS TRUE
     OR apontamento_cnpj_inativo_indicador IS TRUE
     OR apontamento_valor_pago_excedente_indicador IS TRUE
-    OR apontamento_emissao_anterior_abertura_indicador IS TRUE
     OR extracao_resultado = 'NF Não Encontrada'
   )
   AND apontamento_resultado <> 'Grave'
@@ -33,7 +35,6 @@ WHERE apontamento_resultado = 'Grave'
     OR apontamento_cancelamento_indicador IS TRUE
     OR apontamento_cnpj_inativo_indicador IS TRUE
     OR apontamento_valor_pago_excedente_indicador IS TRUE
-    OR apontamento_emissao_anterior_abertura_indicador IS TRUE
   )
 
 UNION ALL
@@ -52,11 +53,11 @@ WHERE apontamento_resultado = 'Leve'
     OR apontamento_cancelamento_indicador IS TRUE
     OR apontamento_cnpj_inativo_indicador IS TRUE
     OR apontamento_valor_pago_excedente_indicador IS TRUE
-    OR apontamento_emissao_anterior_abertura_indicador IS TRUE
-    -- Deve ter ao menos uma leve
+    -- Deve ter ao menos uma leve (ou excedente <= R$ 10.000)
     OR NOT (
       apontamento_emissao_divergente_indicador IS TRUE
       OR apontamento_valor_divergente_indicador IS TRUE
+      OR declaracao_pago_valor > extracao_documento_valor + 1
     )
   )
 
@@ -75,9 +76,9 @@ WHERE apontamento_resultado = 'Descartado'
     OR apontamento_cancelamento_indicador IS TRUE
     OR apontamento_cnpj_inativo_indicador IS TRUE
     OR apontamento_valor_pago_excedente_indicador IS TRUE
-    OR apontamento_emissao_anterior_abertura_indicador IS TRUE
     OR apontamento_emissao_divergente_indicador IS TRUE
     OR apontamento_valor_divergente_indicador IS TRUE
+    OR declaracao_pago_valor > extracao_documento_valor + 1
   )
 
 UNION ALL
@@ -90,10 +91,10 @@ SELECT
   'Erro: Descasamento entre NF Sem Match e resultado Nao avaliado' AS motivo_falha
 FROM {{ ref('mart_cgm_triagem_nf__despesas_classificada') }}
 WHERE (
-    extracao_resultado = 'NF Sem Match' 
+    extracao_resultado = 'NF Sem Match'
     AND apontamento_resultado <> 'Não avaliado'
   )
   OR (
-    apontamento_resultado = 'Não avaliado' 
+    apontamento_resultado = 'Não avaliado'
     AND extracao_resultado <> 'NF Sem Match'
   )

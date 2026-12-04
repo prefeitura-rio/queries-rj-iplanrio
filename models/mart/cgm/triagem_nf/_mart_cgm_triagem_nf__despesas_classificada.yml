@@ -10,8 +10,16 @@ models:
       **Origem:** Múltiplas CTEs com apontamentos de anomalias baseados em regras de negócio
       
       Consolida despesas com extração IA, informações de cancelamento SMF, dados cadastrais
-      de fornecedor, e aplica 8 indicadores de anomalia com classificação final em 3 níveis:
+      de fornecedor, e aplica indicadores de anomalia com classificação final em 3 níveis:
       Grave (investigação imediata), Leve (revisão), Descartado (conforme).
+
+      Regras de classificação:
+      - Grave: `NF Não Encontrada` ou ao menos um de `duplicidade`, `cancelamento`, `cnpj_inativo`
+        ou `valor_pago_excedente` (somente quando a diferença for `> R$ 10.000`)
+      - Leve: `emissao_divergente`, `valor_divergente` ou excedente de valor pago `<= R$ 10.000`
+      - `apontamento_emissao_anterior_abertura_indicador` é apenas informativo e não entra na classificação
+      - `apontamento_duplicidade_ids` só é preenchido quando há duplicidade confirmada; o rastreio
+        completo das declarações da mesma NF fica em `declaracoes_contendo_nf_ids`
       
       **Ponto de saída para:** Dashboards operacionais, triagem manual, análises de conformidade.
 
@@ -221,8 +229,8 @@ models:
           Classificação final consolidada baseada nos indicadores:
           
           - `"Não avaliado"`: Extração inconclusiva (NF Sem Match)
-          - `"Grave"`: Anomalia séria detectada (vide regras abaixo)
-          - `"Leve"`: Discrepância menor (vide regras abaixo)
+          - `"Grave"`: `NF Não Encontrada` ou ao menos um indicador grave ativo (`duplicidade`, `cancelamento`, `cnpj_inativo`, `valor_pago_excedente` `> R$ 10.000`)
+          - `"Leve"`: Ausência de graves e ao menos um critério leve ativo (`emissao_divergente`, `valor_divergente` ou excedente de valor pago `<= R$ 10.000`)
           - `"Descartado"`: Sem anomalias detectadas
         data_type: string
         quote: true
@@ -244,12 +252,22 @@ models:
 
       - name: apontamento_duplicidade_ids
         description: |
-          IDs de todos os documentos que compõem o grupo duplicado (string delimitada por ", ").
-          Disponível bilateralmente em todas as despesas do par/grupo duplicado.
-          
+          IDs de todos os documentos que compõem o grupo com duplicidade confirmada
+          (`apontamento_duplicidade_indicador = TRUE`), delimitados por ", ".
+          Disponível bilateralmente em todas as despesas do grupo duplicado.
+
           Exemplo: `"DOC001, DOC002, DOC003"`
-          
-          NULL se sem duplicação. Útil para rastreamento manual.
+
+          NULL quando não há apontamento de duplicidade. Útil para rastreamento manual.
+        data_type: string
+        quote: true
+
+      - name: declaracoes_contendo_nf_ids
+        description: |
+          IDs de todas as declarações associadas à mesma nota fiscal (quando há 2 ou mais declarações,
+          incluindo rateios, parcelamentos e duplicidades), delimitados por ", ".
+
+          NULL quando há apenas uma declaração para a NF.
         data_type: string
         quote: true
 
@@ -276,13 +294,13 @@ models:
 
       - name: apontamento_valor_pago_excedente_indicador
         description: |
-          Flag indicando que o valor pago excede significativamente o valor extraído.
-          
-          **Regra:** `valor_pago_total > valor_extracao + 1`
-          
-          TRUE = há diferença significativa | FALSE/NULL = valores consistentes
-          
-          **Prioridade:** Grave
+          Flag indicando que o valor pago excede em mais de R$ 10.000 o valor extraído pela IA.
+
+          **Regra:** `valor_pago_total > valor_extracao + 1 AND (valor_pago_total - valor_extracao) > 10000`
+
+          TRUE = excedente > R$ 10.000 (Grave) | FALSE = excedente <= R$ 10.000 (classificado como Leve) ou sem excedente | NULL = inconclusivo
+
+          **Prioridade:** Grave (quando TRUE) / Leve (excedentes menores)
         data_type: bool
 
       - name: apontamento_emissao_anterior_abertura_indicador
@@ -292,8 +310,8 @@ models:
           **Regra:** `DATE(inicio_atividade_data) > DATE(data_emissao_extracao)`
           
           TRUE = NF emitida antes de fornecedor existir | FALSE = dentro da validade
-          
-          **Prioridade:** Grave
+
+          **Prioridade:** Nenhuma (informativo; desconsiderado na classificação final por baixa confiança)
         data_type: bool
 
       - name: apontamento_emissao_divergente_indicador
@@ -309,10 +327,10 @@ models:
 
       - name: apontamento_valor_divergente_indicador
         description: |
-          Flag indicando divergência de valores.
-          
-          **Regra:** `valor_declarado <> valor_extracao`
-          
+          Flag indicando divergência de valores acima de R$ 1,00.
+
+          **Regra:** `ABS(valor_declarado - valor_extracao) > 1.0`
+
           TRUE = valores diferentes | FALSE = valores consistentes
           
           **Prioridade:** Leve

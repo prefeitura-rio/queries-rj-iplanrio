@@ -9,11 +9,9 @@ models:
       **Materialização:** table
       **Origem:** `mart_cgm_triagem_nf__despesas_classificada`
 
-      Aplica os ajustes solicitados pela CGM após avaliação do processamento de 10% da base:
-      - Identifica a origem dos campos principais por sufixo (`_OSINFO` e `_AGENTE_IA`)
-      - Desconsidera o apontamento `emissao_anterior_abertura` e ajusta `apontamento_valor_pago_excedente_indicador` para marcar `Grave` apenas quando a diferença for `> R$ 10.000` (excedentes `<= R$ 10.000` passam obrigatoriamente para `Leve`)
-      - Recalcula `apontamento_resultado` com os 4 indicadores graves resultantes (`duplicidade`, `cancelamento`, `cnpj_inativo`, `valor_pago_excedente`), além de `NF Não Encontrada` e dos casos `Leve` (`emissao_divergente`, `valor_divergente` e excedentes `<= R$ 10.000`)
-      - Restringe `apontamento_duplicidade_ids` aos casos com `apontamento_duplicidade_indicador = TRUE` e mantém o rastreio completo de declarações da mesma NF em `declaracoes_contendo_nf_ids`
+      Camada de apresentação para a CGM: não aplica regras de negócio. Apenas seleciona e renomeia
+      colunas de `mart_cgm_triagem_nf__despesas_classificada` conforme o schema solicitado pela CGM,
+      identificando a origem dos campos principais por sufixo (`_OSINFO` e `_AGENTE_IA`).
 
     config:
       schema: poc_cgm_triagem_nf

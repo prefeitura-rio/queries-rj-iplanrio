@@ -2,6 +2,10 @@
   config(alias="despesas_classificada")
 }}
 
+-- Diferença mínima (R$) entre o valor pago total e o valor extraído pela IA para que o
+-- excedente seja considerado Grave. Excedentes abaixo disso são classificados como Leve.
+{% set limite_excedente_grave = 10000.0 %}
+
 WITH
   ep AS (
     SELECT
@@ -46,12 +50,14 @@ WITH
       (
         epd.valor_pago_total_documento > (epd.valor_documento_extracao_ia + 1)
         AND epd.ids_grupo_nf LIKE '%,%') AS apontamento_duplicidade_indicador,
+
+      -- Todas as declarações associadas à mesma NF (rateios, parcelamentos e duplicidades)
       CASE
         WHEN
           epd.ids_grupo_nf LIKE '%,%'
           THEN epd.ids_grupo_nf
         ELSE NULL
-        END AS apontamento_duplicidade_ids,
+        END AS declaracoes_contendo_nf_ids,
 
       canc.cancelada AS apontamento_cancelamento_indicador,
 
@@ -59,9 +65,13 @@ WITH
       -- não o status na data de emissão da NF
       CAST(NULL AS BOOL) AS apontamento_cnpj_inativo_indicador,
 
+      -- Auxiliares do excedente de valor pago (não expostos na saída)
       (epd.valor_pago_total_documento > (epd.valor_documento_extracao_ia + 1))
-        AS apontamento_valor_pago_excedente_indicador,
+        AS valor_pago_excedente_qualquer_indicador,
+      (epd.valor_pago_total_documento - epd.valor_documento_extracao_ia)
+        AS valor_pago_excedente_diferenca,
 
+      -- Informativo: não entra na classificação final (desconsiderado a pedido da CGM)
       CASE
         WHEN epd.data_emissao_extracao_ia IS NULL THEN NULL
         WHEN bc.inicio_atividade_data IS NULL THEN NULL
@@ -87,9 +97,32 @@ WITH
         canc.nome_arquivo = od.nome_arquivo
         AND canc.cnpj_modelo = epd.cnpj_cpf_extracao_ia
         AND canc.numero_nf_modelo = SAFE_CAST(epd.numero_documento_extracao_ia_norm AS INT64)
-          LEFT JOIN bc
-            ON epd.cnpj_cpf_extracao_ia = bc.cnpj
-        ),
+    LEFT JOIN bc
+      ON epd.cnpj_cpf_extracao_ia = bc.cnpj
+  ),
+
+  apontamentos_indicadores AS (
+    SELECT
+      *,
+
+      -- Duplicidade: lista de IDs restrita aos casos com indicador confirmado
+      IF(
+        apontamento_duplicidade_indicador IS TRUE,
+        declaracoes_contendo_nf_ids,
+        NULL
+      ) AS apontamento_duplicidade_ids,
+
+      -- Excedente Grave: somente quando a diferença supera o limite
+      CASE
+        WHEN valor_pago_excedente_qualquer_indicador IS NULL THEN NULL
+        WHEN
+          valor_pago_excedente_qualquer_indicador
+          AND valor_pago_excedente_diferenca > {{ limite_excedente_grave }}
+          THEN TRUE
+        ELSE FALSE
+        END AS apontamento_valor_pago_excedente_indicador
+    FROM apontamentos_base
+  ),
 
   apontamentos AS (
     SELECT
@@ -100,15 +133,16 @@ WITH
           OR apontamento_cancelamento_indicador IS TRUE
           OR apontamento_cnpj_inativo_indicador IS TRUE
           OR apontamento_valor_pago_excedente_indicador IS TRUE
-          OR apontamento_emissao_anterior_abertura_indicador IS TRUE
           THEN 'Grave'
         WHEN
           apontamento_emissao_divergente_indicador IS TRUE
           OR apontamento_valor_divergente_indicador IS TRUE
+          -- Excedente de valor pago abaixo do limite Grave
+          OR valor_pago_excedente_qualquer_indicador IS TRUE
           THEN 'Leve'
         ELSE 'Descartado'
         END AS apontamento_classificacao_indicadores
-    FROM apontamentos_base
+    FROM apontamentos_indicadores
   )
 
 -- =========================================================================
@@ -155,6 +189,7 @@ SELECT
     END AS apontamento_resultado,
   ap.apontamento_duplicidade_indicador,
   ap.apontamento_duplicidade_ids,
+  ap.declaracoes_contendo_nf_ids,
   ap.apontamento_cancelamento_indicador,
   ap.apontamento_cnpj_inativo_indicador,
   ap.apontamento_valor_pago_excedente_indicador,
