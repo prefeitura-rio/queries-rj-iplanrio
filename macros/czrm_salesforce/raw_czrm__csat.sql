@@ -12,7 +12,7 @@ select
     datetime(LastViewedDate, 'UTC')            as last_viewed_date,
     datetime(LastReferencedDate, 'UTC')        as last_referenced_date,
     cast(Caso_avaliado__c as string)           as caso_avaliado_id,
-    cast(Servico_avaliado__c as string)        as servico_avaliado_id,
+    cast(Servico_avaliado__c as string)        as os_avaliada_id,
     cast(Sessao_de_mensagem_avaliada__c as string) as sessao_de_mensagem_avaliada_id,
     cast(Responsavel_pelo_atendimento__c as string) as responsavel_pelo_atendimento_id,
     cast(Responsible_Unit__c as string)        as uo_responsavel,

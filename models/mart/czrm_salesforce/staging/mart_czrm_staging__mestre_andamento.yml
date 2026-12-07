@@ -7,6 +7,15 @@ models:
       - name: andamento_id
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__andamento_id") }}'
+        data_tests:
+          - unique:
+              name: mart_czrm_staging__mestre_andamento__andamento_id__unique
+              config:
+                severity: error
+          - not_null:
+              name: mart_czrm_staging__mestre_andamento__andamento_id__not_null
+              config:
+                severity: error
       - name: os_id
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__mestre_andamento__os_id") }}'
@@ -52,9 +61,9 @@ models:
       - name: servico_origem
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__servico_origem") }}'
-      - name: categoria_origem_id
+      - name: config_categoria_origem_id
         data_type: string
-        description: '{{ doc("czrm_salesforce__mart__col__categoria_origem_id") }}'
+        description: '{{ doc("czrm_salesforce__mart__col__config_categoria_origem_id") }}'
       - name: categoria_origem
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__categoria_origem") }}'
@@ -64,9 +73,9 @@ models:
       - name: servico_destino
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__servico_destino") }}'
-      - name: categoria_destino_id
+      - name: config_categoria_destino_id
         data_type: string
-        description: '{{ doc("czrm_salesforce__mart__col__categoria_destino_id") }}'
+        description: '{{ doc("czrm_salesforce__mart__col__config_categoria_destino_id") }}'
       - name: categoria_destino
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__categoria_destino") }}'

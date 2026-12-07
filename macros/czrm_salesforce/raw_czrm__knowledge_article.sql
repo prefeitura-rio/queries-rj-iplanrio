@@ -3,8 +3,8 @@ select
     cast(Id as string)                         as id,
     cast(KnowledgeArticleId as string)         as knowledge_article_id,
     cast(ArticleNumber as string)              as article_number,
-    cast(Title as string)                      as titulo,
-    cast(Summary as string)                    as resumo,
+    cast(Title as string)                      as article_title,
+    cast(Summary as string)                    as article_summary,
     cast(UrlName as string)                    as url_name,
     cast(PublishStatus as string)              as publish_status,
     cast(IsLatestVersion as boolean)           as is_latest_version,
@@ -68,8 +68,8 @@ select
     date(Content_Valid_Until__c)               as content_valid_until,
     date(Content_Verified_On__c)               as content_verified_on,
     datetime(Scheduled_Publication_Date__c, 'UTC') as scheduled_publication_date,
-    cast(Fixar_Destaque__c as boolean)         as fixar_destaque,
-    cast(Posicao_Home__c as numeric)           as posicao_home,
+    cast(Fixar_Destaque__c as boolean)         as is_pinned_featured,
+    cast(Posicao_Home__c as numeric)           as home_position,
     cast(Approval_Submission_Comments__c as string) as approval_submission_comments,
     cast(Approval_Decision_Comments__c as string) as approval_decision_comments,
     cast(Approval_Rejection_Reason__c as string) as approval_rejection_reason,
@@ -79,9 +79,12 @@ select
     cast(Legacy_Pref_Rio_Id__c as string)      as legacy_pref_rio_id,
     cast(url_prefrio_pre_golive__c as string)  as url_prefrio_pre_golive,
     cast(RecordType_Developer_Name__c as string) as record_type_developer_name,
-    cast(Titulo_do_Servico_Automatico__c as boolean) as titulo_do_servico_automatico,
+    cast(Titulo_do_Servico_Automatico__c as boolean) as use_service_name_as_title,
     datetime(_airbyte_extracted_at, 'UTC')     as _airbyte_extracted_at
 from {{ source(source_name, "Knowledge__kav") }}
-where IsLatestVersion = true
+qualify row_number() over (
+    partition by KnowledgeArticleId
+    order by SystemModstamp desc, VersionNumber desc
+) = 1
 
 {% endmacro %}

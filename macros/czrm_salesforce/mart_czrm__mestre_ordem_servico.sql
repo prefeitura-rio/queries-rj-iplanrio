@@ -108,6 +108,14 @@ WHERE
     NOT coalesce(is_deleted, FALSE)
 ),
 
+divisao as (
+    select
+        id,
+        nome
+    from {{ ref(ref_prefix ~ 'administrative_division') }}
+    where not coalesce(is_deleted, false)
+),
+
 conta as (
     select
         id,
@@ -229,6 +237,8 @@ select
     b.name                       as bairro,
     b.subprefeitura,
     b.ra                         as regiao_administrativa,
+    sub.nome                     as subprefeitura_nome,
+    ra.nome                      as regiao_administrativa_nome,
     os.postal_code               as cep,
     os.city                      as cidade,
     os.state                     as uf,
@@ -286,6 +296,8 @@ left join usuario u            on os.owner_id             = u.id
 left join fila f               on os.owner_id             = f.id
 left join usuario criador      on os.created_by_id        = criador.id
 left join bairro b             on os.neighborhood         = b.id
+left join divisao sub          on b.subprefeitura         = sub.id
+left join divisao ra           on b.ra                    = ra.id
 left join conta c              on os.account_id           = c.id
 left join andamentos a         on os.id                   = a.os_id
 left join ultimo_andamento ult on os.id                   = ult.os_id

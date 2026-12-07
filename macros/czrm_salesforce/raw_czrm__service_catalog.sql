@@ -29,11 +29,5 @@ SELECT
     cast(Record_Type_Developer_Name__c AS string) AS record_type_developer_name,
     datetime(_airbyte_extracted_at, 'UTC') AS _airbyte_extracted_at
 FROM
-    {{source (source_name, "Service_Catalog__c")}} {% if is_incremental () %}
-WHERE
-    datetime(SystemModstamp, 'UTC') >= (
-        SELECT
-            coalesce(max(system_modstamp), '1900-01-01 00:00:00')
-        FROM
-            {{this}}
-    ) {% endif %} {% endmacro %}
+    {{source (source_name, "Service_Catalog__c")}}
+{% endmacro %}

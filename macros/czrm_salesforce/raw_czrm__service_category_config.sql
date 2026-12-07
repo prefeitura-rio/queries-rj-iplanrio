@@ -43,10 +43,4 @@ select
     cast(Form_Fields_Count__c as numeric)      as form_fields_count,
     datetime(_airbyte_extracted_at, 'UTC')     as _airbyte_extracted_at
 from {{ source(source_name, "Service_Category_Config__c") }}
-
-{% if is_incremental() %}
-where datetime(SystemModstamp, 'UTC') >= (
-    select coalesce(max(system_modstamp), '1900-01-01 00:00:00') from {{ this }}
-)
-{% endif %}
 {% endmacro %}

@@ -15,10 +15,4 @@ select
     cast(Unique_Key__c as string)              as unique_key,
     datetime(_airbyte_extracted_at, 'UTC')     as _airbyte_extracted_at
 from {{ source(source_name, "WorkOrderUpdate_Event__c") }}
-
-{% if is_incremental() %}
-where datetime(SystemModstamp, 'UTC') >= (
-    select coalesce(max(system_modstamp), '1900-01-01 00:00:00') from {{ this }}
-)
-{% endif %}
 {% endmacro %}

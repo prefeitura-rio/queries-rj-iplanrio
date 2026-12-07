@@ -2608,10 +2608,11 @@ models:
                 severity: error
           - relationships:
               name: raw_czrm_staging__work_order_update__work_order__relationships
-              to: ref('raw_czrm_staging__work_order')
-              field: id
               config:
                 severity: warn
+              arguments:
+                to: ref('raw_czrm_staging__work_order')
+                field: id
       - name: event_type
         description: '{{ doc("czrm_salesforce__col__event_type") }}'
         data_type: string
@@ -2705,12 +2706,36 @@ models:
       - name: origin_service_category
         description: '{{ doc("czrm_salesforce__col__origin_service_category") }}'
         data_type: string
+        data_tests:
+          - relationships:
+              name: raw_czrm_staging__work_order_update__origin_service_category__relationships
+              config:
+                severity: error
+              arguments:
+                to: ref('raw_czrm_staging__service_category_config')
+                field: id
       - name: target_service_category
         description: '{{ doc("czrm_salesforce__col__target_service_category") }}'
         data_type: string
+        data_tests:
+          - relationships:
+              name: raw_czrm_staging__work_order_update__target_service_category__relationships
+              config:
+                severity: error
+              arguments:
+                to: ref('raw_czrm_staging__service_category_config')
+                field: id
       - name: event_name
         description: '{{ doc("czrm_salesforce__col__event_name") }}'
         data_type: string
+        data_tests:
+          - relationships:
+              name: raw_czrm_staging__work_order_update__event_name__relationships
+              config:
+                severity: error
+              arguments:
+                to: ref('raw_czrm_staging__work_order_update_event')
+                field: id
       - name: notificacao_proprietario_sent
         description: '{{ doc("czrm_salesforce__col__notificacao_proprietario_sent") }}'
         data_type: boolean
@@ -2851,8 +2876,8 @@ models:
       - name: caso_avaliado_id
         description: '{{ doc("czrm_salesforce__col__caso_avaliado_id") }}'
         data_type: string
-      - name: servico_avaliado_id
-        description: '{{ doc("czrm_salesforce__col__servico_avaliado_id") }}'
+      - name: os_avaliada_id
+        description: '{{ doc("czrm_salesforce__col__os_avaliada_id") }}'
         data_type: string
       - name: sessao_de_mensagem_avaliada_id
         description: '{{ doc("czrm_salesforce__col__sessao_de_mensagem_avaliada_id") }}'
@@ -2936,6 +2961,14 @@ models:
       - name: pesquisa_de_satisfacao_id
         description: '{{ doc("czrm_salesforce__col__pesquisa_de_satisfacao_id") }}'
         data_type: string
+        data_tests:
+          - relationships:
+              name: raw_czrm_staging__csat_answer__pesquisa_de_satisfacao_id__relationships
+              config:
+                severity: error
+              arguments:
+                to: ref('raw_czrm_staging__csat')
+                field: id
       - name: pergunta
         description: '{{ doc("czrm_salesforce__col__pergunta") }}'
         data_type: string
@@ -3102,6 +3135,15 @@ models:
 
   - name: raw_czrm_staging__knowledge_article
     description: '{{ doc("czrm_salesforce__knowledge_article") }}'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_czrm_staging__knowledge_article__knowledge_article_id__language__unique_combination
+          config:
+            severity: error
+          arguments:
+            combination_of_columns:
+              - knowledge_article_id
+              - language
     columns:
       - name: id
         description: '{{ doc("czrm_salesforce__col__id") }}'
@@ -3121,11 +3163,11 @@ models:
       - name: article_number
         description: '{{ doc("czrm_salesforce__col__article_number") }}'
         data_type: string
-      - name: titulo
-        description: '{{ doc("czrm_salesforce__col__titulo") }}'
+      - name: article_title
+        description: '{{ doc("czrm_salesforce__col__article_title") }}'
         data_type: string
-      - name: resumo
-        description: '{{ doc("czrm_salesforce__col__resumo") }}'
+      - name: article_summary
+        description: '{{ doc("czrm_salesforce__col__article_summary") }}'
         data_type: string
       - name: url_name
         description: '{{ doc("czrm_salesforce__col__url_name") }}'
@@ -3316,11 +3358,11 @@ models:
       - name: scheduled_publication_date
         description: '{{ doc("czrm_salesforce__col__scheduled_publication_date") }}'
         data_type: datetime
-      - name: fixar_destaque
-        description: '{{ doc("czrm_salesforce__col__fixar_destaque") }}'
+      - name: is_pinned_featured
+        description: '{{ doc("czrm_salesforce__col__is_pinned_featured") }}'
         data_type: boolean
-      - name: posicao_home
-        description: '{{ doc("czrm_salesforce__col__posicao_home") }}'
+      - name: home_position
+        description: '{{ doc("czrm_salesforce__col__home_position") }}'
         data_type: numeric
       - name: approval_submission_comments
         description: '{{ doc("czrm_salesforce__col__approval_submission_comments") }}'
@@ -3349,8 +3391,8 @@ models:
       - name: record_type_developer_name
         description: '{{ doc("czrm_salesforce__col__knowledge_article__record_type_developer_name") }}'
         data_type: string
-      - name: titulo_do_servico_automatico
-        description: '{{ doc("czrm_salesforce__col__titulo_do_servico_automatico") }}'
+      - name: use_service_name_as_title
+        description: '{{ doc("czrm_salesforce__col__use_service_name_as_title") }}'
         data_type: boolean
       - name: _airbyte_extracted_at
         description: '{{ doc("czrm_salesforce__airbyte_extracted_at") }}'

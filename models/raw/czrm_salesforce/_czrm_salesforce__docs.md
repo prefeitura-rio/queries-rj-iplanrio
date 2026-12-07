@@ -67,7 +67,7 @@ Tabela raw do objeto Salesforce correspondente a administrative_division.
 {% enddocs %}
 
 {% docs czrm_salesforce__csat %}
-Tabela raw do objeto Salesforce correspondente a csat.
+Pesquisas de satisfação (`CSAT__c`): 1 linha por pesquisa. Na prática a pesquisa é ligada ao protocolo (`caso_avaliado_id`); `os_avaliada_id` quase nunca vem preenchido, então a tabela não permite medir satisfação por OS.
 {% enddocs %}
 
 {% docs czrm_salesforce__csat_answer %}
@@ -79,7 +79,7 @@ Tabela raw do objeto Salesforce correspondente a service_category_config.
 {% enddocs %}
 
 {% docs czrm_salesforce__knowledge_article %}
-Tabela raw do objeto Salesforce correspondente a knowledge_article.
+Artigos do Salesforce Knowledge (`Knowledge__kav`): 1 linha por artigo (`knowledge_article_id`) e idioma, com a versão mais recente (`SystemModstamp` e `version_number` mais altos). Pode ser Online, Draft ou Archived: filtre `publish_status` para ver só o publicado.
 {% enddocs %}
 
 {% docs czrm_salesforce__work_order_update_event %}
@@ -882,7 +882,7 @@ Nome
 Primeira publicação do artigo
 {% enddocs %}
 
-{% docs czrm_salesforce__col__fixar_destaque %}
+{% docs czrm_salesforce__col__is_pinned_featured %}
 Fixa o artigo como destaque
 {% enddocs %}
 
@@ -1127,7 +1127,7 @@ Sinaliza que este serviço faz parte do fluxo de Acesso à Informação (LAI). U
 {% enddocs %}
 
 {% docs czrm_salesforce__col__is_latest_version %}
-Se esta é a versão atual do artigo
+Flag `IsLatestVersion` do Salesforce, copiada sem alteração. Na cópia do Airbyte ela não é confiável: a versão substituída pode continuar `true`. A tabela já traz só a versão mais recente por artigo e idioma, então não use esta coluna para escolher a versão.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__is_partner %}
@@ -1798,7 +1798,7 @@ URL da foto
 Nível de papel no portal.
 {% enddocs %}
 
-{% docs czrm_salesforce__col__posicao_home %}
+{% docs czrm_salesforce__col__home_position %}
 1 a 10. Vazio = não exibir na home. Posições repetidas são desempatadas pela data de publicação mais recente.
 {% enddocs %}
 
@@ -1879,7 +1879,7 @@ Data e hora em que o andamento passou para o status Publicado, por qualquer cami
 {% enddocs %}
 
 {% docs czrm_salesforce__col__publish_status %}
-Status de publicação: Online, Draft, Archived
+Status de publicação da versão mais recente do artigo: Online, Draft ou Archived. A tabela não filtra por este campo.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__qtd_emails_enviados %}
@@ -1994,7 +1994,7 @@ Resposta em texto livre
 Resposta em texto, versão resumida
 {% enddocs %}
 
-{% docs czrm_salesforce__col__resumo %}
+{% docs czrm_salesforce__col__article_summary %}
 Resumo do artigo
 {% enddocs %}
 
@@ -2194,8 +2194,8 @@ Unidade do prazo de atendimento
 Quantidade de tempo para atendimento (ex: 15, 30, 90)
 {% enddocs %}
 
-{% docs czrm_salesforce__col__servico_avaliado_id %}
-OS avaliada (`WorkOrder`)
+{% docs czrm_salesforce__col__os_avaliada_id %}
+ID da OS avaliada (`WorkOrder`). Raramente preenchido: a pesquisa costuma estar ligada só ao protocolo (`caso_avaliado_id`).
 {% enddocs %}
 
 {% docs czrm_salesforce__col__servico_hierarquia %}
@@ -2383,7 +2383,7 @@ Texto literal do status enviado pelo órgão (ex.: `ABERTA-ENCAMINHADA`, `DEVOLV
 {% enddocs %}
 
 {% docs czrm_salesforce__col__status_normalizado %}
-Status do órgão traduzido para a lista canônica do CRM. Primeiro de-para em `Integration_Status_Map__mdt` (92 registros, chave `Sigla__c` + status bruto, curinga `*`); depois `Integration_Event_Map__mdt` (13 registros), que define qual evento de andamento do Salesforce é criado e qual status a OS assume. É o campo para agrupar e medir — nunca o status específico do órgão.
+Status do órgão traduzido para a lista canônica do CRM. Primeiro de-para em `Integration_Status_Map__mdt` (92 registros, chave `Sigla__c` + status bruto, curinga `*`); depois `Integration_Event_Map__mdt` (13 registros), que define qual evento de andamento do Salesforce é criado e qual status a OS assume. É o campo para agrupar e medir — nunca o status específico do órgão. A raw só normaliza o casing de `Em Andamento` para `Em andamento`; o restante vem como gravado no Salesforce.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__stay_in_touch_note %}
@@ -2554,11 +2554,11 @@ Título
 Nível de senioridade
 {% enddocs %}
 
-{% docs czrm_salesforce__col__titulo %}
+{% docs czrm_salesforce__col__article_title %}
 Título do artigo
 {% enddocs %}
 
-{% docs czrm_salesforce__col__titulo_do_servico_automatico %}
+{% docs czrm_salesforce__col__use_service_name_as_title %}
 Marque para o título do artigo ser sempre o nome do serviço. Desmarque para digitar um título próprio (até 120 caracteres).
 {% enddocs %}
 
@@ -3115,7 +3115,7 @@ Número da ordem de serviço
 {% enddocs %}
 
 {% docs czrm_salesforce__col__work_order_update__created_date %}
-Campo formula que indica a data e hora de criação da OS (campo original não aparece na flexipage)
+Data e hora de criação do registro de andamento (`CreatedDate` de `WorkOrderUpdate__c`), em UTC. Não é a data de criação da OS.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__work_order_update__status %}

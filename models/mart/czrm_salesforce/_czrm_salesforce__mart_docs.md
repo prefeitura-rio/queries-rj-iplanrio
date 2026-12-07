@@ -26,16 +26,16 @@ Canal de atendimento da OS (valor de API de Case.Origin). Gravado na criação: 
 Categoria de destino da transferência (ex.: Solicitação, Reclamação).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__categoria_destino_id %}
-Categoria de serviço de destino da transferência (Service_Category_Config__c).
+{% docs czrm_salesforce__mart__col__config_categoria_destino_id %}
+ID da configuração de categoria de serviço (Service_Category_Config__c) de destino da transferência. A categoria em si está em categoria_destino.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__categoria_origem %}
 Categoria de origem da transferência (ex.: Solicitação, Reclamação).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__categoria_origem_id %}
-Categoria de serviço de origem da transferência (Service_Category_Config__c vigente antes da transferência).
+{% docs czrm_salesforce__mart__col__config_categoria_origem_id %}
+ID da configuração de categoria de serviço (Service_Category_Config__c) vigente antes da transferência. A categoria em si está em categoria_origem.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__cep %}
@@ -55,7 +55,7 @@ Complemento do endereco da ocorrencia (apto, bloco, sala, casa, etc.).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__cpf %}
-Campo de identificação única (CPF) do cidadão. Configurado como ID Externo para integração com sistemas externos.=. Possui Regra de Validação para garantir exatamente 11 dígitos numéricos.
+Campo de identificação única (CPF) do cidadão. Configurado como ID Externo para integração com sistemas externos. Possui Regra de Validação para garantir exatamente 11 dígitos numéricos.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__criado_em %}
@@ -127,7 +127,7 @@ Longitude do local da ocorrência, em graus decimais (WGS84).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_andamento__os_id %}
-Relacionamento que vincula o andamento à OS correspondente (`WorkOrder_c__c`).
+Relacionamento que vincula o andamento à OS correspondente (`WorkOrder__c`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_andamento__status %}
@@ -171,7 +171,7 @@ Indica se a geolocalizacao do endereco foi obtida com precisao ROOFTOP
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__prioridade %}
-Prioridade da OS. Os valores misturam português e inglês (ex.: `Média`, `Low`).
+Prioridade da OS traduzida para `Baixa`, `Média` e `Alta`. Qualquer outro valor de origem aparece sem tradução.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_assunto %}
@@ -223,11 +223,15 @@ Ponto de referencia do local da ocorrencia para facilitar a localizacao (ex: pro
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__regiao_administrativa %}
-Lookup para o registro de recorte administrativo do tipo RA.
+ID Salesforce do registro de recorte administrativo do tipo RA (`Administrative_Division__c`). O nome está em `regiao_administrativa_nome`.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__regiao_administrativa_nome %}
+Nome da Região Administrativa (RA) do bairro da OS, obtido pela divisão administrativa referenciada em regiao_administrativa.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__respostas_internas %}
-Verdadeiro quando a resposta pertence à seção interna (Atualização da OS), preenchida pelo despachador e não visível ao cidadão.
+Quantidade de respostas da OS que pertencem à seção interna (Atualização da OS), preenchidas pelo despachador e não visíveis ao cidadão. Zero quando não há respostas.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__respostas_json %}
@@ -287,7 +291,11 @@ Status atual da OS (ex.: `Em andamento`, `Fechado`, `Cancelado`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__subprefeitura %}
-Lookup para o registro de recorte administrativo do tipo Subprefeitura.
+ID Salesforce do registro de recorte administrativo do tipo Subprefeitura (`Administrative_Division__c`). O nome está em `subprefeitura_nome`.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__subprefeitura_nome %}
+Nome da Subprefeitura do bairro da OS, obtido pela divisão administrativa referenciada em subprefeitura.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__telefone_1 %}
@@ -327,11 +335,11 @@ Unidade federativa (UF) do local da ocorrência.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento %}
-Código do andamento mais recente (`WorkOrderUpdate__c.Name`, formato `AOS-00000`). Não é título nem resumo: o texto do andamento está em `event_comments` / `modified_comments`.
+Código do andamento mais recente (`WorkOrderUpdate__c.Name`, formato `AOS-00000`). Não é título nem resumo: o texto do andamento está em `descricao` da `mestre_andamento`. Nulo quando a OS não tem andamento fora de Rascunho.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_em %}
-Data do andamento mais recente: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nunca nula.
+Data do andamento mais recente: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nula quando a OS não tem andamento fora de Rascunho.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_informado_em %}
@@ -343,7 +351,7 @@ Data/hora em que o andamento virou oficial (`publication_datetime`). Pode ser po
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_situacao %}
-Situação do andamento no CRM (`Status__c`): Publicado, Aguardando aprovação, Rejeitado, Cancelado, Rascunho etc. Sempre preenchida; é o que diferencia um andamento publicado de um rascunho.
+Situação do andamento mais recente no CRM (`Status__c`): Publicado, Aguardando aprovação, Rejeitado, Cancelado etc. Andamentos em Rascunho não entram no cálculo do último andamento. Nula quando a OS não tem andamento elegível.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_status %}

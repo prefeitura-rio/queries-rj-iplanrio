@@ -35,11 +35,5 @@ SELECT
     cast(content_approval_queue_id__c AS string) AS content_approval_queue_id,
     datetime(_airbyte_extracted_at, 'UTC') AS _airbyte_extracted_at
 FROM
-    {{source (source_name, "Organizational_Unity__c")}} {% if is_incremental () %}
-WHERE
-    datetime(SystemModstamp, 'UTC') >= (
-        SELECT
-            coalesce(max(system_modstamp), '1900-01-01 00:00:00')
-        FROM
-            {{this}}
-    ) {% endif %} {% endmacro %}
+    {{source (source_name, "Organizational_Unity__c")}}
+{% endmacro %}
