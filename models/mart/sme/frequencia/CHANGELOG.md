@@ -23,6 +23,7 @@ Move a avaliação do SGA para a camada raw de `gestao_escolar`, removendo o mod
 - `models/raw/sme/gestao_escolar/gestao_escolar__vw_bi_aluno.sql`
 - `tests/singular/int__freq_acumulada_dias_letivos__freq_coc_fechados_igual.sql`
 - `tests/singular/int_frequencia__freq_acumulada_dias_letivos__todos_alunos_presentes.sql`
+- `tests/singular/raw_sme_gestao_escolar__avaliacao__chaves_descartadas.sql` (novo)
 
 **Mudanças aplicadas:**
 1. **Avaliação movida para a camada raw** (`gestao_escolar__avaliacao`)
@@ -31,14 +32,14 @@ Move a avaliação do SGA para a camada raw de `gestao_escolar`, removendo o mod
    - O source duplicado `gestao_escolar_staging` e o modelo antigo (`.sql` e `.yml`) foram removidos
 2. **`gestao_escolar__avaliacao.sql`**
    - Antes: lia `educacao_basica_staging.avaliacao`, com `id_aluno` e `id_aluno_ano` hasheados no `select` final e partição anual por `data_particao`
-   - Agora: o CTE `source` lê `brutos_gestao_escolar_staging.VW_BI_Avaliacao` e concentra os casts, o hash e os `NULLIF(..., 'Sem Informação')`; o CTE `renamed` gera as chaves `id` e `id_aluno_ano_coc`; o CTE `number` deduplica por `to_hex(id_aluno), ano, coc, id_matricula_turma`, mantendo a linha de maior `_prefect_extracted_at` (`row_number = 1`); a coluna `_prefect_extracted_at` é usada só no dedupe e não aparece no resultado, e o `select` final descarta linhas com `frequencia` nula
+   - Agora: o CTE `source` lê `brutos_gestao_escolar_staging.VW_BI_Avaliacao` e concentra os casts, o hash e os `NULLIF(..., 'Sem Informação')`; o CTE `renamed` gera as chaves `id` e `id_aluno_ano_coc`; o CTE `contagem` calcula `count(*) over (partition by to_hex(id_aluno), ano, coc, id_matricula_turma)` em `qtd_chave`, e o `select` final mantém só `qtd_chave = 1` e `frequencia` não nula. Chaves duplicadas na origem são descartadas por inteiro, em vez de manter a linha de maior `_prefect_extracted_at`. O `except` remove só `qtd_chave`, então `_prefect_extracted_at` permanece no resultado
    - `alu_id` e `coc` (id numérico) viram `id_aluno` e `id_coc`; `tpc_nome` vira `coc`
-   - `id_aluno` e `id_aluno_ano` são hashes (`SHA256` com `HASH_SEED`, `substr` 2 a 17), como nos demais modelos; o tipo é `BYTES`. O `alu_id` perde o sufixo `.0` (`REGEXP_REPLACE(TRIM(alu_id), r'\.0$', '')`) antes do hash
    - Corrigidos o `id_aluno` duplicado (cru e hasheado), o `select` ausente no CTE `renamed` e o `EXCEPT (id_aluno)`, que removeria o `id_aluno` hasheado
    - Chaves surrogate `id` e `id_aluno_ano_coc` calculadas com `to_hex(id_aluno)`, pois o `generate_surrogate_key` falha com `Invalid cast of bytes to UTF8 string` ao receber BYTES
    - Novas colunas: `lingua_estrangeira`, `artes` e `freq_acumulada`
-   - Removida a configuração de partição por `data_particao`
-   - O `.yml` passa a descrever as colunas reais do modelo, com descrições e os testes `unique` (`id`) e `between 0 e 100` (`frequencia` e `freq_acumulada`)
+   - A partição anual por `data_particao` dá lugar a partição por range em `ano` (2023 a 2030, intervalo 1)
+   - Removido `unique_key="id"` do `config`, que não tem efeito em materialização `table`
+   - O `.yml` passa a descrever as colunas reais do modelo, com descrições e os testes `unique` (`id`) e `between 0 e 100` (`frequencia` e `freq_acumulada`). Os nomes dos testes seguem o padrão `gestao_escolar__avaliacao__<coluna>__<teste>` (`id__unique`, `frequencia__between_0_100` e `freq_acumulada__between_0_100`), no lugar do prefixo `gestao_escolar_staging_vw_bi_avaliacao__`
 3. **Testes singulares** (`freq_coc_fechados_igual` e `todos_alunos_presentes`)
    - `ref` passa de `gestao_escolar_vw_bi_avaliacao` para `gestao_escolar__avaliacao`, e o comentário do topo acompanha o novo nome
    - O SGA passa a expor `id_aluno` (hash) e `id_coc`; os testes usam essas colunas no lugar de `alu_id` e `coc`
@@ -52,10 +53,16 @@ Move a avaliação do SGA para a camada raw de `gestao_escolar`, removendo o mod
    - `gestao_escolar__turma`: particionado por range em `ano` (1997 a 2030)
 5. **`gestao_escolar__vw_bi_aluno`**
    - Nova coluna `Data_mov`
+6. **Teste singular `raw_sme_gestao_escolar__avaliacao__chaves_descartadas`**
+   - Lista as chaves (`to_hex(id_aluno)`, `ano`, `coc`, `id_matricula_turma`) descartadas por `gestao_escolar__avaliacao`
+   - Lê `brutos_gestao_escolar_staging.VW_BI_Avaliacao` com o mesmo filtro `ano >= 2023` e o mesmo cálculo da chave do modelo, e agrupa com `having count(*) > 1`
+   - Limites: `warn_if > 0` e `error_if > 5`
 
 **Impacto:**
 - Consumidores de `gestao_escolar_vw_bi_avaliacao` precisam passar a usar `gestao_escolar__avaliacao`
-- Os valores de `id` e `id_aluno_ano_coc` mudam, pois o hash do `id_aluno` mudou
+- Chaves duplicadas na origem deixam de aparecer em `gestao_escolar__avaliacao`; antes, ficava a linha mais recente
+- A tabela `gestao_escolar__avaliacao` passa a ser particionada por range em `ano`, e `_prefect_extracted_at` passa a fazer parte das colunas
+- Os valores de `id` e `id_aluno_ano_coc` mudam, pois a chave passa a usar `to_hex(id_aluno)` (hash) no lugar do `alu_id` cru e o nome do COC (`tpc_nome`) no lugar do id numérico. O hash do `id_aluno` em si não muda
 - O tipo de `data_aula` em `frq_frequencia` muda de `DATETIME` para `DATE`
 - Nenhuma mudança na regra de cálculo da frequência acumulada
 

@@ -2,11 +2,14 @@
     config(
         alias="avaliacao",
         schema="gestao_escolar",
-        unique_key="id",
         partition_by = {
-            "field": "data_particao",
-            "data_type": "date",
-            "granularity": "year",
+            "field": "ano",
+            "data_type": "int64",
+              "range": {
+                "start": 2023,
+                "end": 2030,
+                "interval": 1
+            }
         }
     )
 }}
@@ -79,28 +82,26 @@ where safe_cast(ano as int64) >= 2023
         from source
     ),
 
-number AS (
+contagem AS (
     SELECT
         *,
-        ROW_NUMBER() OVER (
+        COUNT(*) OVER (
             PARTITION BY
                 to_hex(id_aluno),
                 ano,
                 coc,
                 id_matricula_turma
-            ORDER BY
-                _prefect_extracted_at DESC
-        ) AS row_number
+        ) AS qtd_chave
     FROM
         renamed
 )
 SELECT
     *
 EXCEPT
-(row_number, _prefect_extracted_at)
+(qtd_chave)
 FROM
-    number
+    contagem
 WHERE
-    row_number = 1
+    qtd_chave = 1
     AND frequencia IS NOT NULL
 
