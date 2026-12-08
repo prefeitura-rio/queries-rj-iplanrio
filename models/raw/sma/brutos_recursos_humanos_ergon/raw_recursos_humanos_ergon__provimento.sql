@@ -10,8 +10,8 @@
 SELECT
     SAFE_CAST (NUMFUNC AS STRING) AS id_funcionario,
     SAFE_CAST (NUMVINC AS STRING) AS id_vinculo,
-    DATETIME(DTINI) AS data_inicio,
-    DATETIME(DTFIM) AS data_fim,
+    DATE(DTINI) AS data_inicio,
+    DATE(DTFIM) AS data_fim,
     SAFE_CAST (SETOR AS string) AS id_setor,
     SAFE_CAST (CARGO AS STRING) AS id_cargo,
     SAFE_CAST (REFERENCIA AS string) AS id_referencia,

@@ -8,6 +8,15 @@ models:
         description: Sigla da jornada. Ex. 40 horas.
         data_type: string
         quote: true
+        data_tests:
+          - unique:
+              name: raw_recursos_humanos_ergon__jornada__sigla__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_recursos_humanos_ergon__jornada__sigla__not_null
+              config:
+                severity: error
         
       - name: nome
         description: Nome da jornada. Ex. 40 horas semanais.

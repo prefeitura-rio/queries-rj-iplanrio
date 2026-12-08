@@ -8,6 +8,15 @@ models:
         description: Coluna que armazena o código numérico referente ao tipo de tempo.
         data_type: string
         quote: true
+        data_tests:
+          - unique:
+              name: raw_recursos_humanos_ergon__tipo_tempo__id_tipo_tempo__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_recursos_humanos_ergon__tipo_tempo__id_tipo_tempo__not_null
+              config:
+                severity: error
       - name: nome_tipo_tempo
         description: Campo que armazena o nome do tipo de tempo.
         data_type: string

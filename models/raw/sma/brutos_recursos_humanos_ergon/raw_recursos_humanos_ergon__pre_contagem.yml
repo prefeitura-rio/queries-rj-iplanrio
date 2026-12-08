@@ -3,11 +3,26 @@
 models:
   - name: raw_recursos_humanos_ergon__pre_contagem
     description: "**Descrição**: A tabela armazena informações de contagens anteriores ao início do sistema recursos humanos ou da entrada do servidor no sistema, se por algum motivo não possuía informações anteriormente.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: SMA\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_recursos_humanos_ergon__pre_contagem__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_funcionario
+              - id_vinculo
+              - finalidade
+          config:
+            severity: error
     columns:
       - name: finalidade
         description: "Tipo da finalidade que motivou o cadastro da pré-contagem. \r\nExemplo  \"Aposentadoria\", \"Progressão\"."
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__pre_contagem__finalidade__not_null
+              config:
+                severity: error
       - name: id_funcionario
         description: Número do funcionário gerado pelo ERGON.
         data_type: string
@@ -16,7 +31,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__pre_contagem__id_funcionario__not_null
               config:
-                severity: warn
+                severity: error
       - name: id_vinculo
         description: Número do vínculo relativo ao pagamento.
         data_type: string
@@ -25,7 +40,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__pre_contagem__id_vinculo__not_null
               config:
-                severity: warn
+                severity: error
       - name: periodos
         description: Quantidade de períodos de contagem para determinada finalidade.
         data_type: integer

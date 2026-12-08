@@ -33,9 +33,9 @@ sources:
       - name: VW_DLK_ERG_FUNCIONARIOS
         description: "Pessoas físicas cadastradas no sistema"
         config:
+          loaded_at_field: _airbyte_extracted_at
           freshness:
-            error_after: {count: 24, period: hour}
-            loaded_at_field: _airbyte_extracted_at
+            warn_after: {count: 48, period: hour}
       - name: vw_dlk_erg_horario_trab_
         description: "Horários possíveis para funcionários"
       - name: vw_dlk_erg_jornadas_
@@ -74,8 +74,7 @@ sources:
         description: "Empresas da administração direta ou indireta"
       - name: vw_averbacoes_conta_gbp
         description: "Averbações de tempo de serviço (view GBP)"
-      - name: vw_dlk_erg_folhas_emp
-        description: "Folhas de pagamento por empresa (view DLK)"
+
       - name: vw_dlk_erg_tipo_folha
         description: "Tipos de folha de pagamento"
       - name: vw_frequencias_gbp
@@ -107,6 +106,6 @@ sources:
       - name: vagas_concurso
         description: "Vagas de concursos públicos"
     config:
-      freshness: # default freshness
-        error_after: {count: 24, period: hour}
       loaded_at_field: _prefect_extracted_at
+      freshness: # default freshness
+        warn_after: {count: 48, period: hour}

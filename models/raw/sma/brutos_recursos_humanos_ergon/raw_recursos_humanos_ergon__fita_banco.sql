@@ -3,10 +3,11 @@
         materialized='table',
         alias='fita_banco',
         partition_by={
-            "field": "updated_at",
-            "data_type": "timestamp",
+            "field": "mes_ano_referencia",
+            "data_type": "date",
             "granularity": "month",
         },
+        cluster_by=["id_funcionario", "id_vinculo", "id_rubrica"],
         tags=["raw", "ergon", "fita_banco", "salarios", "financeiro"],
         description="Fitas enviadas para o tesouro municipal contendo informações sobre pagamentos a serem feitos a funcionários."
     )

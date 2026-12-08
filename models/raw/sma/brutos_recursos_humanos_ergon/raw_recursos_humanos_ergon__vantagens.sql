@@ -2,10 +2,11 @@
 {{
     config(
         partition_by={
-            "field": "updated_at",
-            "data_type": "timestamp",
+            "field": "data_inicio",
+            "data_type": "date",
             "granularity": "month",
         },
+        cluster_by=["id_funcionario", "id_vinculo", "id_vantagem"],
         alias='vantagens',
         materialized="table",
         tags=["raw", "ergon", "vantagens"],
@@ -17,8 +18,8 @@ SELECT
     safe_cast (numfunc AS string) AS id_funcionario,
     safe_cast (numvinc AS string) AS id_vinculo,
     safe_cast (vantagem AS string) AS nome_vantagem,
-    DATETIME(dtini) AS data_inicio,
-    DATETIME(dtfim) AS data_final,
+    DATE(dtini) AS data_inicio,
+    DATE(dtfim) AS data_final,
     safe_cast (valor AS numeric) AS valor_vantagem,
     safe_cast (info AS string) AS informacao_atributo,
     safe_cast (tipo_incorporacao AS string) AS tipo_incorporacao_cargo_fiducia,

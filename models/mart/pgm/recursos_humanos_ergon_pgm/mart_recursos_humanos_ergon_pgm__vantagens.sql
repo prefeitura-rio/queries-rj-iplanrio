@@ -2,10 +2,11 @@
 {{
     config(
         partition_by={
-            "field": "data_particao",
+            "field": "data_inicio",
             "data_type": "date",
             "granularity": "month",
         },
+        cluster_by=["id_funcionario", "id_vinculo", "id_vantagem"],
         alias='vantagens',
         materialized="table",
         tags=["mart", "ergon", "vantagens"],
@@ -39,7 +40,7 @@ SELECT
     t.valor_incorporado,
     t.id_empresa,
     t.id_vantagem,
-    DATE(t.updated_at) AS data_particao
+    t.updated_at
 FROM {{ ref('raw_recursos_humanos_ergon__vantagens') }} AS t
 inner join {{ ref('mart_recursos_humanos_ergon_pgm__vinculo') }} AS v on v.id_funcionario = t.id_funcionario and v.id_vinculo = t.id_vinculo
 

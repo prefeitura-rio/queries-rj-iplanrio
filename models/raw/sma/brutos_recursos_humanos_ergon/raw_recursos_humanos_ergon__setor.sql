@@ -10,8 +10,8 @@
 SELECT
     safe_cast (SETOR AS string) AS id_setor,
     safe_cast (paisetor AS string) AS id_setor_pai,
-    DATETIME(DATAINI) AS data_inicio,
-    DATETIME(DATAFIM) AS data_fim,
+    DATE(DATAINI) AS data_inicio,
+    DATE(DATAFIM) AS data_fim,
     SAFE_CAST (NOMESETOR AS STRING) AS nome,
     SAFE_CAST (NOMESETORLONGO AS STRING) AS nome_completo,
     SAFE_CAST (FLEX_CAMPO_01 AS STRING) AS sigla,

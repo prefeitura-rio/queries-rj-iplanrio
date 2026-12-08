@@ -16,7 +16,7 @@ SELECT
     SAFE_CAST(REGEXP_REPLACE(ESCOLARIDADE, r'\.0$', '') AS STRING) AS escolaridade,
     SAFE_CAST(E_AGLUTINADOR AS STRING) AS aglutinador,
     SAFE_CAST(TIPO_CARGO AS STRING) AS tipo_cargo,
-    DATETIME(DT_EXTINCAO) AS dt_extincao,
+    DATE(DT_EXTINCAO) AS dt_extincao,
     SAFE_CAST(CARGO_FUNCAO AS STRING) AS cargo_funcao,
     _prefect_extracted_at AS updated_at
 FROM {{ source('brutos_recursos_humanos_ergon', 'vw_dlk_erg_cargos_')}}
