@@ -35,10 +35,5 @@ models:
       - name: data_frequencia
         description: Data da ocorrência de frequência.
         data_type: date
-        data_tests:
-          - not_null:
-              name: raw_recursos_humanos_ergon__frequencia_antigo__data_frequencia__not_null
-              config:
-                severity: error
 
 

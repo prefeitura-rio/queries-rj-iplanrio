@@ -119,9 +119,9 @@ models:
               name: mart_recursos_humanos_ergon_pgm__vantagens__id_vantagem__not_null
               config:
                 severity: error
-      - name: updated_at
-        description: Data e hora da última atualização do registro.
-        data_type: timestamp
+      - name: data_particao
+        description: Data de partição
+        data_type: date
 
 
 

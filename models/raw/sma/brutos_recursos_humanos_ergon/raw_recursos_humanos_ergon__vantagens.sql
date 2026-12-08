@@ -40,5 +40,5 @@ SELECT
     safe_cast (replace(flex_campo_05, ',', '.') AS numeric) AS valor_incorporado,
     safe_cast (emp_codigo AS string) AS id_empresa,
     safe_cast (chavevant AS string) AS id_vantagem,
-    _prefect_extracted_at AS updated_at
+    SAFE_CAST(_prefect_extracted_at AS DATE) AS data_particao
 FROM {{ source('brutos_recursos_humanos_ergon', 'vantagens') }} AS t
