@@ -40,6 +40,8 @@ sources:
       - name: tb_chamado_sla
       - name: tb_chamado
       - name: tb_andamento
+      - name: tb_classificacao_cenario_sla
+      - name: tb_territorialidade
 
 
     config:
