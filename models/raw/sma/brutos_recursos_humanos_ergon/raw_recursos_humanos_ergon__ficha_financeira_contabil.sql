@@ -19,9 +19,7 @@ SELECT
     SAFE_CAST (numvinc AS string) AS id_vinculo,
     SAFE_CAST (numpens AS string) AS id_pensionista,
     SAFE_CAST (num_folha AS string) AS numero_folha,
-    SAFE_CAST (
-        REGEXP_REPLACE(TRIM(setor), r'\\.0$', '') AS string
-    ) AS id_setor,
+    SAFE_CAST (setor AS string) AS id_setor,
     SAFE_CAST (TRIM(secretaria) AS string) AS id_secretaria,
     SAFE_CAST (TRIM(tipo_func) AS STRING) AS tipo_funcionario,
     SAFE_CAST (detalha AS int64) AS detalhamento,
