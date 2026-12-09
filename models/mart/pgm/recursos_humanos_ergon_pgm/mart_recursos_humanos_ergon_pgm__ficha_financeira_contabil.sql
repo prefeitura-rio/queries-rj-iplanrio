@@ -3,10 +3,11 @@
         materialized='table',
         alias='ficha_financeira_contabil',
         partition_by={
-            "field": "data_particao",
+            "field": "mes_ano_folha",
             "data_type": "date",
             "granularity": "month",
         },
+        cluster_by=["id_funcionario", "id_vinculo", "id_rubrica"],
         tags=["mart", "ergon", "ficha_financeira_contabil", "salarios"],
         description="Tabela que contém os registros de valores de rubricas de fichas financeiras dos funcionários da Prefeitura da Cidade do Rio de Janeiro."
     )

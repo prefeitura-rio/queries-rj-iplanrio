@@ -7,6 +7,15 @@ models:
       - name: id_forma_provimento
         description: Código numérico definido pelo gestor do Sistema que identifica a forma de provimento.
         data_type: string
+        data_tests:
+          - unique:
+              name: mart_recursos_humanos_ergon_pgm__forma_provimento__id_forma_provimento__unique
+              config:
+                severity: error
+          - not_null:
+              name: mart_recursos_humanos_ergon_pgm__forma_provimento__id_forma_provimento__not_null
+              config:
+                severity: error
       - name: nome
         description: Nome da forma de provimento. Ex. NOMEACAO OU PROVIMENTO (relativo a sigla 01).
         data_type: string

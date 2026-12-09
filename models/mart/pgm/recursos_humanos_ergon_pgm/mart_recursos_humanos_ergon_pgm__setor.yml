@@ -3,16 +3,35 @@ version: 2
 models:
   - name: mart_recursos_humanos_ergon_pgm__setor
     description: "**Descrição**: Setores existentes tanto na administração direta como indireta da prefeitura do Rio de Janeiro.\r\nOs setores são os mesmos do SICI.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: PGM\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"      
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: mart_recursos_humanos_ergon_pgm__setor__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_setor
+              - data_inicio
+          config:
+            severity: error
     columns:
       - name: id_setor
         description: Código do setor, dado pelo SICI.
         data_type: string
+        data_tests:
+          - not_null:
+              name: mart_recursos_humanos_ergon_pgm__setor__id_setor__not_null
+              config:
+                severity: error
       - name: id_setor_pai
         description: Código do setor superior na hierarquia. Indica a subordinação direta, dado pelo SICI .
         data_type: string
       - name: data_inicio
         description: Data de início de vigência do registro do setor. Normalmente indica a entrada no organograma da época.
         data_type: date
+        data_tests:
+          - not_null:
+              name: mart_recursos_humanos_ergon_pgm__setor__data_inicio__not_null
+              config:
+                severity: error
       - name: data_fim
         description: Data de término de vigência do registro do setor. Normalmente indica a saída do organograma da época.
         data_type: date

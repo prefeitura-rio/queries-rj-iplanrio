@@ -3,6 +3,15 @@ version: 2
 models:
   - name: mart_recursos_humanos_ergon_pgm__matricula
     description: "**Descrição**: Matrículas dadas pela prefeitura do Rio de Janeiro para pessoas que devem receber pagamento ou para pessoas em outros casos de interesse da prefeitura do Rio de Janeiro\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: PGM\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: mart_recursos_humanos_ergon_pgm__matricula__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_funcionario
+              - id_matricula
+          config:
+            severity: error
     columns:
       - name: id_funcionario
         description: Número do funcionário. Número dado a pessoa que ganhou sua primeira matrícula da prefeitura do Rio de Janeiro.
