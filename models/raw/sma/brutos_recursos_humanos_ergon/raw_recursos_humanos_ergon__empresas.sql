@@ -21,7 +21,11 @@ SELECT
     SAFE_CAST(EMAIL AS STRING) AS email,
     safe_cast(web as string) as website,
     SAFE_CAST(REGEXP_REPLACE(CAST(NAT_JUR AS STRING), r'\.0$', '') AS STRING) AS natureza_juridica,
-    SAFE_CAST(CPF_RESP AS STRING) AS cpf_resp,
+    CASE
+        WHEN {{ validate_cpf("SAFE_CAST(CPF_RESP AS STRING)") }}
+        THEN SAFE_CAST(CPF_RESP AS STRING)
+        ELSE LPAD(SAFE_CAST(CPF_RESP AS STRING), 11, '0')
+    END AS cpf_resp,
     SAFE_CAST(RESPONSAVEL AS STRING) AS responsavel,
     SAFE_CAST(REGEXP_REPLACE(CAST(LOG_CODIGO AS STRING), r'\.0$', '') AS STRING) AS codigo_logradouro,
     SAFE_CAST(NOMELOGRADOURO AS STRING) AS nome_logradouro,

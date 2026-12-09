@@ -32,6 +32,6 @@ SELECT
     SAFE_CAST (TRIM(tipo_classif) AS STRING) AS tipo_classificacao,
     SAFE_CAST (TRIM(classificacao) AS int64) AS classificacao,
     SAFE_CAST (emp_codigo AS STRING) AS id_empresa,
-    SAFE_CAST(_prefect_extracted_at AS DATE) AS data_particao
+    DATE_TRUNC(SAFE_CAST (mes_ano_folha AS DATE), MONTH) AS data_particao
 FROM {{ source('brutos_recursos_humanos_ergon', 'ipl_pt_fichas') }} AS t
 

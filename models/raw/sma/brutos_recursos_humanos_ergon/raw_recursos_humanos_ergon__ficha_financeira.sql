@@ -27,5 +27,5 @@ SELECT
     SAFE_CAST(valor AS FLOAT64) AS valor,
     SAFE_CAST(correcao AS FLOAT64) AS correcao,
     SAFE_CAST(emp_codigo AS STRING) AS id_empresa,
-    SAFE_CAST(_prefect_extracted_at AS DATE) AS data_particao
+    DATE_TRUNC(SAFE_CAST(DATE(mes_ano_folha) AS DATE), MONTH) AS data_particao
 FROM {{ source('brutos_recursos_humanos_ergon', 'fichas_financeiras') }} AS t

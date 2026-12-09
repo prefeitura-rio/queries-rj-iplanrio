@@ -43,7 +43,11 @@ SELECT
     SAFE_CAST (tipovinc AS STRING) AS tipo_vinculo,
     SAFE_CAST (subcategoria AS STRING) AS subcategoria,
     SAFE_CAST (categoria AS STRING) AS categoria,
-    SAFE_CAST (cpf AS STRING) AS cpf_funcionario,
+    CASE
+        WHEN {{ validate_cpf("SAFE_CAST(cpf AS STRING)") }}
+        THEN SAFE_CAST(cpf AS STRING)
+        ELSE LPAD(SAFE_CAST(cpf AS STRING), 11, '0')
+    END AS cpf_funcionario,
     SAFE_CAST (flex_campo_05 AS STRING) AS id_lotacao,
     SAFE_CAST (jornada AS STRING) AS jornada,
     _prefect_extracted_at AS updated_at
