@@ -462,7 +462,7 @@ models:
             845941190868/acesso: restrito
 
 data_tests:
-  +store_failures: true
+  +store_failures_as: view
   
 flags:
   require_generic_test_arguments_property: true
