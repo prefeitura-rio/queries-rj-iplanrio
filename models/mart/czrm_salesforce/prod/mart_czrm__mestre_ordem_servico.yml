@@ -7,6 +7,15 @@ models:
       - name: os_id
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__os_id") }}'
+        data_tests:
+          - unique:
+              name: mart_czrm__mestre_ordem_servico__os_id__unique
+              config:
+                severity: error
+          - not_null:
+              name: mart_czrm__mestre_ordem_servico__os_id__not_null
+              config:
+                severity: error
       - name: numero_os
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__numero_os") }}'
@@ -100,6 +109,12 @@ models:
       - name: regiao_administrativa
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__regiao_administrativa") }}'
+      - name: subprefeitura_nome
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__subprefeitura_nome") }}'
+      - name: regiao_administrativa_nome
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__regiao_administrativa_nome") }}'
       - name: cep
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__cep") }}'
