@@ -6,19 +6,13 @@ sources:
     schema: brutos_czrm_salesforce_staging
     description: >
       Objetos do CRM replicados pelo Airbyte (source Salesforce) — ambiente Produção.
-    loaded_at_field: _airbyte_extracted_at
-    freshness:
-      # warn_after: {count: 10, period: hour}
-      # error_after: {count: 24, period: hour}
+    # config:
+    #   freshness:
+    #     warn_after: {count: 45, period: minute}
+    #     error_after: {count: 90, period: minute}
     tables:
       - name: Account
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: Case
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: Contact
       - name: Group
       - name: Individual
@@ -28,38 +22,29 @@ sources:
       - name: Organizational_Unity__c
       - name: Service_Attribute_Library__c
       - name: Service_Catalog__c
+      - name: Service_Category_Config__c
+      - name: Administrative_Division__c
+      - name: CSAT__c
+      - name: CSAT_Answers__c
+      - name: Knowledge__kav
+      - name: WorkOrderUpdate_Event__c
       - name: WorkOrder
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: WorkOrderUpdate__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: WorkOrder_Attribute_Answer__c
       - name: WorkOrder_Relationship__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
 
   - name: czrm_salesforce_org_staging
     database: rj-iplanrio
     schema: brutos_czrm_salesforce_org_staging_staging
     description: >
       Objetos do CRM replicados pelo Airbyte (source Salesforce) — ambiente Staging.
-    loaded_at_field: _airbyte_extracted_at
-    freshness:
-      # warn_after: {count: 10, period: hour}
-      # error_after: {count: 24, period: hour}
+    # config:
+    #   freshness:
+    #     warn_after: {count: 45, period: minute}
+    #     error_after: {count: 90, period: minute}
     tables:
       - name: Account
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: Case
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: Contact
       - name: Group
       - name: Individual
@@ -69,16 +54,13 @@ sources:
       - name: Organizational_Unity__c
       - name: Service_Attribute_Library__c
       - name: Service_Catalog__c
+      - name: Service_Category_Config__c
+      - name: Administrative_Division__c
+      - name: CSAT__c
+      - name: CSAT_Answers__c
+      - name: Knowledge__kav
+      - name: WorkOrderUpdate_Event__c
       - name: WorkOrder
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: WorkOrderUpdate__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
       - name: WorkOrder_Attribute_Answer__c
       - name: WorkOrder_Relationship__c
-        freshness:
-          # warn_after: {count: 45, period: minute}
-          # error_after: {count: 90, period: minute}
