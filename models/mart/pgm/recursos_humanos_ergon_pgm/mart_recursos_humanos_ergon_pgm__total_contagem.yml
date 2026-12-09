@@ -3,6 +3,17 @@ version: 2
 models:
   - name: mart_recursos_humanos_ergon_pgm__total_contagem
     description: "**Descrição**: Tabela que armazena o resultado das contagens de tempo para benefícios dos servidores municipais.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: PGM\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: mart_recursos_humanos_ergon_pgm__total_contagem__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_funcionario
+              - id_vinculo
+              - id_chave
+              - finalidade
+          config:
+            severity: error
     columns:
       - name: id_funcionario
         description: Número do funcionário gerado pelo ERGON.
@@ -25,10 +36,20 @@ models:
       - name: id_chave
         description: Chave de identificação do cadastro da averbação realizada 
         data_type: string
+        data_tests:
+          - not_null:
+              name: mart_recursos_humanos_ergon_pgm__total_contagem__id_chave__not_null
+              config:
+                severity: error
       - name: finalidade
         description: Registro da finalidade da averbação que aceita múltiplas finalidades para um mesmo registro de averbação. Exemplo Adic Tempo Serv, Aposentadoria, Progressão
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: mart_recursos_humanos_ergon_pgm__total_contagem__finalidade__not_null
+              config:
+                severity: error
       - name: total_dias
         description: Descrição da coluna não informada na documentação, mas o campo tem relevância para análises de contagem de tempo. O campo total_dias é o resultado da contagem de tempo para determinada finalidade, expressa em dias. Para análises de contagem de tempo, este campo é o mais relevante, pois é o resultado da contagem de tempo para determinada finalidade.
         data_type: integer
