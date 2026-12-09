@@ -3,6 +3,15 @@ version: 2
 models:
   - name: mart_recursos_humanos_ergon_pgm__vinculo
     description: "**Descrição**: Vínculos de pagamento ( em geral empregatícios ), tanto antigos como atuais, da administração direta e indireta da prefeitura do Rio de Janeiro. Um vínculo, em geral, está associado a uma matrícula. Uma pessoa pode ter vários vínculos com a prefeitura.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: PGM\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: mart_recursos_humanos_ergon_pgm__vinculo__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_funcionario
+              - id_vinculo
+          config:
+            severity: error
     columns:
       - name: id_funcionario
         description: Identificador do funcionário, que pode estar repetido no caso do funcionário possua ou tenha possuído mais de 1 vínculo funcional com a PCRJ.
