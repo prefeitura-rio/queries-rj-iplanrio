@@ -2,10 +2,11 @@
 {{
     config(
         partition_by={
-            "field": "data_particao",
+            "field": "data_inicio",
             "data_type": "date",
             "granularity": "month",
         },
+        cluster_by=["id_funcionario", "id_vinculo", "id_vantagem"],
         alias='vantagens',
         materialized="table",
         tags=["mart", "ergon", "vantagens"],

@@ -12,7 +12,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__total_contagem__id_funcionario__not_null
               config:
-                severity: warn
+                severity: error
       - name: id_vinculo
         description: Número do vínculo relativo ao pagamento.
         data_type: string
@@ -21,15 +21,25 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__total_contagem__id_vinculo__not_null
               config:
-                severity: warn
+                severity: error
       - name: id_chave
         description: Chave de identificação do cadastro da averbação realizada 
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__total_contagem__id_chave__not_null
+              config:
+                severity: error
       - name: finalidade
         description: Registro da finalidade da averbação que aceita múltiplas finalidades para um mesmo registro de averbação. Exemplo Adic Tempo Serv, Aposentadoria, Progressão
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__total_contagem__finalidade__not_null
+              config:
+                severity: error
       - name: total_dias
         description: Descrição da coluna não informada na documentação, mas o campo tem relevância para análises de contagem de tempo. O campo total_dias é o resultado da contagem de tempo para determinada finalidade, expressa em dias. Para análises de contagem de tempo, este campo é o mais relevante, pois é o resultado da contagem de tempo para determinada finalidade.
         data_type: integer

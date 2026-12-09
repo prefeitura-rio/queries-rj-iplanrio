@@ -3,6 +3,15 @@
 models:
   - name: raw_recursos_humanos_ergon__vinculo
     description: "**Descrição**: Vínculos de pagamento ( em geral empregatícios ), tanto antigos como atuais, da administração direta e indireta da prefeitura do Rio de Janeiro. Um vínculo, em geral, está associado a uma matrícula. Uma pessoa pode ter vários vínulos com a prefeitura.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: SMA\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_recursos_humanos_ergon__vinculo__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_funcionario
+              - id_vinculo
+          config:
+            severity: error
     columns:
       - name: id_funcionario
         description: Identificador do funcionário, que pode estar repetido no caso do funcionário possua ou tenha possuído mais de 1 vínculo funcional com a PCRJ.
@@ -12,7 +21,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__vinculo__id_funcionario__not_null
               config:
-                severity: warn
+                severity: error
       - name: id_vinculo
         description: Número do vínculo da pessoa. O número é dado sequencialmente, com 1 para o primeiro vínculo, 2 para o segundo e assim por diante. Ex. Uma pessoa que é professora, e funcionária do IPLANRIO, tem dois vínculos.
         data_type: string
@@ -21,7 +30,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__vinculo__id_vinculo__not_null
               config:
-                severity: warn
+                severity: error
       - name: tipo_vinculo
         description: 'Detalhamento do regime jurídico. Exemplo: CLT - Contrato indeterminado, CLT - Contrato determinado.'
         data_type: string

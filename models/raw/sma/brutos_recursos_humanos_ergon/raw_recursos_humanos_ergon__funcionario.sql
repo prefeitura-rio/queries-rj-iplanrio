@@ -55,7 +55,11 @@ SELECT
     SAFE_CAST(ORGAORG AS STRING) AS emissor_rg,
     SAFE_CAST(UFRG AS STRING) AS sigla_uf_rg,
     safe_cast(SAFE_CAST(EXPEDRG as timestamp) AS DATE)  AS data_expedicao_rg,
-    SAFE_CAST(REGEXP_REPLACE(CAST(CPF AS STRING), r'\.0$', '') AS STRING) AS cpf,
+    CASE
+        WHEN {{ validate_cpf("SAFE_CAST(REGEXP_REPLACE(CAST(CPF AS STRING), r'\.0$', '') AS STRING)") }}
+        THEN SAFE_CAST(REGEXP_REPLACE(CAST(CPF AS STRING), r'\.0$', '') AS STRING)
+        ELSE LPAD(SAFE_CAST(REGEXP_REPLACE(CAST(CPF AS STRING), r'\.0$', '') AS STRING), 11, '0')
+    END AS cpf,
     SAFE_CAST(REGEXP_REPLACE(CAST(NUMCARTPRO AS STRING), r'\.0$', '') AS STRING) AS ctps,
     SAFE_CAST(SERCARTPRO AS STRING) AS serie_ctps,
     SAFE_CAST(UFCARTPRO AS STRING) AS sigla_uf_ctps,
@@ -122,5 +126,5 @@ SELECT
     SAFE_CAST(FLEX_CAMPO_24 AS STRING) AS login_linkedin,
     SAFE_CAST(FLEX_CAMPO_25 AS STRING) AS login_myspace,
     SAFE_CAST(CAST(ID_REG AS STRING) AS STRING) AS ID_REG,
-    _airbyte_extracted_at as updated_at
-FROM {{ source('brutos_ergon_staging', 'VW_DLK_ERG_FUNCIONARIOS')}}
+    _airbyte_extracted_at AS updated_at
+FROM {{ source('brutos_recursos_humanos_ergon', 'VW_DLK_ERG_FUNCIONARIOS')}}
