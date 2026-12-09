@@ -282,11 +282,5 @@ SELECT
     cast(Canal_Preferencial__c AS string) AS canal_preferencial,
     datetime(_airbyte_extracted_at, 'UTC') AS _airbyte_extracted_at
 FROM
-    {{source (source_name, "User")}} {% if is_incremental () %}
-WHERE
-    datetime(SystemModstamp, 'UTC') >= (
-        SELECT
-            coalesce(max(system_modstamp), '1900-01-01 00:00:00')
-        FROM
-            {{this}}
-    ) {% endif %} {% endmacro %}
+    {{source (source_name, "User")}}
+{% endmacro %}
