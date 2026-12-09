@@ -3,15 +3,35 @@
 models:
   - name: raw_recursos_humanos_ergon__frequencia_antigo
     description: "**Descrição**: Frequência de servidores da Prefeitura da Cidade do Rio de Janeiro cadastrada em sistemas de recursos humanos antigos.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: SMA\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_recursos_humanos_ergon__frequencia_antigo__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_matricula_vinculo
+              - id_frequencia
+              - data_frequencia
+          config:
+            severity: error
     columns:
       - name: id_matricula_vinculo
         description: Matrícula do serivdor.
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__frequencia_antigo__id_matricula_vinculo__not_null
+              config:
+                severity: error
       - name: id_frequencia
         description: Código de frequência.
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__frequencia_antigo__id_frequencia__not_null
+              config:
+                severity: error
       - name: data_frequencia
         description: Data da ocorrência de frequência.
         data_type: date

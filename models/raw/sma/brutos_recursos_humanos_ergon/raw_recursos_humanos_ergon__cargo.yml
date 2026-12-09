@@ -8,6 +8,15 @@ models:
         description: Código dado pela prefeitura do Rio de Janeiro ao tipo de cargo.
         data_type: string
         quote: true
+        data_tests:
+          - unique:
+              name: raw_recursos_humanos_ergon__cargo__id_cargo__unique
+              config:
+                severity: error
+          - not_null:
+              name: raw_recursos_humanos_ergon__cargo__id_cargo__not_null
+              config:
+                severity: error
       - name: nome
         description: Nome do tipo de cargo. Ex. Analista de Sistemas.
         data_type: string
