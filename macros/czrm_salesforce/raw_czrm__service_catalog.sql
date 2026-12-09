@@ -13,12 +13,10 @@ SELECT
     datetime(LastViewedDate, 'UTC') AS last_viewed_date,
     datetime(LastReferencedDate, 'UTC') AS last_referenced_date,
     cast(IsActive__c AS boolean) AS is_active,
-    cast(Available_For_Citizen__c AS boolean) AS available_for_citizen,
     cast(Slug__c AS string) AS slug,
     cast(Ombudsman_exclusive__c AS boolean) AS ombudsman_exclusive,
     cast(Is_LAI__c AS boolean) AS is_lai,
     cast(Service_Hierarchy__c AS string) AS service_hierarchy,
-    cast(Internal_Only__c AS boolean) AS internal_only,
     cast(SGRC_Legacy_CRM_Subtype_Id__c AS string) AS sgrc_legacy_crm_subtype_id,
     cast(Unique_Key__c AS string) AS unique_key,
     cast(Theme__c AS string) AS theme,
@@ -31,11 +29,5 @@ SELECT
     cast(Record_Type_Developer_Name__c AS string) AS record_type_developer_name,
     datetime(_airbyte_extracted_at, 'UTC') AS _airbyte_extracted_at
 FROM
-    {{source (source_name, "Service_Catalog__c")}} {% if is_incremental () %}
-WHERE
-    datetime(SystemModstamp, 'UTC') >= (
-        SELECT
-            coalesce(max(system_modstamp), '1900-01-01 00:00:00')
-        FROM
-            {{this}}
-    ) {% endif %} {% endmacro %}
+    {{source (source_name, "Service_Catalog__c")}}
+{% endmacro %}

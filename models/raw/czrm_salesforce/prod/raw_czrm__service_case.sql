@@ -3,6 +3,7 @@
         alias="service_case",
         materialized="incremental",
         unique_key="id",
+        incremental_strategy="merge",
         partition_by={
             "field": "system_modstamp",
             "data_type": "datetime",
