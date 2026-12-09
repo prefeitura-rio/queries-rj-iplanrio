@@ -18,11 +18,5 @@ SELECT
     cast(Description AS string) AS description,
     datetime(_airbyte_extracted_at, 'UTC') AS _airbyte_extracted_at
 FROM
-    {{source (source_name, "Group")}} {% if is_incremental () %}
-WHERE
-    datetime(SystemModstamp, 'UTC') >= (
-        SELECT
-            coalesce(max(system_modstamp), '1900-01-01 00:00:00')
-        FROM
-            {{this}}
-    ) {% endif %} {% endmacro %}
+    {{source (source_name, "Group")}}
+{% endmacro %}
