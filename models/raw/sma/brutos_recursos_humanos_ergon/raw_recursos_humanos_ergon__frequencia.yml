@@ -3,6 +3,17 @@
 models:
   - name: raw_recursos_humanos_ergon__frequencia
     description: "**Descrição**: Tabela que armazena as ocorrências de frequência do servidor municipal.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: SMA\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_recursos_humanos_ergon__frequencia__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_funcionario
+              - id_vinculo
+              - id_frequencia
+              - data_inicio
+          config:
+            severity: error
     columns:
       - name: id_funcionario
         description: Número do funcionário gerado pelo ERGON.
@@ -12,7 +23,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__frequencia__id_funcionario__not_null
               config:
-                severity: warn
+                severity: error
       - name: id_vinculo
         description: Número do vínculo relativo ao pagamento.
         data_type: string
@@ -21,10 +32,15 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__frequencia__id_vinculo__not_null
               config:
-                severity: warn
+                severity: error
       - name: data_inicio
         description: Data início da ocorrência de frequência.
         data_type: date
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__frequencia__data_inicio__not_null
+              config:
+                severity: error
       - name: data_final
         description: Data final da ocorrência de frequência.
         data_type: date
@@ -36,6 +52,11 @@ models:
         description: Código da frequência.
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__frequencia__id_frequencia__not_null
+              config:
+                severity: error
       - name: observacoes
         description: Observções referentes à frequência do servidor.
         data_type: string

@@ -3,6 +3,17 @@ version: 2
 models:
   - name: mart_recursos_humanos_ergon_pgm__licenca_afastamento
     description: "**Descrição**: Tabela contendo o início e fim dos afastamentos, seu motivo e o tipo de afastamento.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: PGM\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: mart_recursos_humanos_ergon_pgm__licenca_afastamento__unique_combination
+          arguments:
+            combination_of_columns:
+              - id_funcionario
+              - id_vinculo
+              - id_afastamento
+              - data_inicio
+          config:
+            severity: error
     columns:
       - name: id_funcionario
         description: Identificador único do funcionário na PCRJ, sistema Ergon
@@ -23,6 +34,11 @@ models:
       - name: data_inicio
         description: Data de início do afastamento
         data_type: date
+        data_tests:
+          - not_null:
+              name: mart_recursos_humanos_ergon_pgm__licenca_afastamento__data_inicio__not_null
+              config:
+                severity: error
       - name: data_final
         description: Data de fim do afastamento
         data_type: date
@@ -33,6 +49,11 @@ models:
       - name: id_afastamento
         description: Código do tipo de afastamento cadastrado no sistema Ergon
         data_type: string
+        data_tests:
+          - not_null:
+              name: mart_recursos_humanos_ergon_pgm__licenca_afastamento__id_afastamento__not_null
+              config:
+                severity: error
       - name: motivo
         description: Campo de texto livre para descrição do motivo do afastamento
         data_type: string

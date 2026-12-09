@@ -7,10 +7,20 @@ models:
       - name: mes_ano_folha
         description: Mês e ano da folha da ficha financeira.
         data_type: date
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__ficha_financeira__mes_ano_folha__not_null
+              config:
+                severity: error
       - name: numero_folha
         description: Número da folha da ficha financeira.
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__ficha_financeira__numero_folha__not_null
+              config:
+                severity: error
       - name: id_funcionario
         description: Número do funcionário gerado pelo ERGON.
         data_type: string
@@ -19,7 +29,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__ficha_financeira__id_funcionario__not_null
               config:
-                severity: warn
+                severity: error
       - name: id_vinculo
         description: Número do vínculo relativo ao pagamento.
         data_type: string
@@ -28,7 +38,7 @@ models:
           - not_null:
               name: raw_recursos_humanos_ergon__ficha_financeira__id_vinculo__not_null
               config:
-                severity: warn
+                severity: error
       - name: id_pensionista
         description: Número do pensionista, caso o pagamento seja relativo a um pensionista.
         data_type: string
@@ -36,10 +46,20 @@ models:
       - name: mes_ano_direito
         description: Mês e ano trabalhado relativo ao pagamento.
         data_type: date
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__ficha_financeira__mes_ano_direito__not_null
+              config:
+                severity: error
       - name: id_rubrica
         description: Rubrica da despesa. Caso o funcionário receba em rubricas diferentes haverá mais de um registro nesta visão.
         data_type: string
         quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__ficha_financeira__id_rubrica__not_null
+              config:
+                severity: error
       - name: tipo_rubrica
         description: Tipo de rubrica. Ex, Auxiliar, consignatária, desconto ou vantagem.
         data_type: string

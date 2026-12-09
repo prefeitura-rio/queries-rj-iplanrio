@@ -21,7 +21,11 @@ SELECT
     SAFE_CAST(EMAIL AS STRING) AS email,
     safe_cast(web as string) as website,
     SAFE_CAST(REGEXP_REPLACE(CAST(NAT_JUR AS STRING), r'\.0$', '') AS STRING) AS natureza_juridica,
-    SAFE_CAST(CPF_RESP AS STRING) AS cpf_resp,
+    CASE
+        WHEN {{ validate_cpf("SAFE_CAST(CPF_RESP AS STRING)") }}
+        THEN SAFE_CAST(CPF_RESP AS STRING)
+        ELSE LPAD(SAFE_CAST(CPF_RESP AS STRING), 11, '0')
+    END AS cpf_resp,
     SAFE_CAST(RESPONSAVEL AS STRING) AS responsavel,
     SAFE_CAST(REGEXP_REPLACE(CAST(LOG_CODIGO AS STRING), r'\.0$', '') AS STRING) AS codigo_logradouro,
     SAFE_CAST(NOMELOGRADOURO AS STRING) AS nome_logradouro,
@@ -32,5 +36,5 @@ SELECT
     SAFE_CAST(MUNICIPIO_CODIGO AS STRING) AS municipio_codigo,
     SAFE_CAST(MUNICIPIO AS STRING) AS municipio_sede,
     SAFE_CAST(UF_SIGLA AS STRING) AS uf_sigla,
-    SAFE_CAST(_airbyte_extracted_at AS timestamp) AS updated_at
-FROM {{ source('brutos_ergon_staging', 'VW_DLK_ERG_EMPRESAS')}}
+    _prefect_extracted_at AS updated_at
+FROM {{ source('brutos_recursos_humanos_ergon', 'vw_dlk_erg_empresas')}}
