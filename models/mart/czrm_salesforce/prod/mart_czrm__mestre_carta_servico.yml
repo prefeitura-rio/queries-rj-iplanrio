@@ -1,0 +1,195 @@
+version: 2
+
+models:
+  - name: mart_czrm__mestre_carta_servico
+    description: '{{ doc("czrm_salesforce__mart__mestre_carta_servico") }}'
+    columns:
+      - name: artigo_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__artigo_id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: mart_czrm__mestre_carta_servico__artigo_id__unique
+              config:
+                severity: error
+          - not_null:
+              name: mart_czrm__mestre_carta_servico__artigo_id__not_null
+              config:
+                severity: error
+      - name: knowledge_article_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__knowledge_article_id") }}'
+        data_type: string
+        data_tests:
+          - not_null
+          - unique:
+              name: mart_czrm__mestre_carta_servico__knowledge_article_id__vigente_unique
+              description: 'No máximo uma versão vigente por artigo.'
+              config:
+                where: 'vigente'
+                severity: error
+      - name: numero_artigo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__numero_artigo") }}'
+        data_type: string
+      - name: versao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__versao") }}'
+        data_type: int64
+      - name: situacao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__situacao") }}'
+        data_type: string
+        data_tests:
+          - accepted_values:
+              name: mart_czrm__mestre_carta_servico__situacao__accepted_values
+              arguments:
+                values: ['Vigente', 'Versao anterior', 'Rascunho', 'Arquivado']
+              config:
+                severity: error
+      - name: publish_status
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__publish_status") }}'
+        data_type: string
+      - name: vigente
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__vigente") }}'
+        data_type: boolean
+      - name: versao_anterior
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__versao_anterior") }}'
+        data_type: boolean
+      - name: rascunho
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__rascunho") }}'
+        data_type: boolean
+      - name: ordem_versao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__ordem_versao") }}'
+        data_type: int64
+      - name: idioma
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__idioma") }}'
+        data_type: string
+      - name: tipo_registro
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__tipo_registro") }}'
+        data_type: string
+      - name: tipo_artigo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__tipo_artigo") }}'
+        data_type: string
+      - name: titulo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__titulo") }}'
+        data_type: string
+      - name: resumo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__resumo") }}'
+        data_type: string
+      - name: resumo_html
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__resumo_html") }}'
+        data_type: string
+      - name: descricao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__descricao") }}'
+        data_type: string
+      - name: descricao_html
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__descricao_html") }}'
+        data_type: string
+      - name: como_solicitar
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__como_solicitar") }}'
+        data_type: string
+      - name: como_solicitar_html
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__como_solicitar_html") }}'
+        data_type: string
+      - name: documentos_exigidos
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__documentos_exigidos") }}'
+        data_type: string
+      - name: documentos_exigidos_html
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__documentos_exigidos_html") }}'
+        data_type: string
+      - name: resultado_servico
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__resultado_servico") }}'
+        data_type: string
+      - name: resultado_servico_html
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__resultado_servico_html") }}'
+        data_type: string
+      - name: exclusoes
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__exclusoes") }}'
+        data_type: string
+      - name: exclusoes_html
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__exclusoes_html") }}'
+        data_type: string
+      - name: internal_script
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__internal_script") }}'
+        data_type: string
+      - name: publico_alvo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__publico_alvo") }}'
+        data_type: string
+      - name: prazo_texto
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__prazo_texto") }}'
+        data_type: string
+      - name: custo_tipo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__custo_tipo") }}'
+        data_type: string
+      - name: custo_valor
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__custo_valor") }}'
+        data_type: numeric
+      - name: custo_texto
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__custo_texto") }}'
+        data_type: string
+      - name: gratuito
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__gratuito") }}'
+        data_type: boolean
+      - name: legislacao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__legislacao") }}'
+        data_type: array<struct<titulo string, descricao string, numero_norma string, link string, ordem int64, habilitado boolean>>
+      - name: canais_atendimento
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__canais_atendimento") }}'
+        data_type: array<struct<tipo string, canal_tipo string, titulo string, endereco string, url string, mapa_url string, horario string, ordem int64, habilitado boolean>>
+      - name: links_externos
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__links_externos") }}'
+        data_type: array<struct<titulo string, descricao string, url string, ordem int64, habilitado boolean>>
+      - name: service_catalog_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__service_catalog_id") }}'
+        data_type: string
+      - name: servico
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__servico") }}'
+        data_type: string
+      - name: servico_tema
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__servico_tema") }}'
+        data_type: string
+      - name: servico_subtema
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__servico_subtema") }}'
+        data_type: string
+      - name: theme_n1
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__theme_n1") }}'
+        data_type: string
+      - name: theme_n2
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__theme_n2") }}'
+        data_type: string
+      - name: orgao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__orgao") }}'
+        data_type: string
+      - name: orgao_sigla
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__orgao_sigla") }}'
+        data_type: string
+      - name: autoservice_category_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__autoservice_category_id") }}'
+        data_type: string
+      - name: validation_status
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__validation_status") }}'
+        data_type: string
+      - name: primeira_publicacao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__primeira_publicacao") }}'
+        data_type: datetime
+      - name: ultima_publicacao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__ultima_publicacao") }}'
+        data_type: datetime
+      - name: publicacao_agendada
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__publicacao_agendada") }}'
+        data_type: datetime
+      - name: proxima_revisao
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__proxima_revisao") }}'
+        data_type: datetime
+      - name: validade_conteudo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__validade_conteudo") }}'
+        data_type: date
+      - name: verificado_em
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__verificado_em") }}'
+        data_type: date
+      - name: created_date
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__created_date") }}'
+        data_type: datetime
+      - name: last_modified_date
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__last_modified_date") }}'
+        data_type: datetime
+      - name: _airbyte_extracted_at
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico___airbyte_extracted_at") }}'
+        data_type: datetime
