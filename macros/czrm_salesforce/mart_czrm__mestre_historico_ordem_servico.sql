@@ -62,6 +62,22 @@ bairro as (
     from {{ ref(ref_prefix ~ 'neighborhood') }}
 ),
 
+-- Nomes dos lookups por campo: cada campo resolve o ID contra a sua tabela.
+-- 'Owner' aponta para usuario ou fila.
+alvo as (
+    select 'Assigned_UO__c' as field, id, name, main_organizational_unit as orgao
+    from uo
+    union all
+    select 'Neighborhood__c', id, name, cast(null as string)
+    from bairro
+    union all
+    select 'Owner', id, name, cast(null as string)
+    from usuario
+    union all
+    select 'Owner', id, name, cast(null as string)
+    from fila
+),
+
 -- Para campos de lookup o Salesforce grava DUAS linhas no mesmo instante:
 -- uma 'EntityId' (o ID) e uma 'Text' (o rótulo). Aqui viram uma linha só.
 mudanca as (
@@ -103,21 +119,15 @@ enriquecido as (
             when m.data_txt_anterior is not null or m.data_txt_novo is not null then 'Data'
             else 'Texto'
         end as tipo,
-        coalesce(uo_de.name, b_de.name, u_de.name, f_de.name)         as nome_anterior,
-        coalesce(uo_para.name, b_para.name, u_para.name, f_para.name)  as nome_novo,
-        uo_de.main_organizational_unit                                as orgao_anterior,
-        uo_para.main_organizational_unit                              as orgao_novo,
+        lookup_anterior.name                                               as nome_anterior,
+        lookup_novo.name                                                   as nome_novo,
+        lookup_anterior.orgao                                              as orgao_anterior,
+        lookup_novo.orgao                                                  as orgao_novo,
         datetime(safe_cast(m.data_txt_anterior as timestamp), 'America/Sao_Paulo')   as data_anterior,
         datetime(safe_cast(m.data_txt_novo as timestamp), 'America/Sao_Paulo') as data_novo
     from mudanca m
-    left join uo uo_de      on uo_de.id = m.id_anterior
-    left join uo uo_para    on uo_para.id = m.id_novo
-    left join bairro b_de   on b_de.id = m.id_anterior
-    left join bairro b_para on b_para.id = m.id_novo
-    left join usuario u_de   on u_de.id = m.id_anterior
-    left join usuario u_para on u_para.id = m.id_novo
-    left join fila f_de     on f_de.id = m.id_anterior
-    left join fila f_para   on f_para.id = m.id_novo
+    left join alvo lookup_anterior on lookup_anterior.field = m.field and lookup_anterior.id = m.id_anterior
+    left join alvo lookup_novo     on lookup_novo.field     = m.field and lookup_novo.id     = m.id_novo
 )
 
 select
@@ -147,7 +157,7 @@ select
         ),
         e.created_date,
         day
-    )                                                           as dias_no_estado
+    )                                                           as dias_estado
 
 from enriquecido e
 left join os          on os.id = e.work_order_id

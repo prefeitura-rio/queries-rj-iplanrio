@@ -3,7 +3,7 @@
         alias="mestre_pesquisa_satisfacao",
         materialized="table",
         partition_by={
-            "field": "data_da_resposta",
+            "field": "data_resposta",
             "data_type": "datetime",
             "granularity": "day",
         },

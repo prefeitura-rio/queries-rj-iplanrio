@@ -63,6 +63,6 @@ models:
       - name: ordem
         description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__ordem") }}'
         data_type: int64
-      - name: dias_no_estado
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_no_estado") }}'
+      - name: dias_estado
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_estado") }}'
         data_type: int64

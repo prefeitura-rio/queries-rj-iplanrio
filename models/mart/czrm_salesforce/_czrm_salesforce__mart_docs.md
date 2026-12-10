@@ -622,7 +622,7 @@ Id da pesquisa (`CSAT__c.Id`).
 Número da pesquisa (`CSAT__c.Name`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nome_da_pesquisa %}
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nome_pesquisa %}
 Nome da pesquisa (`Nome_da_pesquisa__c`). A mart só traz o valor definido em `czrm_csat_pesquisa` (padrão: CSAT 1746).
 {% enddocs %}
 
@@ -630,7 +630,7 @@ Nome da pesquisa (`Nome_da_pesquisa__c`). A mart só traz o valor definido em `c
 Canal em que a pesquisa foi respondida (`Canal__c`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__data_da_resposta %}
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__data_resposta %}
 Data/hora em que o cidadão respondeu a pesquisa (`Data_da_resposta__c`), em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
@@ -662,7 +662,7 @@ Status atual da OS avaliada (`WorkOrder.Status`).
 Nome do serviço da OS avaliada (`Service_Catalog__c.Service_Name__c`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__sessao_de_mensagem_avaliada_id %}
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__sessao_mensagem_avaliada_id %}
 Id da sessão de mensagem avaliada (`Sessao_de_mensagem_avaliada__c`). O objeto de sessão não está no sync, então só o id.
 {% enddocs %}
 
@@ -690,11 +690,11 @@ Nome da UO responsável pelo serviço da OS avaliada no catálogo (`Service_Cata
 Texto da pergunta (`Pergunta__c`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__tipo_da_resposta %}
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__tipo_resposta %}
 Tipo da resposta (`Tipo_da_resposta__c`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__ordem_da_pergunta %}
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__ordem_pergunta %}
 Ordem da pergunta no formulário (`Ordem_da_pergunta__c`), convertida para inteiro.
 {% enddocs %}
 
@@ -782,6 +782,6 @@ Nome do usuário que fez a mudança (`User.Name` de `CreatedById`).
 Posição da mudança na linha do tempo da OS, considerando todos os campos, ordenada por `alterado_em`.
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_no_estado %}
+{% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_estado %}
 Diferença em dias de calendário entre esta mudança e a próxima mudança do mesmo campo na mesma OS. Nulo na última mudança do campo.
 {% enddocs %}

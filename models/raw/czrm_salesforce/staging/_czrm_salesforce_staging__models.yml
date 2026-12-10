@@ -1245,13 +1245,13 @@ models:
       - name: protocolo_hyperlink
         description: '{{ doc("czrm_salesforce__col__protocolo_hyperlink") }}'
         data_type: string
-      - name: comentarios_de_solucao
+      - name: comentarios_solucao
         description: '{{ doc("czrm_salesforce__col__comentarios_de_solucao") }}'
         data_type: string
       - name: bypass_validation_rule
         description: '{{ doc("czrm_salesforce__col__bypass_validation_rule") }}'
         data_type: boolean
-      - name: esta_na_fila
+      - name: esta_fila
         description: '{{ doc("czrm_salesforce__col__esta_na_fila") }}'
         data_type: boolean
       - name: record_type_developer_name
@@ -1263,7 +1263,7 @@ models:
       - name: qtd_emails_enviados
         description: '{{ doc("czrm_salesforce__col__qtd_emails_enviados") }}'
         data_type: numeric
-      - name: tipo_de_registro_name_formula
+      - name: tipo_registro_name_formula
         description: '{{ doc("czrm_salesforce__col__tipo_de_registro_name_formula") }}'
         data_type: string
       - name: assinatura_case_owner
@@ -1293,25 +1293,25 @@ models:
       - name: substatus
         description: '{{ doc("czrm_salesforce__col__substatus") }}'
         data_type: string
-      - name: data_hora_de_resolucao
+      - name: data_hora_resolucao
         description: '{{ doc("czrm_salesforce__col__data_hora_de_resolucao") }}'
         data_type: datetime
       - name: possui_data_hora_resolucao_formula
         description: '{{ doc("czrm_salesforce__col__possui_data_hora_resolucao_formula") }}'
         data_type: boolean
-      - name: nome_do_proprietario
+      - name: nome_proprietario
         description: '{{ doc("czrm_salesforce__col__nome_do_proprietario") }}'
         data_type: string
-      - name: chat_fora_do_horario_de_atendimento
+      - name: chat_fora_horario_atendimento
         description: '{{ doc("czrm_salesforce__col__chat_fora_do_horario_de_atendimento") }}'
         data_type: boolean
-      - name: tipo_de_usuario
+      - name: tipo_usuario
         description: '{{ doc("czrm_salesforce__col__tipo_de_usuario") }}'
         data_type: string
       - name: possui_pesquisa_respondida
         description: '{{ doc("czrm_salesforce__col__possui_pesquisa_respondida") }}'
         data_type: boolean
-      - name: link_da_corrida
+      - name: link_corrida
         description: '{{ doc("czrm_salesforce__col__link_da_corrida") }}'
         data_type: string
       - name: survey_invitation_sent
@@ -2879,7 +2879,7 @@ models:
       - name: os_avaliada_id
         description: '{{ doc("czrm_salesforce__col__os_avaliada_id") }}'
         data_type: string
-      - name: sessao_de_mensagem_avaliada_id
+      - name: sessao_mensagem_avaliada_id
         description: '{{ doc("czrm_salesforce__col__sessao_de_mensagem_avaliada_id") }}'
         data_type: string
       - name: responsavel_pelo_atendimento_id
@@ -2894,19 +2894,19 @@ models:
       - name: canal
         description: '{{ doc("czrm_salesforce__col__canal") }}'
         data_type: string
-      - name: nome_da_pesquisa
+      - name: nome_pesquisa
         description: '{{ doc("czrm_salesforce__col__nome_da_pesquisa") }}'
         data_type: string
-      - name: data_da_resposta
+      - name: data_resposta
         description: '{{ doc("czrm_salesforce__col__data_da_resposta") }}'
         data_type: datetime
       - name: nota_media
         description: '{{ doc("czrm_salesforce__col__nota_media") }}'
         data_type: numeric
-      - name: quantidade_de_notas
+      - name: quantidade_notas
         description: '{{ doc("czrm_salesforce__col__quantidade_de_notas") }}'
         data_type: numeric
-      - name: soma_das_notas
+      - name: soma_notas
         description: '{{ doc("czrm_salesforce__col__soma_das_notas") }}'
         data_type: numeric
       - name: closing_event
@@ -2958,7 +2958,7 @@ models:
       - name: last_referenced_date
         description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
         data_type: datetime
-      - name: pesquisa_de_satisfacao_id
+      - name: pesquisa_satisfacao_id
         description: '{{ doc("czrm_salesforce__col__pesquisa_de_satisfacao_id") }}'
         data_type: string
         data_tests:
@@ -2972,13 +2972,13 @@ models:
       - name: pergunta
         description: '{{ doc("czrm_salesforce__col__pergunta") }}'
         data_type: string
-      - name: ordem_da_pergunta
+      - name: ordem_pergunta
         description: '{{ doc("czrm_salesforce__col__ordem_da_pergunta") }}'
         data_type: numeric
       - name: nota
         description: '{{ doc("czrm_salesforce__col__nota") }}'
         data_type: numeric
-      - name: tipo_da_resposta
+      - name: tipo_resposta
         description: '{{ doc("czrm_salesforce__col__tipo_da_resposta") }}'
         data_type: string
       - name: resposta_texto

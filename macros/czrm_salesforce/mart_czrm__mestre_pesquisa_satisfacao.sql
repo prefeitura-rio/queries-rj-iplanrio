@@ -9,10 +9,10 @@ respostas as (
     select
         id,
         numero_resposta,
-        pesquisa_de_satisfacao_id,
+        pesquisa_satisfacao_id,
         pergunta,
-        tipo_da_resposta,
-        ordem_da_pergunta,
+        tipo_resposta,
+        ordem_pergunta,
         nota,
         resposta_texto,
         resposta_multipicklist,
@@ -25,18 +25,18 @@ pesquisas as (
     select
         id,
         numero_pesquisa,
-        nome_da_pesquisa,
+        nome_pesquisa,
         canal,
-        datetime(timestamp(data_da_resposta), 'America/Sao_Paulo') as data_da_resposta,
+        datetime(timestamp(data_resposta), 'America/Sao_Paulo') as data_resposta,
         protocolo,
         caso_avaliado_id,
         os_avaliada_id,
-        sessao_de_mensagem_avaliada_id,
+        sessao_mensagem_avaliada_id,
         responsavel_pelo_atendimento_id,
         closing_event
     from {{ ref(ref_prefix ~ 'csat') }}
     where not coalesce(is_deleted, false)
-        and nome_da_pesquisa = '{{ pesquisa }}'
+        and nome_pesquisa = '{{ pesquisa }}'
 ),
 
 os as (
@@ -87,18 +87,18 @@ select
 
     p.id                                    as pesquisa_id,
     p.numero_pesquisa,
-    p.nome_da_pesquisa,
+    p.nome_pesquisa,
     p.canal,
-    p.data_da_resposta,
+    p.data_resposta,
 
     p.protocolo,
     p.caso_avaliado_id,
     c.case_number                           as numero_caso,
-    p.os_avaliada_id                   as os_avaliada_id,
+    p.os_avaliada_id,
     os.work_order_number                    as numero_os,
     os.status                               as status_os,
     s.service_name                          as servico_avaliado,
-    p.sessao_de_mensagem_avaliada_id,
+    p.sessao_mensagem_avaliada_id,
 
     p.responsavel_pelo_atendimento_id       as responsavel_id,
     u.name                                  as responsavel,
@@ -107,8 +107,8 @@ select
     uo_resp.main_organizational_unit        as orgao_responsavel,
 
     a.pergunta,
-    a.tipo_da_resposta,
-    cast(a.ordem_da_pergunta as int64)      as ordem_da_pergunta,
+    a.tipo_resposta,
+    cast(a.ordem_pergunta as int64)      as ordem_pergunta,
     a.nota,
     a.resposta_texto,
     a.resposta_multipicklist,
@@ -118,7 +118,7 @@ select
     a.created_date                          as respondido_em
 
 from respostas a
-join pesquisas p          on a.pesquisa_de_satisfacao_id = p.id
+join pesquisas p          on a.pesquisa_satisfacao_id = p.id
 left join protocolo c     on c.id = p.caso_avaliado_id
 left join os              on os.id = p.os_avaliada_id
 left join servico s       on s.id = os.service

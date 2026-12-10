@@ -27,14 +27,14 @@ models:
       - name: numero_pesquisa
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__numero_pesquisa") }}'
         data_type: string
-      - name: nome_da_pesquisa
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nome_da_pesquisa") }}'
+      - name: nome_pesquisa
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nome_pesquisa") }}'
         data_type: string
       - name: canal
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__canal") }}'
         data_type: string
-      - name: data_da_resposta
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__data_da_resposta") }}'
+      - name: data_resposta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__data_resposta") }}'
         data_type: datetime
       - name: protocolo
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__protocolo") }}'
@@ -65,8 +65,8 @@ models:
       - name: servico_avaliado
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__servico_avaliado") }}'
         data_type: string
-      - name: sessao_de_mensagem_avaliada_id
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__sessao_de_mensagem_avaliada_id") }}'
+      - name: sessao_mensagem_avaliada_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__sessao_mensagem_avaliada_id") }}'
         data_type: string
       - name: responsavel_id
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__responsavel_id") }}'
@@ -88,11 +88,11 @@ models:
         data_type: string
         data_tests:
           - not_null
-      - name: tipo_da_resposta
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__tipo_da_resposta") }}'
+      - name: tipo_resposta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__tipo_resposta") }}'
         data_type: string
-      - name: ordem_da_pergunta
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__ordem_da_pergunta") }}'
+      - name: ordem_pergunta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__ordem_pergunta") }}'
         data_type: int64
       - name: nota
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nota") }}'
