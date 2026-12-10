@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: mart_czrm__mestre_pesquisa_satisfacao
+    description: '{{ doc("czrm_salesforce__mart__mestre_pesquisa_satisfacao") }}'
+    columns:
+      - name: resposta_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__resposta_id") }}'
+        data_type: string
+        data_tests:
+          - unique:
+              name: mart_czrm__mestre_pesquisa_satisfacao__resposta_id__unique
+              config:
+                severity: error
+          - not_null:
+              name: mart_czrm__mestre_pesquisa_satisfacao__resposta_id__not_null
+              config:
+                severity: error
+      - name: numero_resposta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__numero_resposta") }}'
+        data_type: string
+      - name: pesquisa_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__pesquisa_id") }}'
+        data_type: string
+        data_tests:
+          - not_null
+      - name: numero_pesquisa
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__numero_pesquisa") }}'
+        data_type: string
+      - name: nome_pesquisa
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nome_pesquisa") }}'
+        data_type: string
+      - name: canal
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__canal") }}'
+        data_type: string
+      - name: data_resposta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__data_resposta") }}'
+        data_type: datetime
+      - name: protocolo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__protocolo") }}'
+        data_type: string
+      - name: caso_avaliado_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__caso_avaliado_id") }}'
+        data_type: string
+      - name: numero_caso
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__numero_caso") }}'
+        data_type: string
+      - name: os_avaliada_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__os_avaliada_id") }}'
+        data_type: string
+        data_tests:
+          - relationships:
+              name: mart_czrm__mestre_pesquisa_satisfacao__os_avaliada_id__relationships
+              arguments:
+                to: ref('mart_czrm__mestre_ordem_servico')
+                field: os_id
+              config:
+                severity: warn
+      - name: numero_os
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__numero_os") }}'
+        data_type: string
+      - name: status_os
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__status_os") }}'
+        data_type: string
+      - name: servico_avaliado
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__servico_avaliado") }}'
+        data_type: string
+      - name: sessao_mensagem_avaliada_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__sessao_mensagem_avaliada_id") }}'
+        data_type: string
+      - name: responsavel_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__responsavel_id") }}'
+        data_type: string
+      - name: responsavel
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__responsavel") }}'
+        data_type: string
+      - name: uo_responsavel_sigla
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_responsavel_sigla") }}'
+        data_type: string
+      - name: uo_responsavel_nome
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_responsavel_nome") }}'
+        data_type: string
+      - name: orgao_responsavel
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_responsavel") }}'
+        data_type: string
+      - name: pergunta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__pergunta") }}'
+        data_type: string
+        data_tests:
+          - not_null
+      - name: tipo_resposta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__tipo_resposta") }}'
+        data_type: string
+      - name: ordem_pergunta
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__ordem_pergunta") }}'
+        data_type: int64
+      - name: nota
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nota") }}'
+        data_type: numeric
+      - name: resposta_texto
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__resposta_texto") }}'
+        data_type: string
+      - name: resposta_multipicklist
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__resposta_multipicklist") }}'
+        data_type: string
+      - name: closing_event
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__closing_event") }}'
+        data_type: string
+      - name: respondido_em
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__respondido_em") }}'
+        data_type: datetime

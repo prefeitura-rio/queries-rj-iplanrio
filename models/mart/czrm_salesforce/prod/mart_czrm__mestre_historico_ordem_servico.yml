@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: mart_czrm__mestre_historico_ordem_servico
+    description: '{{ doc("czrm_salesforce__mart__mestre_historico_ordem_servico") }}'
+    columns:
+      - name: os_id
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__os_id") }}'
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              name: mart_czrm__mestre_historico_ordem_servico__os_id__relationships
+              arguments:
+                to: ref('mart_czrm__mestre_ordem_servico')
+                field: os_id
+              config:
+                severity: warn
+      - name: numero_os
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__numero_os") }}'
+        data_type: string
+      - name: numero_protocolo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__numero_protocolo") }}'
+        data_type: string
+      - name: campo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__campo") }}'
+        data_type: string
+        data_tests:
+          - not_null
+      - name: tipo_valor
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__tipo_valor") }}'
+        data_type: string
+      - name: valor_anterior
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__valor_anterior") }}'
+        data_type: string
+      - name: valor_novo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__valor_novo") }}'
+        data_type: string
+      - name: nome_anterior
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__nome_anterior") }}'
+        data_type: string
+      - name: nome_novo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__nome_novo") }}'
+        data_type: string
+      - name: orgao_anterior
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__orgao_anterior") }}'
+        data_type: string
+      - name: orgao_novo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__orgao_novo") }}'
+        data_type: string
+      - name: data_anterior
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__data_anterior") }}'
+        data_type: datetime
+      - name: data_novo
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__data_novo") }}'
+        data_type: datetime
+      - name: alterado_em
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__alterado_em") }}'
+        data_type: datetime
+      - name: alterado_por
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__alterado_por") }}'
+        data_type: string
+      - name: ordem
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__ordem") }}'
+        data_type: int64
+      - name: dias_estado
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_estado") }}'
+        data_type: int64

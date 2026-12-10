@@ -195,8 +195,8 @@ select
     os.id                        as os_id,
     os.work_order_number         as numero_os,
     p.case_number                as numero_protocolo,
-    os.created_date              as criado_em,
-    os.system_modstamp           as atualizado_em,
+    datetime(timestamp(os.created_date), 'America/Sao_Paulo') as criado_em,
+    datetime(timestamp(os.system_modstamp), 'America/Sao_Paulo') as atualizado_em,
 
     -- status e classificação
     os.status,
@@ -225,8 +225,8 @@ select
     criador.name                 as criado_por,
 
     -- datas
-    os.data_fechamento           as fechada_em,
-    os.sla_target_date           as sla_prazo,
+    datetime(timestamp(os.data_fechamento), 'America/Sao_Paulo') as fechada_em,
+    datetime(timestamp(os.sla_target_date), 'America/Sao_Paulo') as sla_prazo,
 
     -- local
     os.public_way                as logradouro,
@@ -264,19 +264,19 @@ select
     p.subject                    as protocolo_assunto,
     p.origin                     as protocolo_origem,
     p.priority                   as protocolo_prioridade,
-    p.created_date               as protocolo_criado_em,
-    p.closed_date                as protocolo_fechado_em,
+    datetime(timestamp(p.created_date), 'America/Sao_Paulo') as protocolo_criado_em,
+    datetime(timestamp(p.closed_date), 'America/Sao_Paulo') as protocolo_fechado_em,
     p.is_closed                  as protocolo_fechado,
 
     -- último andamento
     coalesce(a.qtd_andamentos, 0)  as qtd_andamentos,
-    ult.ocorrido_em                as ultimo_andamento_em,
+    datetime(timestamp(ult.ocorrido_em), 'America/Sao_Paulo') as ultimo_andamento_em,
     ult.codigo                     as ultimo_andamento,
     ult.tipo                       as ultimo_andamento_tipo,
     ult.status_orgao               as ultimo_andamento_status,
     ult.situacao                   as ultimo_andamento_situacao,
-    ult.informado_em               as ultimo_andamento_informado_em,
-    ult.publicado_em               as ultimo_andamento_publicado_em,
+    datetime(timestamp(ult.informado_em), 'America/Sao_Paulo') as ultimo_andamento_informado_em,
+    datetime(timestamp(ult.publicado_em), 'America/Sao_Paulo') as ultimo_andamento_publicado_em,
 
     -- vínculos
     pai.work_order_number          as os_pai_numero,
