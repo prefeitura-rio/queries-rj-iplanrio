@@ -1,0 +1,19 @@
+version: 2
+
+unit_tests:
+  - name: ut_despesas_classificada_cgm_renomeacao_colunas
+    description: |
+      A mart da CGM não aplica regra de negócio: apenas seleciona e renomeia colunas da mart de origem.
+      Valida a renomeação das colunas com sufixos `_OSINFO` e `_AGENTE_IA` e a propagação, sem
+      alterações, de `apontamento_resultado` e das colunas de apontamento (incluindo
+      `apontamento_duplicidade_ids` e `declaracoes_contendo_nf_ids`).
+    model: mart_cgm_triagem_nf__despesas_classificada_cgm
+    given:
+      - input: ref('mart_cgm_triagem_nf__despesas_classificada')
+        rows:
+          - {id_documento: '1', contrato_numero: '001/2024', secretaria_nome: 'SMS', organizacao_nome: 'OS Exemplo', declaracao_referencia_ano: 2024, declaracao_referencia_mes: 5, declaracao_emissao_data: '2024-05-10', declaracao_documento_valor: 100.0, declaracao_pago_valor: 200.0, extracao_resultado: 'NF Encontrada', extracao_emissao_data: '2024-05-10', extracao_documento_valor: 100.0, apontamento_resultado: 'Grave', apontamento_duplicidade_indicador: true, apontamento_duplicidade_ids: '1, 2', declaracoes_contendo_nf_ids: '1, 2', apontamento_valor_pago_excedente_indicador: false}
+          - {id_documento: '2', contrato_numero: null, secretaria_nome: null, organizacao_nome: null, declaracao_referencia_ano: null, declaracao_referencia_mes: null, declaracao_emissao_data: null, declaracao_documento_valor: null, declaracao_pago_valor: null, extracao_resultado: 'NF Sem Match', extracao_emissao_data: null, extracao_documento_valor: null, apontamento_resultado: 'Não avaliado', apontamento_duplicidade_indicador: null, apontamento_duplicidade_ids: null, declaracoes_contendo_nf_ids: '1, 2', apontamento_valor_pago_excedente_indicador: null}
+    expect:
+      rows:
+          - {id_documento_OSINFO: '1', contrato_numero_OSINFO: '001/2024', secretaria_nome_OSINFO: 'SMS', organizacao_nome_OSINFO: 'OS Exemplo', declaracao_referencia_ano_OSINFO: 2024, declaracao_referencia_mes_OSINFO: 5, declaracao_emissao_data_OSINFO: '2024-05-10', declaracao_documento_valor_OSINFO: 100.0, declaracao_pago_valor_OSINFO: 200.0, extracao_resultado_AGENTE_IA: 'NF Encontrada', extracao_emissao_data_AGENTE_IA: '2024-05-10', extracao_documento_valor_AGENTE_IA: 100.0, apontamento_resultado: 'Grave', apontamento_duplicidade_indicador: true, apontamento_duplicidade_ids: '1, 2', declaracoes_contendo_nf_ids: '1, 2', apontamento_valor_pago_excedente_indicador: false}
+          - {id_documento_OSINFO: '2', contrato_numero_OSINFO: null, secretaria_nome_OSINFO: null, organizacao_nome_OSINFO: null, declaracao_referencia_ano_OSINFO: null, declaracao_referencia_mes_OSINFO: null, declaracao_emissao_data_OSINFO: null, declaracao_documento_valor_OSINFO: null, declaracao_pago_valor_OSINFO: null, extracao_resultado_AGENTE_IA: 'NF Sem Match', extracao_emissao_data_AGENTE_IA: null, extracao_documento_valor_AGENTE_IA: null, apontamento_resultado: 'Não avaliado', apontamento_duplicidade_indicador: null, apontamento_duplicidade_ids: null, declaracoes_contendo_nf_ids: '1, 2', apontamento_valor_pago_excedente_indicador: null}
