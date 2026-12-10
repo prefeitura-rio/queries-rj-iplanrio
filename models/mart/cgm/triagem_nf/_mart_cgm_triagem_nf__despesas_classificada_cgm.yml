@@ -5,13 +5,13 @@ models:
     description: |
       Mart ajustado para disponibilização à CGM com triagem de inconsistências em notas fiscais de OS/OSCs.
 
-      **Grain:** uma linha por `id_documento_OSINFO` (despesa)
+      **Grain:** uma linha por `id_documento_osinfo` (despesa)
       **Materialização:** table
       **Origem:** `mart_cgm_triagem_nf__despesas_classificada`
 
       Camada de apresentação para a CGM: não aplica regras de negócio. Apenas seleciona e renomeia
       colunas de `mart_cgm_triagem_nf__despesas_classificada` conforme o schema solicitado pela CGM,
-      identificando a origem dos campos principais por sufixo (`_OSINFO` e `_AGENTE_IA`).
+      identificando a origem dos campos principais por sufixo (`_osinfo` e `_agente_ia`).
 
     config:
       schema: poc_cgm_triagem_nf
@@ -21,22 +21,22 @@ models:
     columns:
       # Chave Primária e Contexto Administrativo
 
-      - name: id_documento_OSINFO
+      - name: id_documento_osinfo
         description: "Identificador único da despesa. Chave primária. Fonte: OSInfo."
         data_type: string
         quote: true
         data_tests:
           - not_null:
-              name: mart_cgm_triagem_nf__despesas_classificada_cgm__id_documento_OSINFO__not_null
+              name: mart_cgm_triagem_nf__despesas_classificada_cgm__id_documento_osinfo__not_null
           - unique:
-              name: mart_cgm_triagem_nf__despesas_classificada_cgm__id_documento_OSINFO__unique
+              name: mart_cgm_triagem_nf__despesas_classificada_cgm__id_documento_osinfo__unique
           - relationships:
-              name: mart_cgm_triagem_nf__despesas_classificada_cgm__id_documento_OSINFO__relationships
+              name: mart_cgm_triagem_nf__despesas_classificada_cgm__id_documento_osinfo__relationships
               arguments:
                 to: ref('mart_cgm_triagem_nf__despesas_classificada')
                 field: id_documento
 
-      - name: contrato_numero_OSINFO
+      - name: contrato_numero_osinfo
         description: "Número do contrato associado (se houver). Fonte: OSInfo."
         data_type: string
         quote: true
@@ -45,7 +45,7 @@ models:
         description: "Período de vigência do contrato como DATE estruturada. NULL se contrato não associado. Fonte: OSInfo."
         data_type: date
 
-      - name: secretaria_nome_OSINFO
+      - name: secretaria_nome_osinfo
         description: "Nome da secretaria responsável pelo contrato. Fonte: OSInfo."
         data_type: string
         quote: true
@@ -55,7 +55,7 @@ models:
         data_type: string
         quote: true
 
-      - name: organizacao_nome_OSINFO
+      - name: organizacao_nome_osinfo
         description: "Nome da organização. Fonte: OSInfo."
         data_type: string
         quote: true
@@ -81,12 +81,12 @@ models:
         data_type: string
         quote: true
 
-      - name: declaracao_referencia_ano_OSINFO
+      - name: declaracao_referencia_ano_osinfo
         description: "Ano de referência contábil da despesa. Fonte: OSInfo."
         data_type: string
         quote: true
 
-      - name: declaracao_referencia_mes_OSINFO
+      - name: declaracao_referencia_mes_osinfo
         description: "Mês de referência contábil (1-12). Fonte: OSInfo."
         data_type: string
         quote: true
@@ -114,15 +114,15 @@ models:
               config:
                 severity: warn
 
-      - name: declaracao_documento_valor_OSINFO
+      - name: declaracao_documento_valor_osinfo
         description: "Valor total do documento declarado. Fonte: OSInfo."
         data_type: numeric
 
-      - name: declaracao_pago_valor_OSINFO
+      - name: declaracao_pago_valor_osinfo
         description: "Valor pago declarado referente ao documento. Fonte: OSInfo."
         data_type: numeric
 
-      - name: declaracao_emissao_data_OSINFO
+      - name: declaracao_emissao_data_osinfo
         description: "Data de emissão do documento declarado. Fonte: OSInfo."
         data_type: date
 
@@ -132,7 +132,7 @@ models:
 
       # Dados de Extração (Agente de IA)
 
-      - name: extracao_resultado_AGENTE_IA
+      - name: extracao_resultado_agente_ia
         description: |
           Classificação do resultado da extração do Agente de IA:
           - `"NF Encontrada"`: Match bem-sucedido por número + CNPJ
@@ -142,9 +142,9 @@ models:
         quote: true
         data_tests:
           - not_null:
-              name: mart_cgm_triagem_nf__despesas_classificada_cgm__extracao_resultado_AGENTE_IA__not_null
+              name: mart_cgm_triagem_nf__despesas_classificada_cgm__extracao_resultado_agente_ia__not_null
           - accepted_values:
-              name: mart_cgm_triagem_nf__despesas_classificada_cgm__extracao_resultado_AGENTE_IA__accepted_values
+              name: mart_cgm_triagem_nf__despesas_classificada_cgm__extracao_resultado_agente_ia__accepted_values
               arguments:
                 values: ['NF Encontrada', 'NF Sem Match', 'NF Não Encontrada']
 
@@ -176,11 +176,11 @@ models:
               arguments:
                 value_set: ['00000000000000', '11111111111111', '99999999999999', '00000000000']
 
-      - name: extracao_documento_valor_AGENTE_IA
+      - name: extracao_documento_valor_agente_ia
         description: "Valor total extraído pelo Agente de IA do documento."
         data_type: float64
 
-      - name: extracao_emissao_data_AGENTE_IA
+      - name: extracao_emissao_data_agente_ia
         description: "Data de emissão extraída pelo Agente de IA."
         data_type: date
 
