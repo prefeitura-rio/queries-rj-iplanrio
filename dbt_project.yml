@@ -32,7 +32,14 @@ models:
     columns: true
 
   queries:
+    core:
+      cgm:
+        triagem_nf:
+          +project: rj-agent-cgm-triagem-nf
     mart:
+      cgm:
+        triagem_nf:
+          +project: rj-agent-cgm-triagem-nf
       gerenciamento:
         custos:
           +tags: ["daily", "custos"]
@@ -244,6 +251,7 @@ models:
           +schema: porte_empresa
         planejamento_gestao_acordo_resultados:
           +materialized: table
+          +tags: "daily"
           +schema: planejamento_gestao_acordo_resultados
 
 

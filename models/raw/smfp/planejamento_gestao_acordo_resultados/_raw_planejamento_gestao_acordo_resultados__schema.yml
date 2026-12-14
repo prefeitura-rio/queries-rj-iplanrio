@@ -12,13 +12,47 @@ models:
       - name: id_camada
         description: Código identificador da meta, do órgão ou da área de resultado
           dependendo do atributo indice_camada.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__comentario__id_camada__not_null
+              config:
+                severity: error
       - name: indice_camada
         description: Nos diz a quem está associado o comentário. 1 - Uma meta, 2 -
           Todas as metas de um órgão.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__comentario__indice_camada__not_null
+              config:
+                severity: error
       - name: ano
         description: Ano referente à meta comentada.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__comentario__ano__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__comentario__ano__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 2013
+                max_value: 2100
       - name: mes
         description: Mês referente à meta comentada.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__comentario__mes__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__comentario__mes__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 1
+                max_value: 12
       - name: comentario
         description: Comentário feito pelo analista.
       - name: numero_analista
@@ -32,17 +66,62 @@ models:
       de atualização**: Mensal\n**Cobertura temporal**: Desde 2013 até a data corrente.\n
       **Órgão gestor dos dados**: Secretaria Municipal de Fazenda e Planejamento (SMFP)\n
       **Publicado por**: Bruno Almeida\n**Publicado por (email)**: brunodepauloalmeida@gmail.com\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_planejamento_gestao_acordo_resultados__chance__unique_combination_of_columns
+          config:
+            severity: error
+          arguments:
+            combination_of_columns:
+              - id_camada
+              - indice_camada
+              - ano
+              - mes
     columns:
       - name: id_camada
         description: Código identificador da meta, do órgão ou da área de resultado
           dependendo do atributo indice_camada.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__chance__id_camada__not_null
+              config:
+                severity: error
       - name: indice_camada
         description: Nos diz a quem está associada a chance.  1 - Uma meta, 2 - Todas
           as metas de um órgão.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__chance__indice_camada__not_null
+              config:
+                severity: error
       - name: ano
         description: Ano do indicador para o qual foi avaliada a chance.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__chance__ano__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__chance__ano__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 2013
+                max_value: 2100
       - name: mes
         description: Mês do indicador para o qual foi avaliada a chance.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__chance__mes__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__chance__mes__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 1
+                max_value: 12
       - name: cor_chance
         description: "Diz qual a tendência de cumprimento da meta, de acordo com a
           seguinte tradução:\r\nse ch.cor_chance = '1' então 'Indefinida\"', \r\n
@@ -50,6 +129,17 @@ models:
           'Atraso grave',\r\nse ch.cor_chance = '4' então 'Atraso Recuperável',\r\n
           se ch.cor_chance = '5' então 'Andamento Satisfatório',\r\nse ch.cor_chance
           = '6' então 'Cumprida'."
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__chance__cor_chance__not_null
+              config:
+                severity: error
+          - accepted_values:
+              name: raw_planejamento_gestao_acordo_resultados__chance__cor_chance__accepted_values
+              config:
+                severity: error
+              arguments:
+                values: ['0', '1', '2', '3', '4', '5', '6']
   - name: raw_planejamento_gestao_acordo_resultados__nota_meta
     description: "**Descrição**: Nota dada pela prefeitura para o que foi alcançado
       por um órgão para determinado identificador de meta. Uma meta pode ter vários
@@ -57,29 +147,107 @@ models:
       Mensal\n**Cobertura temporal**: Desde 2022 até a data corrente.\n**Órgão gestor
       dos dados**: Secretaria Municipal de Fazenda e Planejamento (SMFP)\n**Publicado
       por**: Bruno Almeida\n**Publicado por (email)**: brunodepauloalmeida@gmail.com\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_planejamento_gestao_acordo_resultados__nota_meta__unique_combination_of_columns
+          config:
+            severity: error
+          arguments:
+            combination_of_columns:
+              - id_meta
+              - ano
+              - mes
     columns:
       - name: id_meta
         description: Identificador da meta para a qual a nota foi dada. Existe um
           identificador para cada meta, por órgão e por indicador.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__nota_meta__id_meta__not_null
+              config:
+                severity: error
       - name: ano
         description: Ano para o qual a nota foi dada.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__nota_meta__ano__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__nota_meta__ano__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 2022
+                max_value: 2100
       - name: mes
         description: Mês para o qual a nota foi dada.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__nota_meta__mes__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__nota_meta__mes__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 1
+                max_value: 12
       - name: valor
         description: Valor da nota.
   - name: raw_planejamento_gestao_acordo_resultados__indicador
     description: "**Descrição**: Indicadores, apurados mensalmente, que servem para
       medir o quanto foi alcançado das metas dos acordos de resultados.\n**Frequência
-      de atualização**: Mensal\n**Cobertura temporal**: Desde 2022 até a data corrente.\n
+      de atualização**: Mensal\n**Cobertura temporal**: Desde 2013 até a data corrente.\n
       **Órgão gestor dos dados**: Secretaria Municipal de Fazenda e Planejamento (SMFP)\n
       **Publicado por**: Bruno Almeida\n**Publicado por (email)**: brunodepauloalmeida@gmail.com\n"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          name: raw_planejamento_gestao_acordo_resultados__indicador__unique_combination_of_columns
+          config:
+            severity: error
+          arguments:
+            combination_of_columns:
+              - id_meta
+              - ano
+              - mes
     columns:
       - name: id_meta
         description: Código identificador da meta medida pelo indicador.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__indicador__id_meta__not_null
+              config:
+                severity: error
       - name: ano
         description: Ano de aferição do indicador.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__indicador__ano__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__indicador__ano__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 2013
+                max_value: 2100
       - name: mes
         description: Mês de aferição do indicador.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__indicador__mes__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__indicador__mes__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 1
+                max_value: 12
       - name: valor
         description: Valor alcançado pelo indicador no mês. Pode ser um dado número,
           um percentual ou uma sinalização indicando que foi entregue ou não.
@@ -87,12 +255,21 @@ models:
     description: "**Descrição**: Metas, por indicador e por órgão, dos Acordos de
       Resultados. Se uma meta tiver dois indicadores ela aparecerá duas vezes. Uma
       mesma meta que inclua mais de um órgão também aparecerá mais de uma vez.\n**Frequência
-      de atualização**: Mensal\n**Cobertura temporal**: Desde 2013 até a data corrente.\n
+      de atualização**: Mensal\n**Cobertura temporal**: Desde 2012 até a data corrente.\n
       **Órgão gestor dos dados**: Secretaria Municipal de Fazenda e Planejamento (SMFP)\n
       **Publicado por**: Bruno Almeida\n**Publicado por (email)**: brunodepauloalmeida@gmail.com\n"
     columns:
       - name: id_meta
         description: Código identificador da meta por indicador e por órgão.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__meta__id_meta__not_null
+              config:
+                severity: error
+          - unique:
+              name: raw_planejamento_gestao_acordo_resultados__meta__id_meta__unique
+              config:
+                severity: error
       - name: descricao
         description: Descrição da meta.
       - name: observacao
@@ -109,6 +286,18 @@ models:
         description: Data que diz respeito ao valor de referência.
       - name: ano
         description: Ano do acordo de resultados relacionado à meta.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__meta__ano__not_null
+              config:
+                severity: error
+          - dbt_expectations.expect_column_values_to_be_between:
+              name: raw_planejamento_gestao_acordo_resultados__meta__ano__expect_column_values_to_be_between
+              config:
+                severity: error
+              arguments:
+                min_value: 2012
+                max_value: 2100
       - name: fonte
         description: Órgão interno ou órgão externo que nos dá o valor indicador.
       - name: formula
@@ -119,10 +308,20 @@ models:
         description: Indica se a meta é estratégica ou complementar.
       - name: id_orgao
         description: Código identificador do órgão associado a meta.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__meta__id_orgao__not_null
+              config:
+                severity: error
       - name: orgao
         description: Nome do órgão associado a meta.
       - name: sigla_orgao
         description: Sigla do órgão associado a meta.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__meta__sigla_orgao__not_null
+              config:
+                severity: error
       - name: unidade_medida
         description: Unidade de medida do indicador.
       - name: numero_meta_mae
@@ -191,6 +390,11 @@ models:
     columns:
       - name: chave_meta_ar_2022
         description: Chave de identificação da Meta AR 2022.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__metas_acordo_resultados_ordenacao__chave_meta_ar_2022__not_null
+              config:
+                severity: error
       - name: ec
         description: Classificação E/C.
       - name: descricao_meta_ar_2022_desdobrada
@@ -208,8 +412,18 @@ models:
     columns:
       - name: chave_meta_ar_2022
         description: Chave de identificação da Meta AR 2022.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__metas_acordo_resultados_planilha__chave_meta_ar_2022__not_null
+              config:
+                severity: error
       - name: orgao_ar
         description: Órgão relacionado à Meta AR.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__metas_acordo_resultados_planilha__orgao_ar__not_null
+              config:
+                severity: error
       - name: orgao_resp
         description: Órgão responsável pela meta.
       - name: numero
@@ -291,6 +505,11 @@ models:
         description: Palavras-chave associadas à meta.
       - name: chave_meta_pe
         description: Chave de identificação da meta do planejamento estratégico.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__metas_planejamento_estrategico__chave_meta_pe__not_null
+              config:
+                severity: error
       - name: meta
         description: Descrição da meta.
       - name: orgao_responsavel
@@ -552,8 +771,22 @@ models:
     columns:
       - name: sigla
         description: Sigla de identificação do órgão.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__orgaos__sigla__not_null
+              config:
+                severity: error
+          - unique:
+              name: raw_planejamento_gestao_acordo_resultados__orgaos__sigla__unique
+              config:
+                severity: error
       - name: orgao
         description: Nome do órgão.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__orgaos__orgao__not_null
+              config:
+                severity: error
       - name: ordem_secretariado_relatorios
         description: Ordem de exibição no secretariado e nos relatórios.
       - name: ordem_ar2021
@@ -577,10 +810,20 @@ models:
     columns:
       - name: chave_meta_pe
         description: Chave de identificação da Meta PE.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__relacao_metas__chave_meta_pe__not_null
+              config:
+                severity: error
       - name: texto_meta_pe
         description: Texto descritivo da Meta PE.
       - name: chave_meta_ar
         description: Chave de identificação da Meta AR.
+        tests:
+          - not_null:
+              name: raw_planejamento_gestao_acordo_resultados__relacao_metas__chave_meta_ar__not_null
+              config:
+                severity: error
       - name: texto_meta_ar
         description: Texto descritivo da Meta AR.
       - name: relacao_entre_indicadores

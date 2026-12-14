@@ -1,0 +1,36 @@
+version: 2
+
+data_tests:
+
+  - name: assert_despesas_classificada_apontamento
+    description: |
+      Valida a coerência da matriz de apontamentos da CGM em 5 quadrantes:
+      1. Regras graves ativas (`duplicidade`, `cancelamento`, `cnpj_inativo`, `valor_pago_excedente` > R$ 10.000) exigem `apontamento_resultado = 'Grave'`.
+      2. Registros 'Grave' devem ter ao menos uma condição grave ativa.
+      3. Registros 'Leve' exigem ausência de flags graves e ao menos uma leve ativa (incluindo excedente <= R$ 10.000).
+      4. Registros 'Descartado' não podem possuir nenhuma irregularidade ativa.
+      5. 'Não avaliado' deve espelhar estritamente despesas com status 'NF Sem Match'.
+    config:
+      severity: error
+      store_failures: false
+      tags: ['cgm', 'mart', 'regras_apontamento']
+
+  - name: assert_despesas_classificada_emissao_posterior_pagamento
+    description: |
+      Verifica a consistência temporal das despesas declaradas e extraídas:
+      - A data de emissão não pode ser posterior à data de pagamento.
+      - A data de emissão deve ser posterior à data de fundação cadastral do fornecedor.
+    config:
+      severity: warn
+      store_failures: false
+      tags: ['cgm', 'mart', 'temporal']
+
+  - name: assert_despesas_classificada_duplicidade
+    description: |
+      Audita a integridade referencial de `apontamento_duplicidade_ids` e `declaracoes_contendo_nf_ids`,
+      bem como a separação controlada por `apontamento_duplicidade_indicador`: `apontamento_duplicidade_ids`
+      só é preenchido quando o indicador é TRUE (e nesse caso `declaracoes_contendo_nf_ids` também).
+    config:
+      severity: error
+      store_failures: false
+      tags: ['cgm', 'mart', 'duplicidade']
