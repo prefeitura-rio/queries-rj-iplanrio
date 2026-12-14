@@ -251,6 +251,7 @@ models:
           +schema: porte_empresa
         planejamento_gestao_acordo_resultados:
           +materialized: table
+          +tags: "daily"
           +schema: planejamento_gestao_acordo_resultados
 
 

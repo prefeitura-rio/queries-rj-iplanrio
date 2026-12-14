@@ -12,4 +12,4 @@ SELECT
     SAFE_CAST(SAFE_CAST(qtdmeta AS FLOAT64) AS INT64) as quantidade_meta,
     SAFE_CAST(nota AS FLOAT64) as nota,
     SAFE_CAST(bonus AS FLOAT64) as bonus
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'regra') }}
+FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'VW_RegraMeta') }}
