@@ -37,5 +37,5 @@ SELECT
     SAFE_CAST(outubro AS FLOAT64) outubro,
     SAFE_CAST(novembro AS FLOAT64) novembro,
     SAFE_CAST(dezembro AS FLOAT64) dezembro
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'meta') }}
+FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'VW_Metas') }}
     WHERE painel = 'EGPRio'
