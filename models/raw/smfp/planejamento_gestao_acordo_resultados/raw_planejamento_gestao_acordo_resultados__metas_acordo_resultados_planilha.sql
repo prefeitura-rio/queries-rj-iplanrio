@@ -39,3 +39,4 @@ SELECT
     SAFE_CAST(SAFE_CAST(cor_chance_meta AS FLOAT64) AS INT64) AS cor_chance_meta,
     SAFE_CAST(SAFE_CAST(cor_chance_meta_orgao_2 AS FLOAT64) AS INT64) AS cor_chance_meta_orgao_2
 FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'metas_acordo_resultados_planilha') }}
+where chave_meta_ar_2022 is not null

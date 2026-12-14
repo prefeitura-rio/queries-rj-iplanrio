@@ -142,3 +142,4 @@ SELECT
     SAFE_CAST(status_meta_2023 AS STRING) AS status_meta_2023,
     SAFE_CAST(status_meta_2024 AS STRING) AS status_meta_2024
 FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'metas_planejamento_estrategico') }}
+where chave_meta_pe is not null

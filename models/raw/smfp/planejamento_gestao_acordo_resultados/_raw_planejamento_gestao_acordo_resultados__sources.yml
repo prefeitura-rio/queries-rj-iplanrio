@@ -8,16 +8,16 @@ sources:
       - name: acordo_resultado
       - name: auditoria
       - name: avaliacao_meta
-      - name: chance
-      - name: comentario
+      - name: VW_CHANCE
+      - name: VW_Comentario
       - name: estimativa_premiacao
       - name: formato_acordo
-      - name: indicador
-      - name: meta
+      - name: VW_Indicador
+      - name: VW_Metas
       - name: meta_desdobrada
-      - name: nota_meta
+      - name: VW_NotaMeta
       - name: recurso
-      - name: regra
+      - name: VW_RegraMeta
       - name: metas_acordo_resultados_ordenacao
       - name: metas_acordo_resultados_planilha
       - name: metas_planejamento_estrategico
