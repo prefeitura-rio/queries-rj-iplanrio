@@ -74,14 +74,23 @@ models:
       - name: responsavel
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__responsavel") }}'
         data_type: string
-      - name: uo_responsavel_sigla
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_responsavel_sigla") }}'
+      - name: uo_servico_sigla
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_servico_sigla") }}'
         data_type: string
-      - name: uo_responsavel_nome
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_responsavel_nome") }}'
+      - name: uo_servico_nome
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_servico_nome") }}'
         data_type: string
-      - name: orgao_responsavel
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_responsavel") }}'
+      - name: orgao_servico
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_servico") }}'
+        data_type: string
+      - name: uo_atendimento_sigla
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_atendimento_sigla") }}'
+        data_type: string
+      - name: uo_atendimento_nome
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_atendimento_nome") }}'
+        data_type: string
+      - name: orgao_atendimento
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_atendimento") }}'
         data_type: string
       - name: pergunta
         description: '{{ doc("czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__pergunta") }}'

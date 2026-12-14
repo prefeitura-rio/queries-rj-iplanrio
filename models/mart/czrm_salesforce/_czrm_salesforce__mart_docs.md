@@ -11,7 +11,7 @@ Carta de serviço do portal. 1 linha por versão de artigo do tipo `Carta_de_Ser
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__mestre_pesquisa_satisfacao %}
-Pesquisa de satisfação quebrada por resposta. 1 linha por resposta (`CSAT_Answers__c`) não deletada, de pesquisas (`CSAT__c`) não deletadas cujo nome é o definido em `czrm_csat_pesquisa` (padrão: CSAT 1746). Traz a pesquisa, o protocolo, a OS e o caso avaliados, o responsável pelo atendimento, a UO responsável pelo serviço no catálogo e a pergunta respondida. Os campos da pesquisa se repetem em todas as respostas dela. Datas e horas em horário de Brasília (America/Sao_Paulo).
+Pesquisa de satisfação quebrada por resposta. 1 linha por resposta (`CSAT_Answers__c`) não deletada, de pesquisas (`CSAT__c`) não deletadas cujo nome está em `czrm_csat_pesquisa` (um nome ou uma lista; padrão: CSAT 1746). Traz a pesquisa, o protocolo, a OS e o caso avaliados, o responsável pelo atendimento, a UO dona do serviço, a UO que atendeu a OS e a pergunta respondida. Os campos da pesquisa se repetem em todas as respostas dela. Datas e horas em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__mestre_historico_ordem_servico %}
@@ -79,7 +79,7 @@ Nome do usuário que criou o registro.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__data_hora %}
-Data do andamento: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nunca nula.
+Data do andamento: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nunca nula. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__descricao %}
@@ -115,7 +115,7 @@ Nome da favela/comunidade onde a ocorrencia esta localizada. Preenchido do IPP F
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__fechada_em %}
-Data/hora em que a WorkOrder foi fechada (status Fechado ou Cancelado). Gravado automaticamente no after insert/update. É a fonte da janela pós-fechamento de Ouvidoria (CZRM-2369). Não confundir com WorkOrder.EndDate, que não é populado nesta org.
+Data/hora em que a WorkOrder foi fechada (status Fechado ou Cancelado). Gravado automaticamente no after insert/update. É a fonte da janela pós-fechamento de Ouvidoria (CZRM-2369). Não confundir com WorkOrder.EndDate, que não é populado nesta org. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__fila %}
@@ -123,7 +123,7 @@ Nome da fila responsável pela OS. Preenchido apenas quando o dono é um grupo; 
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__informado_em %}
-Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM.
+Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__latitude %}
@@ -215,7 +215,7 @@ Status atual do protocolo (`Case.Status`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__publicado_em %}
-Data/hora em que o andamento virou oficial (`publication_datetime`). Pode ser posterior à criação; não usar para ordenar a timeline.
+Data/hora em que o andamento virou oficial (`publication_datetime`). Pode ser posterior à criação; não usar para ordenar a timeline. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__qtd_andamentos %}
@@ -287,7 +287,7 @@ Situação do andamento no CRM (`Status__c`): Publicado, Aguardando aprovação,
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__sla_prazo %}
-Data/hora limite para atendimento da OS, calculada a partir do SLA do serviço. Pode aparecer preenchida em OSs já fechadas.
+Data/hora limite para atendimento da OS, calculada a partir do SLA do serviço. Pode aparecer preenchida em OSs já fechadas. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__solicitante_nome %}
@@ -351,15 +351,15 @@ Código do andamento mais recente (`WorkOrderUpdate__c.Name`, formato `AOS-00000
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_em %}
-Data do andamento mais recente: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nula quando a OS não tem andamento fora de Rascunho.
+Data do andamento mais recente: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nula quando a OS não tem andamento fora de Rascunho. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_informado_em %}
-Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM.
+Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_publicado_em %}
-Data/hora em que o andamento virou oficial (`publication_datetime`). Pode ser posterior à criação; não usar para ordenar a timeline.
+Data/hora em que o andamento virou oficial (`publication_datetime`). Pode ser posterior à criação; não usar para ordenar a timeline. Em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_situacao %}
@@ -443,7 +443,7 @@ Título da versão do artigo (`Knowledge__kav.Title`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__resumo %}
-`Service_Summary__c` em texto puro: tags HTML removidas, `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
+`Service_Summary__c` em texto puro: tags HTML removidas (`<br>`, `</p>`, `</li>`, `</div>`, `</tr>` e `</h1>` a `</h6>` viram quebra de linha), `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__resumo_html %}
@@ -451,7 +451,7 @@ Título da versão do artigo (`Knowledge__kav.Title`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__descricao %}
-`Full_Description__c` em texto puro: tags HTML removidas, `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
+`Full_Description__c` em texto puro: tags HTML removidas (`<br>`, `</p>`, `</li>`, `</div>`, `</tr>` e `</h1>` a `</h6>` viram quebra de linha), `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__descricao_html %}
@@ -459,7 +459,7 @@ Título da versão do artigo (`Knowledge__kav.Title`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__como_solicitar %}
-`How_To_Request__c` em texto puro: tags HTML removidas, `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
+`How_To_Request__c` em texto puro: tags HTML removidas (`<br>`, `</p>`, `</li>`, `</div>`, `</tr>` e `</h1>` a `</h6>` viram quebra de linha), `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__como_solicitar_html %}
@@ -467,7 +467,7 @@ Título da versão do artigo (`Knowledge__kav.Title`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__documentos_exigidos %}
-`Required_Docs__c` em texto puro: tags HTML removidas, `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
+`Required_Docs__c` em texto puro: tags HTML removidas (`<br>`, `</p>`, `</li>`, `</div>`, `</tr>` e `</h1>` a `</h6>` viram quebra de linha), `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__documentos_exigidos_html %}
@@ -475,7 +475,7 @@ Título da versão do artigo (`Knowledge__kav.Title`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__resultado_servico %}
-`Service_Result__c` em texto puro: tags HTML removidas, `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
+`Service_Result__c` em texto puro: tags HTML removidas (`<br>`, `</p>`, `</li>`, `</div>`, `</tr>` e `</h1>` a `</h6>` viram quebra de linha), `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__resultado_servico_html %}
@@ -483,7 +483,7 @@ Título da versão do artigo (`Knowledge__kav.Title`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__exclusoes %}
-`Service_Exclusions__c` em texto puro: tags HTML removidas, `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
+`Service_Exclusions__c` em texto puro: tags HTML removidas (`<br>`, `</p>`, `</li>`, `</div>`, `</tr>` e `</h1>` a `</h6>` viram quebra de linha), `&nbsp;`, `&amp;`, `&quot;`, `&lt;` e `&gt;` convertidos e espaços repetidos reduzidos. Nulo quando fica vazio.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__exclusoes_html %}
@@ -623,7 +623,7 @@ Número da pesquisa (`CSAT__c.Name`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__nome_pesquisa %}
-Nome da pesquisa (`Nome_da_pesquisa__c`). A mart só traz o valor definido em `czrm_csat_pesquisa` (padrão: CSAT 1746).
+Nome da pesquisa (`Nome_da_pesquisa__c`). A mart só traz os nomes definidos em `czrm_csat_pesquisa` (um nome ou uma lista; padrão: CSAT 1746).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__canal %}
@@ -674,16 +674,28 @@ Id do usuário responsável pelo atendimento avaliado (`Responsavel_pelo_atendim
 Nome do usuário responsável pelo atendimento (`User.Name`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_responsavel_sigla %}
-Sigla da UO responsável pelo serviço da OS avaliada no catálogo (`Service_Catalog__c.Responsible_Org_Unit__c`). Não é necessariamente a UO que atendeu a OS (`assigned_uo`).
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_servico_sigla %}
+Sigla da UO dona do serviço (`Service_Unit__c`, N1). Nas pesquisas sem o campo preenchido, usa a UO responsável pelo serviço da OS no catálogo (`Service_Catalog__c.Responsible_Org_Unit__c`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_responsavel_nome %}
-Nome da UO responsável pelo serviço da OS avaliada no catálogo (`Service_Catalog__c.Responsible_Org_Unit__c`). Não é necessariamente a UO que atendeu a OS (`assigned_uo`).
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_servico_nome %}
+Nome da UO dona do serviço (`Service_Unit__c`, N1). Nas pesquisas sem o campo preenchido, usa a UO responsável pelo serviço da OS no catálogo (`Service_Catalog__c.Responsible_Org_Unit__c`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_responsavel %}
-Órgão central (`main_organizational_unit`) da UO responsável pelo serviço da OS avaliada no catálogo.
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_servico %}
+Órgão central (`main_organizational_unit`) da UO dona do serviço, com a mesma regra de `uo_servico_sigla`.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_atendimento_sigla %}
+Sigla da UO ou gerência que atendeu a OS (`Attending_Unit__c`). Nas pesquisas sem o campo preenchido, usa a UO atribuída à OS (`WorkOrder.Assigned_UO__c`), que é a atual e pode diferir da que atendeu na época.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_atendimento_nome %}
+Nome da UO ou gerência que atendeu a OS (`Attending_Unit__c`). Nas pesquisas sem o campo preenchido, usa a UO atribuída à OS (`WorkOrder.Assigned_UO__c`), que é a atual e pode diferir da que atendeu na época.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_atendimento %}
+Órgão central (`main_organizational_unit`) da UO que atendeu a OS, com a mesma regra de `uo_atendimento_sigla`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__pergunta %}
@@ -747,7 +759,7 @@ Valor novo sem tratamento, na mesma ordem de prioridade de `valor_anterior`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__nome_anterior %}
-Nome do valor anterior: o rótulo gravado na linha `Text` do histórico (nome da época) e, quando ela não existe, o nome atual da UO, bairro, usuário ou fila com aquele ID. Nulo se o valor não é lookup.
+Nome do valor anterior: o texto gravado na linha `Text` do histórico (rótulo do lookup, com o nome da época, ou o próprio valor nos campos de texto). Quando não há linha `Text`, usa o nome atual da UO (`Assigned_UO__c`), do bairro (`Neighborhood__c`) ou do usuário ou fila (`Owner`) com aquele ID. Nulo nos demais casos.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__nome_novo %}
@@ -784,4 +796,60 @@ Posição da mudança na linha do tempo da OS, considerando todos os campos, ord
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_estado %}
 Diferença em dias de calendário entre esta mudança e a próxima mudança do mesmo campo na mesma OS. Nulo na última mudança do campo.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__protocolo_texto %}
+Número do protocolo no formato oficial (ex.: `RIO-2026-00087600`). Diferente de `numero_protocolo`, que é o `CaseNumber` puro.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__protocolo_tipo_registro %}
+Tipo de registro do protocolo (`Case.Record_Type_Developer_Name__c`), por exemplo `Atendimento_1746`.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__protocolo_categoria %}
+Categoria do protocolo (`Case.Categoria__c`). Usa vocabulário próprio (`Atendimento solicitado`). Não confundir com `tipo_categoria_servico`, que é a categoria da OS.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__protocolo_subcategoria %}
+Subcategoria do protocolo (`Case.Subcategoria__c`), por exemplo `Ordem de serviço ingressada`.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__uo_responsavel_sigla %}
+Sigla da UO responsável pelo serviço (`Service_Catalog__c.Responsible_Org_Unit__c`). É a UO dona do serviço, não necessariamente a que executa a OS (`uo_sigla`).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__uo_responsavel_nome %}
+Nome da UO responsável pelo serviço (`Service_Catalog__c.Responsible_Org_Unit__c`).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__orgao_responsavel %}
+Órgão central (`main_organizational_unit`) da UO responsável pelo serviço. Serve para filtrar por órgão quando `orgao_central` vem nulo.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__cod_bairro %}
+Código do bairro no IPP (`Neighborhood__c.CodBairro__c`).
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__ultimo_andamento_evento %}
+Nome do evento do último andamento fora de Rascunho (`WorkOrderUpdate_Event__c.Name`, ex.: `Fechado com solução`). Nulo quando o andamento não tem `Event_Name__c`; o campo foi replicado recentemente, então o histórico vem vazio.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__ultimo_andamento_relato %}
+Relato do último andamento fora de Rascunho (`Modified_comments__c`). Pode conter HTML.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__qtd_reiteracoes %}
+Quantidade de reiterações da OS (`WorkOrder_Relationship__c` tipo `Reiteracao`). Reiteração: o cidadão fala da mesma OS e gera novo protocolo, sem OS nova. Zero quando não há.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__os_origem_numero %}
+Número da OS que originou esta (vínculo em que esta OS é a `wo_relacionada` e o tipo não é `Equivalencia`). Nulo quando não há vínculo. Se houver mais de um vínculo, usa o mais recente.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__protocolo_origem_numero %}
+Número do protocolo (`Protocolo_Texto__c`) da OS de origem.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__descricao_os_origem %}
+Descrição (`WorkOrder.Description`) da OS de origem.
 {% enddocs %}

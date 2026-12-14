@@ -1754,7 +1754,7 @@ Pronomes
 Título
 {% enddocs %}
 
-{% docs czrm_salesforce__col__pesquisa_de_satisfacao_id %}
+{% docs czrm_salesforce__col__pesquisa_satisfacao_id %}
 Pesquisa (`CSAT__c`) à qual a resposta pertence (Master-Detail)
 {% enddocs %}
 
@@ -2596,6 +2596,14 @@ Unidade organizacional informada pelo órgão no andamento (siglaUnidadeOrganiza
 
 {% docs czrm_salesforce__col__uo_responsavel %}
 UO responsável — **texto livre**, não é lookup; para cruzar use a OS
+{% enddocs %}
+
+{% docs czrm_salesforce__col__service_unit_id %}
+UO dona do serviço no momento da pesquisa (`Service_Unit__c`, lookup para `Organizational_Unity__c`, nível N1). Vazio nas pesquisas anteriores à criação do campo.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__attending_unit_id %}
+UO ou gerência que atendeu a OS no momento da pesquisa (`Attending_Unit__c`, lookup para `Organizational_Unity__c`). Vazio nas pesquisas anteriores à criação do campo.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__url_name %}

@@ -16,6 +16,8 @@ select
     cast(Sessao_de_mensagem_avaliada__c as string) as sessao_mensagem_avaliada_id,
     cast(Responsavel_pelo_atendimento__c as string) as responsavel_pelo_atendimento_id,
     cast(Responsible_Unit__c as string)        as uo_responsavel,
+    cast(Service_Unit__c as string)            as service_unit_id,
+    cast(Attending_Unit__c as string)          as attending_unit_id,
     cast(Protocol__c as string)                as protocolo,
     cast(Canal__c as string)                   as canal,
     cast(Nome_da_pesquisa__c as string)        as nome_pesquisa,

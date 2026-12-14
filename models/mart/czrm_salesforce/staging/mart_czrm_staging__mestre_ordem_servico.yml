@@ -22,6 +22,9 @@ models:
       - name: numero_protocolo
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__numero_protocolo") }}'
+      - name: protocolo_texto
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__protocolo_texto") }}'
       - name: criado_em
         data_type: datetime
         description: '{{ doc("czrm_salesforce__mart__col__criado_em") }}'
@@ -52,6 +55,15 @@ models:
       - name: descricao_wo
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__descricao_wo") }}'
+      - name: protocolo_tipo_registro
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__protocolo_tipo_registro") }}'
+      - name: protocolo_categoria
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__protocolo_categoria") }}'
+      - name: protocolo_subcategoria
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__protocolo_subcategoria") }}'
       - name: servico
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__servico") }}'
@@ -67,6 +79,15 @@ models:
       - name: uo_nome
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__uo_nome") }}'
+      - name: uo_responsavel_sigla
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__uo_responsavel_sigla") }}'
+      - name: uo_responsavel_nome
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__uo_responsavel_nome") }}'
+      - name: orgao_responsavel
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__orgao_responsavel") }}'
       - name: orgao_central
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__orgao_central") }}'
@@ -103,6 +124,9 @@ models:
       - name: bairro
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__bairro") }}'
+      - name: cod_bairro
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__cod_bairro") }}'
       - name: subprefeitura
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__subprefeitura") }}'
@@ -199,6 +223,9 @@ models:
       - name: ultimo_andamento_tipo
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__ultimo_andamento_tipo") }}'
+      - name: ultimo_andamento_evento
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__ultimo_andamento_evento") }}'
       - name: ultimo_andamento_status
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__ultimo_andamento_status") }}'
@@ -208,6 +235,9 @@ models:
       - name: ultimo_andamento_informado_em
         data_type: datetime
         description: '{{ doc("czrm_salesforce__mart__col__ultimo_andamento_informado_em") }}'
+      - name: ultimo_andamento_relato
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__ultimo_andamento_relato") }}'
       - name: ultimo_andamento_publicado_em
         data_type: datetime
         description: '{{ doc("czrm_salesforce__mart__col__ultimo_andamento_publicado_em") }}'
@@ -220,6 +250,18 @@ models:
       - name: e_equivalencia
         data_type: boolean
         description: '{{ doc("czrm_salesforce__mart__col__e_equivalencia") }}'
+      - name: qtd_reiteracoes
+        data_type: int64
+        description: '{{ doc("czrm_salesforce__mart__col__qtd_reiteracoes") }}'
+      - name: os_origem_numero
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__os_origem_numero") }}'
+      - name: protocolo_origem_numero
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__protocolo_origem_numero") }}'
+      - name: descricao_os_origem
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__descricao_os_origem") }}'
       - name: qtd_respostas
         data_type: int64
         description: '{{ doc("czrm_salesforce__mart__col__qtd_respostas") }}'

@@ -2894,6 +2894,12 @@ models:
       - name: uo_responsavel
         description: '{{ doc("czrm_salesforce__col__uo_responsavel") }}'
         data_type: string
+      - name: service_unit_id
+        description: '{{ doc("czrm_salesforce__col__service_unit_id") }}'
+        data_type: string
+      - name: attending_unit_id
+        description: '{{ doc("czrm_salesforce__col__attending_unit_id") }}'
+        data_type: string
       - name: protocolo
         description: '{{ doc("czrm_salesforce__col__protocolo") }}'
         data_type: string
@@ -2965,11 +2971,11 @@ models:
         description: '{{ doc("czrm_salesforce__col__last_referenced_date") }}'
         data_type: datetime
       - name: pesquisa_satisfacao_id
-        description: '{{ doc("czrm_salesforce__col__pesquisa_de_satisfacao_id") }}'
+        description: '{{ doc("czrm_salesforce__col__pesquisa_satisfacao_id") }}'
         data_type: string
         data_tests:
           - relationships:
-              name: raw_czrm__csat_answer__pesquisa_de_satisfacao_id__relationships
+              name: raw_czrm__csat_answer__pesquisa_satisfacao_id__relationships
               config:
                 severity: error
               arguments:

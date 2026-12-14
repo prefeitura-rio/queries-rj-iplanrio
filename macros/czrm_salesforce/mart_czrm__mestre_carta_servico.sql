@@ -205,18 +205,6 @@ publicada as (
     where publish_status = 'Online' and rn = 1
 ),
 
-rascunho as (
-    select knowledge_article_id, version_number
-    from ranqueado
-    where publish_status = 'Draft' and rn = 1
-),
-
-arquivada as (
-    select knowledge_article_id, version_number
-    from ranqueado
-    where publish_status = 'Archived' and rn = 1
-),
-
 -- Mantem todas as versoes publicadas (vigente + anteriores) + rascunho futuro
 -- (versao maior que a publicada, ou rascunho de artigo nunca publicado).
 -- Arquivado so quando nao ha publicado.
@@ -274,8 +262,6 @@ selecionadas as (
         (r.publish_status = 'Draft'  and r.rn = 1)   as rascunho
     from ranqueado r
     left join publicada p   on p.knowledge_article_id = r.knowledge_article_id
-    left join rascunho d    on d.knowledge_article_id = r.knowledge_article_id
-    left join arquivada ar  on ar.knowledge_article_id = r.knowledge_article_id
     where (r.publish_status = 'Online')
        or (r.publish_status = 'Draft' and r.rn = 1
            and (p.version_number is null or r.version_number > p.version_number))

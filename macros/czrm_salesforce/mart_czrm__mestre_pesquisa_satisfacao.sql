@@ -1,7 +1,9 @@
 {% macro mart_czrm__mestre_pesquisa_satisfacao(ref_prefix) %}
 
-{# Pesquisa de satisfacao acompanhada. Default: CSAT 1746 (atendimento 1746). #}
-{% set pesquisa = var('czrm_csat_pesquisa', 'CSAT 1746') %}
+{# Pesquisas acompanhadas (nome em CSAT__c.Nome_da_pesquisa__c). Default: CSAT 1746.
+   czrm_csat_pesquisa aceita um nome ou uma lista de nomes. #}
+{% set pesquisas = var('czrm_csat_pesquisa', ['CSAT 1746']) %}
+{% if pesquisas is string %}{% set pesquisas = [pesquisas] %}{% endif %}
 
 with
 
@@ -33,10 +35,12 @@ pesquisas as (
         os_avaliada_id,
         sessao_mensagem_avaliada_id,
         responsavel_pelo_atendimento_id,
+        service_unit_id,
+        attending_unit_id,
         closing_event
     from {{ ref(ref_prefix ~ 'csat') }}
     where not coalesce(is_deleted, false)
-        and nome_pesquisa = '{{ pesquisa }}'
+        and nome_pesquisa in ({% for nome in pesquisas %}'{{ nome | replace("'", "\\'") }}'{% if not loop.last %}, {% endif %}{% endfor %})
 ),
 
 os as (
@@ -44,7 +48,8 @@ os as (
         id,
         work_order_number,
         status,
-        service
+        service,
+        assigned_uo
     from {{ ref(ref_prefix ~ 'work_order') }}
     where not coalesce(is_deleted, false)
 ),
@@ -102,9 +107,12 @@ select
 
     p.responsavel_pelo_atendimento_id       as responsavel_id,
     u.name                                  as responsavel,
-    uo_resp.shortname                       as uo_responsavel_sigla,
-    uo_resp.name                            as uo_responsavel_nome,
-    uo_resp.main_organizational_unit        as orgao_responsavel,
+    uo_servico.shortname                    as uo_servico_sigla,
+    uo_servico.name                         as uo_servico_nome,
+    uo_servico.main_organizational_unit     as orgao_servico,
+    uo_atendimento.shortname                as uo_atendimento_sigla,
+    uo_atendimento.name                     as uo_atendimento_nome,
+    uo_atendimento.main_organizational_unit as orgao_atendimento,
 
     a.pergunta,
     a.tipo_resposta,
@@ -118,11 +126,14 @@ select
     a.created_date                          as respondido_em
 
 from respostas a
-join pesquisas p          on a.pesquisa_satisfacao_id = p.id
-left join protocolo c     on c.id = p.caso_avaliado_id
-left join os              on os.id = p.os_avaliada_id
-left join servico s       on s.id = os.service
-left join uo uo_resp      on uo_resp.id = s.responsible_org_unit
-left join usuario u       on u.id = p.responsavel_pelo_atendimento_id
+join pesquisas p            on a.pesquisa_satisfacao_id = p.id
+left join protocolo c       on c.id = p.caso_avaliado_id
+left join os                on os.id = p.os_avaliada_id
+left join servico s         on s.id = os.service
+-- UO gravada na pesquisa (snapshot). Nas pesquisas sem o campo, cai no catalogo (servico)
+-- e na OS. Atencao: work_order.assigned_uo e a UO ATUAL da OS, nao a da epoca da resposta.
+left join uo uo_servico     on uo_servico.id = coalesce(p.service_unit_id, s.responsible_org_unit)
+left join uo uo_atendimento on uo_atendimento.id = coalesce(p.attending_unit_id, os.assigned_uo)
+left join usuario u         on u.id = p.responsavel_pelo_atendimento_id
 
 {% endmacro %}
