@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg__dimensao_data
+    description: "Tabela de datas que compreendem todo o período de análise de provimentos e versionamento de setores da IplanRio."
+
+    columns:
+      - name: id_data
+        description: Código da data no formato AAAAMM.
+        data_type: string
+        quote: true
+      - name: ano
+        description: Ano de referência.
+        data_type: int64
+      - name: mes
+        description: Mês de referência.
+        data_type: string
+        quote: true
+      - name: nome_mes
+        description: Nome do mês de referência.
+        data_type: string
+        quote: true

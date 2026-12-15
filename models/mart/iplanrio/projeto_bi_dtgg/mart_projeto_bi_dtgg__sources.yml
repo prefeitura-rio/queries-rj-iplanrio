@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: planilhas_iplanrio__censo
+    database: rj-iplanrio
+    schema: rj_iplanrio__censo
+    tables:
+      - name: deficiencia
+      - name: genero
+      - name: cor_raca_etnia
