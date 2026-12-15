@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: raw_recursos_humanos_ergon__funcoes_ev
+    description: "**Descrição**: Funções existentes na administração direta ou indireta da PCRJ.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: SMA\n"
+    columns:
+      - name: id_funcao
+        description: Código dado pela prefeitura do Rio de Janeiro à função.
+        data_type: string
+        quote: true
+        data_tests:
+          - not_null:
+              name: raw_recursos_humanos_ergon__funcoes_ev__id_funcao__not_null
+              config:
+                severity: error
+      - name: nome
+        description: Nome da função.
+        data_type: string
+        quote: true
+      - name: tipo_controle_vaga
+        description: Tipo de controle de vaga da função.
+        data_type: string
+        quote: true
+      - name: id_publicacao
+        description: Ponteiro para a publicação associada à função.
+        data_type: string
+        quote: true
+      - name: data_inicio_controle_vaga
+        description: Data de início do controle de vagas da função.
+        data_type: date
+      - name: id_registro
+        description: Identificador do registro na tabela de origem.
+        data_type: string
+        quote: true
+      - name: updated_at
+        description: Data e hora da última atualização do registro.
+        data_type: timestamp
