@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg__dimensao_funcao_designada
+    description: "Tabela que contém as funções ou cargos de confiança exercidos pelos funcionários da IplanRio no Ergon, de acordo com as designações em cargos comissionados."
+
+    columns:
+      - name: id_funcao
+        description: Código da função designada.
+        data_type: string
+        quote: true
+      - name: nome_funcao
+        description: Nome da função designada.
+        data_type: string
+        quote: true
+      - name: possui_funcao
+        description: Indica se a linha corresponde a uma função disponível (SIM) ou à opção "NÃO POSSUI" (NÃO).
+        data_type: string
+        quote: true
