@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg__dimensao_funcionario
+    description: "Tabela dimensão que contém as informações dos funcionários da IplanRio no Ergon, e as hierarquias para análise."
+
+    columns:
+      - name: id_matricula_vinculo_funcionario
+        description: Código da matrícula do funcionário de acordo com o vínculo referenciado no provimento no cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: id_funcionario
+        description: Código do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: id_vinculo
+        description: Código do vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: data_exercicio
+        description: Data de início do vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: data_vacancia
+        description: Data de término do vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: regime_juridico
+        description: Nome do regime jurídico do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: tipo_vinculo
+        description: Nome do tipo de vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: nome_funcionario
+        description: Nome do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: id_sexo
+        description: Código dado para interpretação dos sexos dentro deste dataset com base na coluna sexo do cadastro de funcionários.
+        data_type: string
+        quote: true
+      - name: nome_sexo
+        description: Nome do Sexo.
+        data_type: string
+        quote: true
+      - name: id_escolaridade
+        description: Código dado para interpretação das escolaridades dentro deste dataset com base na coluna escolaridade do cadastro de funcionários.
+        data_type: string
+        quote: true
+      - name: nome_escolaridade
+        description: Nome da Escolaridade.
+        data_type: string
+        quote: true
+      - name: nivel_escolaridade
+        description: Nível da Escolaridade.
+        data_type: string
+        quote: true
+      - name: data_nascimento
+        description: Data de nascimento do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+        quote: true
+      - name: identidade_genero
+        description: Identidade de gênero informada pelo funcionário no censo.
+        data_type: string
+        quote: true
+      - name: raca_cor_etnia
+        description: Raça, cor ou etnia informada pelo funcionário no censo.
+        data_type: string
+        quote: true
+      - name: possui_deficiencia
+        description: Indica se o funcionário possui deficiência, conforme informado no censo.
+        data_type: string
+        quote: true
+      - name: tipo_deficiencia
+        description: Tipo de deficiência informado pelo funcionário no censo.
+        data_type: string
+        quote: true
+      - name: nome_deficiencia
+        description: Nome da deficiência informada pelo funcionário no censo.
+        data_type: string
+        quote: true
