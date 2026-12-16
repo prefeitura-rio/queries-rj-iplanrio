@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg__dimensao_cargo
+    description: "Tabela que contém os cargos exercidos pelos funcionários da IplanRio no Ergon, de acordo com seus provimentos."
+
+    columns:
+      - name: id_cargo
+        description: Código dado pela prefeitura do Rio de Janeiro ao tipo de cargo.
+        data_type: string
+        quote: true
+      - name: nome_cargo
+        description: Nome do tipo de cargo. Ex. Analista de Sistemas.
+        data_type: string
+        quote: true
+      - name: subcategoria
+        description: Subcategoria do cargo. Ex. Técnico, Superior, Especial, 2º Grau
+        data_type: string
+        quote: true
+      - name: categoria
+        description: Categoria do cargo. Ex. 18 QPP, Especial
+        data_type: string
+        quote: true
