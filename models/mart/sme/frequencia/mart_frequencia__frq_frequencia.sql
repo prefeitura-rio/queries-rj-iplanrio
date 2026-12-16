@@ -1,5 +1,10 @@
         {{ config(
-            alias='frq_frequencia'
+            alias='frq_frequencia',
+            partition_by={
+                "field": "data_aula",
+                "data_type": "date",
+                "granularity": "day"
+            },
         ) }}
 
         with Turmas as (
@@ -110,7 +115,7 @@
                 SAFE_CAST(frequencia_tempo AS STRING) AS frequencia_tempo,
                 -- SAFE_CAST(trn_descricao AS STRING) AS descricao_turno,
                 -- SAFE_CAST(etapa AS STRING) AS etapa, "Etapa de ensino está null ou seja não estamos usando"
-                SAFE_CAST(dataAula AS DATETIME) AS data_aula,
+                SAFE_CAST(dataAula AS DATE) AS data_aula,
                 SAFE_CAST(cal_ano AS INT64) AS ano_calendario,
                 SAFE_CAST(id_turno AS STRING) AS id_turno,
                 SAFE_CAST(id_curso AS STRING) AS id_curso,
