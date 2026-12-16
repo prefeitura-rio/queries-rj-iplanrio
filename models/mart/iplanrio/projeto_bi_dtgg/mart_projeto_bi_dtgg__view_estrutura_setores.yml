@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg__view_estrutura_setores
+    description: "View com a estrutura hierárquica dos setores da IplanRio ao longo do tempo."
+
+    columns:
+      - name: ordem_exibicao
+        description: Chave hierárquica usada para ordenar e exibir os setores.
+        data_type: string
+        quote: true
+      - name: id_setor_hash
+        description: Identificador hash do setor, calculado com base no caminho hierárquico e nos dados do setor.
+        data_type: string
+        quote: true
+      - name: caminho_id_setor
+        description: Caminho hierárquico percorrido até o setor, considerando o código do setor. Ex. "1153->15433->53219".
+        data_type: string
+        quote: true
+      - name: caminho_sigla
+        description: Caminho hierárquico percorrido até o setor, considerando a sigla do setor. Ex. "IPLANRIO/PRE/VPIA".
+        data_type: string
+        quote: true
+      - name: id_setor
+        description: Código do setor, dado pelo SICI.
+        data_type: string
+        quote: true
+      - name: id_secretaria
+        description: Código da secretaria onde está o setor, dado pelo SICI.
+        data_type: string
+        quote: true
+      - name: id_empresa
+        description: Código da empresa onde está localizado o setor, dado pelo SICI.
+        data_type: string
+        quote: true
+      - name: id_setor_pai
+        description: Código do setor superior na hierarquia. Indica a subordinação direta, dado pelo SICI.
+        data_type: string
+        quote: true
+      - name: id_setor_hash_pai
+        description: Hash do setor superior na hierarquia.
+        data_type: string
+        quote: true
+      - name: sigla_cadastro
+        description: Sigla do setor, segundo o cadastro no Ergon. Ex. IPLANRIO/PRE/VPIA.
+        data_type: string
+        quote: true
+      - name: sigla_individual
+        description: Sigla individual do setor, sem o caminho hierárquico. Ex. VPIA.
+        data_type: string
+        quote: true
+      - name: nome_completo
+        description: Nome completo setor.
+        data_type: string
+        quote: true
+      - name: data_inicio
+        description: Data de início de vigência do registro do setor.
+        data_type: date
+      - name: data_fim
+        description: Data de término de vigência do registro do setor.
+        data_type: date
+      - name: id_nivel
+        description: Nível hierárquico do setor.
+        data_type: int64
+      - name: extinto
+        description: Indicador se o setor foi extinto (N ou S).
+        data_type: string
+        quote: true

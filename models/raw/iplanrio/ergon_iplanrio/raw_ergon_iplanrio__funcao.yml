@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: raw_ergon_iplanrio__funcao
+    description: "**Descrição**: Tabela que contém as funções de confiança para as quais os funcionários são designados.\n"
+    columns:
+      - name: id_funcao
+        description: Código da função de confiança.
+        data_type: string
+        quote: true
+      - name: nome_funcao
+        description: Nome da função de confiança.
+        data_type: string
+        quote: true
