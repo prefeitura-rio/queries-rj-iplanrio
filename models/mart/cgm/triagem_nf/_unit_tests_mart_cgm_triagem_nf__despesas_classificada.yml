@@ -109,3 +109,26 @@ unit_tests:
         - {id_documento: 12, apontamento_resultado: Descartado, apontamento_duplicidade_indicador: false, apontamento_duplicidade_ids: null,   declaracoes_contendo_nf_ids: null,   apontamento_valor_pago_excedente_indicador: false, apontamento_emissao_anterior_abertura_indicador: false}
         - {id_documento: 13, apontamento_resultado: Grave,      apontamento_duplicidade_indicador: false, apontamento_duplicidade_ids: null,   declaracoes_contendo_nf_ids: null,   apontamento_valor_pago_excedente_indicador: true,  apontamento_emissao_anterior_abertura_indicador: false}
         - {id_documento: 14, apontamento_resultado: Descartado, apontamento_duplicidade_indicador: false, apontamento_duplicidade_ids: null,   declaracoes_contendo_nf_ids: '14, 15', apontamento_valor_pago_excedente_indicador: false, apontamento_emissao_anterior_abertura_indicador: false}
+
+  - name: ut_despesas_classificada_tipo_documento
+    description: |
+      Valida a propagação de `tipo_documento_nome` de `osinfo_despesas` para
+      `declaracao_tipo_documento` em `despesas_classificada`.
+    model: mart_cgm_triagem_nf__despesas_classificada
+    given:
+      - input: ref('core_cgm_triagem_nf__osinfo_despesas')
+        rows:
+          - {id_documento: 15, nome_arquivo: a.pdf, tipo_documento_nome: 'Nota Fiscal'}
+      - input: ref('core_cgm_triagem_nf__extracao_pagina')
+        rows:
+          - {nome_arquivo: a.pdf}
+      - input: ref('core_cgm_triagem_nf__extracao_ia_match')
+        rows:
+          - {id_documento: 15, resultado_extracao_ia: 'NF Encontrada'}
+      - input: ref('core_cgm_triagem_nf__nf_cancelamento')
+        rows: []
+      - input: ref('core_cgm_triagem_nf__bcadastro_cnpj')
+        rows: []
+    expect:
+      rows:
+        - {id_documento: 15, declaracao_tipo_documento: 'Nota Fiscal'}
