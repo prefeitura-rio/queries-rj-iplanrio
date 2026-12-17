@@ -1,12 +1,12 @@
 version: 2
 
 models:
-  - name: mart_projeto_bi_dtgg_dimensao__setor
+  - name: mart_projeto_bi_dtgg__dimensao_setor
     description: "Tabela que contém a dimensão de setores, com relacionamento hierárquico, de modo que é possível estabelecer relação de subordinação e o caminho até chegar num setor específico."
 
     columns:
-      - name: ordem
-        description: Chave de ordenação hierárquica dos setores.
+      - name: ordem_exibicao
+        description: Chave de ordenação hierárquica para exibição dos setores.
         data_type: string
         quote: true
       - name: id_setor_hash
@@ -33,17 +33,10 @@ models:
         description: Código do setor superior na hierarquia. Indica a subordinação direta, dado pelo SICI.
         data_type: string
         quote: true
-      - name: id_empresa
-        description: Código da empresa onde está localizada o setor, dado pelo Ergon.
-        data_type: string
-        quote: true
-      - name: id_secretaria
-        description: Código da secretaria onde está o setor, dado pelo Ergon.
-        data_type: string
-        quote: true
       - name: sigla_cadastro
         description: Sigla do setor, segundo o cadastro no Ergon. Ex. IPLANRIO/PRE/VPIA.
         data_type: string
+        quote: true
       - name: sigla_individual
         description: Sigla individual do setor, sem o caminho hierárquico. Ex. VPIA.
         data_type: string
@@ -56,22 +49,22 @@ models:
         description: Nível hierárquico do setor.
         data_type: int64
       - name: sigla_nivel_1
-        quote: true
         description: Sigla do setor no nível 1 da hierarquia.
         data_type: string
-      - name: sigla_nivel_2
         quote: true
+      - name: sigla_nivel_2
         description: Sigla do setor no nível 2 da hierarquia.
         data_type: string
-      - name: sigla_nivel_3
         quote: true
+      - name: sigla_nivel_3
         description: Sigla do setor no nível 3 da hierarquia.
         data_type: string
-      - name: sigla_nivel_4
         quote: true
+      - name: sigla_nivel_4
         description: Sigla do setor no nível 4 da hierarquia.
         data_type: string
-      - name: sigla_nivel_5
         quote: true
+      - name: sigla_nivel_5
         description: Sigla do setor no nível 5 da hierarquia.
         data_type: string
+        quote: true
