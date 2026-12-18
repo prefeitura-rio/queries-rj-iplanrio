@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='documento_pessoa',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -38,6 +35,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -113,7 +111,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -121,7 +120,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -129,20 +129,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -265,6 +269,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -273,7 +278,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -299,6 +303,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -374,7 +379,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -382,7 +388,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -390,20 +397,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -526,6 +537,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -534,7 +546,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -560,6 +571,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -635,7 +647,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -643,7 +656,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -651,20 +665,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -787,6 +805,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -795,7 +814,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -821,6 +839,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -896,7 +915,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -904,7 +924,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -912,20 +933,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -1048,6 +1073,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1056,7 +1082,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1082,6 +1107,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -1157,7 +1183,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -1165,7 +1192,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -1173,20 +1201,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -1309,6 +1341,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1317,7 +1350,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1343,6 +1375,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -1418,7 +1451,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -1426,7 +1460,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -1434,20 +1469,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -1570,6 +1609,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1578,7 +1618,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1604,6 +1643,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -1679,7 +1719,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -1687,7 +1728,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -1695,20 +1737,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -1831,6 +1877,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1839,7 +1886,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1865,6 +1911,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -1940,7 +1987,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -1948,7 +1996,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -1956,20 +2005,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -2092,6 +2145,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2100,7 +2154,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2126,6 +2179,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -2201,7 +2255,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -2209,7 +2264,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -2217,20 +2273,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -2353,6 +2413,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2361,7 +2422,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2387,6 +2447,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -2462,7 +2523,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -2470,7 +2532,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -2478,20 +2541,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -2614,6 +2681,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2622,7 +2690,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2648,6 +2715,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -2723,7 +2791,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -2731,7 +2800,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -2739,20 +2809,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -2875,6 +2949,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2883,7 +2958,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2909,6 +2983,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -2984,7 +3059,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -2992,7 +3068,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -3000,20 +3077,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -3136,6 +3217,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3144,7 +3226,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3170,6 +3251,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -3245,7 +3327,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -3253,7 +3336,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -3261,20 +3345,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -3397,6 +3485,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3405,7 +3494,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3431,6 +3519,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -3506,7 +3595,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -3514,7 +3604,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -3522,20 +3613,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -3658,6 +3753,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3666,7 +3762,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3692,6 +3787,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -3767,7 +3863,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -3775,7 +3872,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -3783,20 +3881,24 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     NULL AS id_biometria_cin, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cin
     NULL AS biometria_cin, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_cnh
     NULL AS id_biometria_cnh, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_cnh
     NULL AS biometria_cnh, --Essa coluna não esta na versao posterior
 
     --column: in_biometria_tse
     NULL AS id_biometria_tse, --Essa coluna não esta na versao posterior
+
     --column: in_biometria_tse
     NULL AS biometria_tse, --Essa coluna não esta na versao posterior
 
@@ -3919,6 +4021,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3926,7 +4029,6 @@ WHERE versao_layout_particao = '0628'
     AND SUBSTRING(text,38,2) = '05'
 
 UNION ALL
-
 
 SELECT
 
@@ -3953,6 +4055,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_certidao_civil,
+
     --column: cod_certidao_civil_pessoa
     CAST(
         CASE
@@ -4019,7 +4122,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,344,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,344,8))
-        END    ) AS data_integracao_biometria_cin,
+        END
+    ) AS data_integracao_biometria_cin,
 
     --column: dt_intgo_biometria_cnh
     SAFE.PARSE_DATE(
@@ -4027,7 +4131,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,353,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,353,8))
-        END    ) AS data_integracao_biometria_cnh,
+        END
+    ) AS data_integracao_biometria_cnh,
 
     --column: dt_intgo_biometria_tse
     SAFE.PARSE_DATE(
@@ -4035,7 +4140,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,362,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,362,8))
-        END    ) AS data_integracao_biometria_tse,
+        END
+    ) AS data_integracao_biometria_tse,
 
     --column: dta_emissao_cart_trab_pessoa
     SAFE.PARSE_DATE(
@@ -4043,7 +4149,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,260,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,260,8))
-        END    ) AS data_emissao_carteira_trabalho,
+        END
+    ) AS data_emissao_carteira_trabalho,
 
     --column: dta_emissao_certid_pessoa
     SAFE.PARSE_DATE(
@@ -4051,7 +4158,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,131,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,131,8))
-        END    ) AS data_emissao_certidao,
+        END
+    ) AS data_emissao_certidao,
 
     --column: dta_emissao_ident_pessoa
     SAFE.PARSE_DATE(
@@ -4059,7 +4167,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,230,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,230,8))
-        END    ) AS data_emissao_rg,
+        END
+    ) AS data_emissao_rg,
 
     --column: in_biometria_cin
     CAST(
@@ -4068,6 +4177,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,343,1))
         END AS STRING
     ) AS id_biometria_cin,
+
     --column: in_biometria_cin
     CAST(
         CASE
@@ -4085,6 +4195,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,352,1))
         END AS STRING
     ) AS id_biometria_cnh,
+
     --column: in_biometria_cnh
     CAST(
         CASE
@@ -4102,6 +4213,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,361,1))
         END AS STRING
     ) AS id_biometria_tse,
+
     --column: in_biometria_tse
     CAST(
         CASE
@@ -4231,9 +4343,9 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,2))
         END AS STRING
     ) AS sigla_uf_rg,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '05'
-

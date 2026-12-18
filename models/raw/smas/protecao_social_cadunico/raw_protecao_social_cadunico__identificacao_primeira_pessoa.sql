@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='identificacao_primeira_pessoa',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -46,6 +43,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -65,6 +63,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -103,6 +102,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -145,6 +145,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -171,6 +172,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -191,6 +193,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -207,7 +210,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -215,7 +219,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -223,7 +228,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -233,6 +239,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -252,6 +259,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -278,6 +286,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -295,6 +304,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -315,6 +325,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -395,11 +406,13 @@ SELECT
 
     --column: nu_origem_cadastro_pessoa
     NULL AS id_origem_cadastro_pessoa, --Essa coluna não esta na versao posterior
+
     --column: nu_origem_cadastro_pessoa
     NULL AS origem_cadastro_pessoa, --Essa coluna não esta na versao posterior
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -442,6 +455,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -450,7 +464,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -484,6 +497,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -503,6 +517,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -541,6 +556,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -583,6 +599,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -609,6 +626,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -629,6 +647,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -645,7 +664,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -653,7 +673,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -661,7 +682,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -671,6 +693,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -690,6 +713,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -716,6 +740,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -733,6 +758,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -753,6 +779,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -838,6 +865,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -850,6 +878,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -892,6 +921,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -900,7 +930,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -934,6 +963,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -953,6 +983,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -991,6 +1022,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -1033,6 +1065,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -1059,6 +1092,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -1079,6 +1113,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -1095,7 +1130,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -1103,7 +1139,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -1111,7 +1148,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -1121,6 +1159,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -1140,6 +1179,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -1166,6 +1206,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -1183,6 +1224,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -1203,6 +1245,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -1288,6 +1331,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -1300,6 +1344,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -1342,6 +1387,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1350,7 +1396,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -1384,6 +1429,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -1403,6 +1449,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -1441,6 +1488,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -1483,6 +1531,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -1509,6 +1558,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -1529,6 +1579,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -1545,7 +1596,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -1553,7 +1605,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -1561,7 +1614,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -1571,6 +1625,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -1590,6 +1645,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -1616,6 +1672,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -1633,6 +1690,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -1653,6 +1711,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -1738,6 +1797,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -1750,6 +1810,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -1792,6 +1853,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1800,7 +1862,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -1834,6 +1895,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -1853,6 +1915,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -1891,6 +1954,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -1933,6 +1997,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -1959,6 +2024,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -1979,6 +2045,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -1995,7 +2062,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -2003,7 +2071,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -2011,7 +2080,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -2021,6 +2091,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -2040,6 +2111,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -2066,6 +2138,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -2083,6 +2156,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -2103,6 +2177,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -2188,6 +2263,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -2200,6 +2276,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -2242,6 +2319,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2250,7 +2328,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -2284,6 +2361,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -2303,6 +2381,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -2341,6 +2420,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -2383,6 +2463,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -2409,6 +2490,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -2429,6 +2511,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -2445,7 +2528,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -2453,7 +2537,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -2461,7 +2546,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -2471,6 +2557,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -2490,6 +2577,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -2516,6 +2604,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -2533,6 +2622,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -2553,6 +2643,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -2638,6 +2729,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -2650,6 +2742,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -2692,6 +2785,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2700,7 +2794,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -2734,6 +2827,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -2753,6 +2847,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -2791,6 +2886,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -2833,6 +2929,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -2859,6 +2956,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -2879,6 +2977,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -2895,7 +2994,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -2903,7 +3003,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -2911,7 +3012,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -2921,6 +3023,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -2940,6 +3043,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -2966,6 +3070,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -2983,6 +3088,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -3003,6 +3109,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -3088,6 +3195,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -3100,6 +3208,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -3142,6 +3251,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3150,7 +3260,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -3184,6 +3293,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -3203,6 +3313,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -3241,6 +3352,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -3283,6 +3395,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -3309,6 +3422,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -3329,6 +3443,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -3345,7 +3460,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -3353,7 +3469,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -3361,7 +3478,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -3371,6 +3489,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -3390,6 +3509,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -3416,6 +3536,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -3433,6 +3554,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -3453,6 +3575,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -3538,6 +3661,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -3550,6 +3674,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -3592,6 +3717,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3600,7 +3726,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -3634,6 +3759,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -3653,6 +3779,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -3691,6 +3818,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -3733,6 +3861,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -3759,6 +3888,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -3779,6 +3909,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -3795,7 +3926,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -3803,7 +3935,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -3811,7 +3944,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     NULL AS filiacao_1_nom_completo_mae_pessoa, --Essa coluna não esta na versao posterior
@@ -3821,6 +3955,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -3840,6 +3975,7 @@ SELECT
 
     --column: ind_identidade_genero
     NULL AS id_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: ind_identidade_genero
     NULL AS identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -3866,6 +4002,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -3883,6 +4020,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -3903,6 +4041,7 @@ SELECT
 
     --column: ind_transgenero
     NULL AS id_transgenero, --Essa coluna não esta na versao posterior
+
     --column: ind_transgenero
     NULL AS transgenero, --Essa coluna não esta na versao posterior
 
@@ -3988,6 +4127,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -4000,6 +4140,7 @@ SELECT
 
     --column: nu_tipo_identidade_genero
     NULL AS id_tipo_identidade_genero, --Essa coluna não esta na versao posterior
+
     --column: nu_tipo_identidade_genero
     NULL AS tipo_identidade_genero, --Essa coluna não esta na versao posterior
 
@@ -4042,6 +4183,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4050,7 +4192,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -4084,6 +4225,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -4103,6 +4245,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -4141,6 +4284,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -4183,6 +4327,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -4209,6 +4354,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -4229,6 +4375,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -4245,7 +4392,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -4253,7 +4401,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -4261,7 +4410,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     CAST(
@@ -4281,6 +4431,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -4315,6 +4466,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,548,1))
         END AS STRING
     ) AS id_identidade_genero,
+
     --column: ind_identidade_genero
     CAST(
         CASE
@@ -4338,6 +4490,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -4355,6 +4508,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -4380,6 +4534,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,549,1))
         END AS STRING
     ) AS id_transgenero,
+
     --column: ind_transgenero
     CAST(
         CASE
@@ -4463,6 +4618,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -4480,6 +4636,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,550,3))
         END AS STRING
     ) AS id_tipo_identidade_genero,
+
     --column: nu_tipo_identidade_genero
     CAST(
         CASE
@@ -4530,6 +4687,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4538,7 +4696,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -4572,6 +4729,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -4591,6 +4749,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -4629,6 +4788,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -4671,6 +4831,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -4697,6 +4858,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -4717,6 +4879,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -4733,7 +4896,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -4741,7 +4905,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -4749,7 +4914,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     CAST(
@@ -4769,6 +4935,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -4803,6 +4970,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,548,1))
         END AS STRING
     ) AS id_identidade_genero,
+
     --column: ind_identidade_genero
     CAST(
         CASE
@@ -4826,6 +4994,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -4843,6 +5012,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -4868,6 +5038,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,549,1))
         END AS STRING
     ) AS id_transgenero,
+
     --column: ind_transgenero
     CAST(
         CASE
@@ -4951,6 +5122,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -4968,6 +5140,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,550,3))
         END AS STRING
     ) AS id_tipo_identidade_genero,
+
     --column: nu_tipo_identidade_genero
     CAST(
         CASE
@@ -5018,6 +5191,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5026,7 +5200,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -5060,6 +5233,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -5079,6 +5253,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -5117,6 +5292,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -5159,6 +5335,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -5185,6 +5362,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -5205,6 +5383,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -5221,7 +5400,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -5229,7 +5409,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -5237,7 +5418,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     CAST(
@@ -5257,6 +5439,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -5291,6 +5474,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,548,1))
         END AS STRING
     ) AS id_identidade_genero,
+
     --column: ind_identidade_genero
     CAST(
         CASE
@@ -5314,6 +5498,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -5331,6 +5516,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -5356,6 +5542,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,549,1))
         END AS STRING
     ) AS id_transgenero,
+
     --column: ind_transgenero
     CAST(
         CASE
@@ -5439,6 +5626,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -5456,6 +5644,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,550,3))
         END AS STRING
     ) AS id_tipo_identidade_genero,
+
     --column: nu_tipo_identidade_genero
     CAST(
         CASE
@@ -5506,6 +5695,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5514,7 +5704,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -5548,6 +5737,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -5567,6 +5757,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -5605,6 +5796,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -5647,6 +5839,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -5673,6 +5866,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -5693,6 +5887,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -5709,7 +5904,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -5717,7 +5913,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -5725,7 +5922,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     CAST(
@@ -5745,6 +5943,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -5779,6 +5978,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,548,1))
         END AS STRING
     ) AS id_identidade_genero,
+
     --column: ind_identidade_genero
     CAST(
         CASE
@@ -5802,6 +6002,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -5819,6 +6020,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -5844,6 +6046,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,549,1))
         END AS STRING
     ) AS id_transgenero,
+
     --column: ind_transgenero
     CAST(
         CASE
@@ -5927,6 +6130,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -5944,6 +6148,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,550,3))
         END AS STRING
     ) AS id_tipo_identidade_genero,
+
     --column: nu_tipo_identidade_genero
     CAST(
         CASE
@@ -5994,6 +6199,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6002,7 +6208,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -6036,6 +6241,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -6055,6 +6261,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -6093,6 +6300,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -6135,6 +6343,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -6161,6 +6370,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -6181,6 +6391,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -6197,7 +6408,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -6205,7 +6417,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -6213,7 +6426,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     CAST(
@@ -6233,6 +6447,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -6267,6 +6482,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,548,1))
         END AS STRING
     ) AS id_identidade_genero,
+
     --column: ind_identidade_genero
     CAST(
         CASE
@@ -6290,6 +6506,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -6307,6 +6524,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -6332,6 +6550,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,549,1))
         END AS STRING
     ) AS id_transgenero,
+
     --column: ind_transgenero
     CAST(
         CASE
@@ -6415,6 +6634,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -6432,6 +6652,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,550,3))
         END AS STRING
     ) AS id_tipo_identidade_genero,
+
     --column: nu_tipo_identidade_genero
     CAST(
         CASE
@@ -6482,6 +6703,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6490,7 +6712,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_nat_pes_atual
@@ -6524,6 +6745,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -6543,6 +6765,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -6581,6 +6804,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -6623,6 +6847,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -6649,6 +6874,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -6669,6 +6895,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -6685,7 +6912,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -6693,7 +6921,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -6701,7 +6930,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     CAST(
@@ -6721,6 +6951,7 @@ SELECT
 
     --column: ind_cadastro_valido_pessoa
     NULL AS id_cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
+
     --column: ind_cadastro_valido_pessoa
     NULL AS cadastro_valido_pessoa, --Essa coluna não esta na versao posterior
 
@@ -6755,6 +6986,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,548,1))
         END AS STRING
     ) AS id_identidade_genero,
+
     --column: ind_identidade_genero
     CAST(
         CASE
@@ -6778,6 +7010,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -6795,6 +7028,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -6820,6 +7054,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,549,1))
         END AS STRING
     ) AS id_transgenero,
+
     --column: ind_transgenero
     CAST(
         CASE
@@ -6903,6 +7138,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -6920,6 +7156,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,550,3))
         END AS STRING
     ) AS id_tipo_identidade_genero,
+
     --column: nu_tipo_identidade_genero
     CAST(
         CASE
@@ -6970,6 +7207,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6977,7 +7215,6 @@ WHERE versao_layout_particao = '0628'
     AND SUBSTRING(text,38,2) = '04'
 
 UNION ALL
-
 
 SELECT
 
@@ -7012,6 +7249,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,419,1))
         END AS STRING
     ) AS id_certidao_registrada_cartorio,
+
     --column: cod_certidao_registrada_pessoa
     CAST(
         CASE
@@ -7031,6 +7269,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastral,
+
     --column: cod_est_cadastral_memb
     CAST(
         CASE
@@ -7069,6 +7308,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,329,1))
         END AS STRING
     ) AS id_local_nascimento,
+
     --column: cod_local_nascimento_pessoa
     CAST(
         CASE
@@ -7111,6 +7351,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,184,2))
         END AS STRING
     ) AS id_parentesco_responsavel_familia,
+
     --column: cod_parentesco_rf_pessoa
     CAST(
         CASE
@@ -7137,6 +7378,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,186,1))
         END AS STRING
     ) AS id_raca_cor,
+
     --column: cod_raca_cor_pessoa
     CAST(
         CASE
@@ -7157,6 +7399,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_sexo,
+
     --column: cod_sexo_pessoa
     CAST(
         CASE
@@ -7173,7 +7416,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_ultima_atualizacao,
+        END
+    ) AS data_ultima_atualizacao,
 
     --column: dta_cadastramento_memb
     SAFE.PARSE_DATE(
@@ -7181,7 +7425,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_cadastro,
+        END
+    ) AS data_cadastro,
 
     --column: dta_nasc_pessoa
     SAFE.PARSE_DATE(
@@ -7189,7 +7434,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_nascimento,
+        END
+    ) AS data_nascimento,
 
     --column: filiacao_1_nom_completo_mae_pessoa
     CAST(
@@ -7214,6 +7460,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,553,1))
         END AS STRING
     ) AS id_cadastro_valido_pessoa,
+
     --column: ind_cadastro_valido_pessoa
     CAST(
         CASE
@@ -7256,6 +7503,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,548,1))
         END AS STRING
     ) AS id_identidade_genero,
+
     --column: ind_identidade_genero
     CAST(
         CASE
@@ -7279,6 +7527,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,418,1))
         END AS STRING
     ) AS id_sabe_pais_nascimento,
+
     --column: ind_pais_origem_pessoa
     CAST(
         CASE
@@ -7296,6 +7545,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_pessoa
     CAST(
         CASE
@@ -7321,6 +7571,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,549,1))
         END AS STRING
     ) AS id_transgenero,
+
     --column: ind_transgenero
     CAST(
         CASE
@@ -7404,6 +7655,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,546,2))
         END AS STRING
     ) AS id_origem_cadastro_pessoa,
+
     --column: nu_origem_cadastro_pessoa
     CAST(
         CASE
@@ -7421,6 +7673,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,550,3))
         END AS STRING
     ) AS id_tipo_identidade_genero,
+
     --column: nu_tipo_identidade_genero
     CAST(
         CASE
@@ -7471,9 +7724,9 @@ SELECT
             ELSE TRIM(SUBSTRING(text,330,2))
         END AS STRING
     ) AS sigla_uf_municipio_nascimento,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '04'
-

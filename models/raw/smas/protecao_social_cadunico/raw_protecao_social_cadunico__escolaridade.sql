@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='escolaridade',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -30,6 +27,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -55,6 +53,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -96,6 +95,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -125,6 +125,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -174,6 +175,7 @@ SELECT
 
     --column: cod_origem_dados_escolaridade
     NULL AS id_origem_dados_escolaridade, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_dados_escolaridade
     NULL AS origem_dados_escolaridade, --Essa coluna não esta na versao posterior
 
@@ -184,6 +186,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -252,6 +255,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -260,7 +264,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -278,6 +281,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -303,6 +307,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -344,6 +349,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -373,6 +379,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -422,6 +429,7 @@ SELECT
 
     --column: cod_origem_dados_escolaridade
     NULL AS id_origem_dados_escolaridade, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_dados_escolaridade
     NULL AS origem_dados_escolaridade, --Essa coluna não esta na versao posterior
 
@@ -432,6 +440,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -500,6 +509,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -508,7 +518,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -526,6 +535,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -551,6 +561,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -592,6 +603,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -621,6 +633,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -670,6 +683,7 @@ SELECT
 
     --column: cod_origem_dados_escolaridade
     NULL AS id_origem_dados_escolaridade, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_dados_escolaridade
     NULL AS origem_dados_escolaridade, --Essa coluna não esta na versao posterior
 
@@ -680,6 +694,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -748,6 +763,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -756,7 +772,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -774,6 +789,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -799,6 +815,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -840,6 +857,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -869,6 +887,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -918,6 +937,7 @@ SELECT
 
     --column: cod_origem_dados_escolaridade
     NULL AS id_origem_dados_escolaridade, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_dados_escolaridade
     NULL AS origem_dados_escolaridade, --Essa coluna não esta na versao posterior
 
@@ -928,6 +948,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -996,6 +1017,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1004,7 +1026,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1022,6 +1043,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -1047,6 +1069,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -1088,6 +1111,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -1117,6 +1141,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -1166,6 +1191,7 @@ SELECT
 
     --column: cod_origem_dados_escolaridade
     NULL AS id_origem_dados_escolaridade, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_dados_escolaridade
     NULL AS origem_dados_escolaridade, --Essa coluna não esta na versao posterior
 
@@ -1176,6 +1202,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -1244,6 +1271,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1252,7 +1280,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1270,6 +1297,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -1295,6 +1323,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -1336,6 +1365,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -1365,6 +1395,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -1414,6 +1445,7 @@ SELECT
 
     --column: cod_origem_dados_escolaridade
     NULL AS id_origem_dados_escolaridade, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_dados_escolaridade
     NULL AS origem_dados_escolaridade, --Essa coluna não esta na versao posterior
 
@@ -1424,6 +1456,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -1492,6 +1525,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1500,7 +1534,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1518,6 +1551,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -1543,6 +1577,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -1584,6 +1619,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -1613,6 +1649,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -1662,6 +1699,7 @@ SELECT
 
     --column: cod_origem_dados_escolaridade
     NULL AS id_origem_dados_escolaridade, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_dados_escolaridade
     NULL AS origem_dados_escolaridade, --Essa coluna não esta na versao posterior
 
@@ -1672,6 +1710,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -1740,6 +1779,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1748,7 +1788,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1766,6 +1805,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -1791,6 +1831,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -1832,6 +1873,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -1861,6 +1903,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -1915,6 +1958,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -1932,6 +1976,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -1948,7 +1993,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -2005,6 +2051,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2013,7 +2060,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2031,6 +2077,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -2056,6 +2103,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -2097,6 +2145,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -2126,6 +2175,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -2180,6 +2230,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -2197,6 +2248,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -2213,7 +2265,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -2270,6 +2323,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2278,7 +2332,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2296,6 +2349,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -2321,6 +2375,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -2362,6 +2417,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -2391,6 +2447,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -2445,6 +2502,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -2462,6 +2520,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -2478,7 +2537,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -2535,6 +2595,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2543,7 +2604,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2561,6 +2621,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -2586,6 +2647,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -2627,6 +2689,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -2656,6 +2719,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -2710,6 +2774,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -2727,6 +2792,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -2743,7 +2809,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -2800,6 +2867,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2808,7 +2876,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2826,6 +2893,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -2851,6 +2919,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -2892,6 +2961,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -2921,6 +2991,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -2975,6 +3046,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -2992,6 +3064,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -3008,7 +3081,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -3065,6 +3139,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3073,7 +3148,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3091,6 +3165,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -3116,6 +3191,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -3157,6 +3233,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -3186,6 +3263,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -3240,6 +3318,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -3257,6 +3336,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -3273,7 +3353,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -3330,6 +3411,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3338,7 +3420,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3356,6 +3437,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -3381,6 +3463,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -3422,6 +3505,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -3451,6 +3535,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -3505,6 +3590,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -3522,6 +3608,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -3538,7 +3625,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -3595,6 +3683,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3603,7 +3692,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3621,6 +3709,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -3646,6 +3735,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -3687,6 +3777,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -3716,6 +3807,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -3770,6 +3862,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -3787,6 +3880,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -3803,7 +3897,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -3860,6 +3955,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3868,7 +3964,6 @@ WHERE versao_layout_particao = '0628'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3886,6 +3981,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,168,2))
         END AS STRING
     ) AS id_ano_serie_frequenta,
+
     --column: cod_ano_serie_frequenta_memb
     CAST(
         CASE
@@ -3911,6 +4007,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,172,2))
         END AS STRING
     ) AS id_ultimo_ano_serie_frequentou,
+
     --column: cod_ano_serie_frequentou_memb
     CAST(
         CASE
@@ -3952,6 +4049,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,166,2))
         END AS STRING
     ) AS id_curso_frequenta,
+
     --column: cod_curso_frequenta_memb
     CAST(
         CASE
@@ -3981,6 +4079,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,170,2))
         END AS STRING
     ) AS id_curso_mais_elevado_frequentou,
+
     --column: cod_curso_frequentou_pessoa_memb
     CAST(
         CASE
@@ -4035,6 +4134,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,175,1))
         END AS STRING
     ) AS id_origem_dados_escolaridade,
+
     --column: cod_origem_dados_escolaridade
     CAST(
         CASE
@@ -4052,6 +4152,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_sabe_ler_escrever,
+
     --column: cod_sabe_ler_escrever_memb
     CAST(
         CASE
@@ -4068,7 +4169,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,176,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,176,8))
-        END    ) AS data_integracao_escolaridade_membro,
+        END
+    ) AS data_integracao_escolaridade_membro,
 
     --column: ind_censo_inep_memb
     CAST(
@@ -4125,9 +4227,9 @@ SELECT
             ELSE TRIM(SUBSTRING(text,113,2))
         END AS STRING
     ) AS sigla_uf_escola,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '07'
-

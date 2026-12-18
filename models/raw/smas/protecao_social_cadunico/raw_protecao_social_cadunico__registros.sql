@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='registros',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: num_reg_arquivo
@@ -209,6 +206,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -217,7 +215,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -414,6 +411,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -422,7 +420,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -619,6 +616,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -627,7 +625,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -829,6 +826,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -837,7 +835,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -1039,6 +1036,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1047,7 +1045,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -1244,6 +1241,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1252,7 +1250,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -1449,6 +1446,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1457,7 +1455,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -1654,6 +1651,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1662,7 +1660,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -1859,6 +1856,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1867,7 +1865,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -2064,6 +2061,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2072,7 +2070,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -2269,6 +2266,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2277,7 +2275,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -2474,6 +2471,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2482,7 +2480,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -2679,6 +2676,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2687,7 +2685,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -2884,6 +2881,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2892,7 +2890,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -3089,6 +3086,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3097,7 +3095,6 @@ WHERE versao_layout_particao = '0628'
 
 UNION ALL
 
-
 SELECT
 
     --column: num_reg_arquivo
@@ -3294,9 +3291,9 @@ SELECT
             ELSE TRIM(SUBSTRING(text,238,9))
         END AS INT64
     ) AS registros_tipo_99,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '99'
-

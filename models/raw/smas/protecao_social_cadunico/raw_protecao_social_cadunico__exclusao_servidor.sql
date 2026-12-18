@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='exclusao_servidor',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -53,7 +50,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -61,7 +59,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -78,6 +77,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -145,6 +145,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -153,7 +154,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -194,7 +194,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -202,7 +203,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -219,6 +221,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -286,6 +289,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -294,7 +298,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -335,7 +338,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -343,7 +347,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -360,6 +365,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -427,6 +433,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -435,7 +442,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -476,7 +482,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -484,7 +491,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -501,6 +509,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -568,6 +577,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -576,7 +586,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -617,7 +626,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -625,7 +635,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -642,6 +653,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -709,6 +721,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -717,7 +730,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -758,7 +770,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -766,7 +779,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -783,6 +797,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -850,6 +865,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -858,7 +874,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -899,7 +914,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -907,7 +923,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -924,6 +941,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -991,6 +1009,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -999,7 +1018,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -1040,7 +1058,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -1048,7 +1067,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -1065,6 +1085,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -1132,6 +1153,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1140,7 +1162,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -1181,7 +1202,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -1189,7 +1211,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -1206,6 +1229,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -1273,6 +1297,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1281,7 +1306,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -1322,7 +1346,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -1330,7 +1355,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -1347,6 +1373,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -1414,6 +1441,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1422,7 +1450,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -1463,7 +1490,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -1471,7 +1499,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -1488,6 +1517,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -1555,6 +1585,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1563,7 +1594,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -1604,7 +1634,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -1612,7 +1643,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -1629,6 +1661,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -1696,6 +1729,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1704,7 +1738,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -1745,7 +1778,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -1753,7 +1787,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -1770,6 +1805,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -1837,6 +1873,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1845,7 +1882,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -1886,7 +1922,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -1894,7 +1931,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -1911,6 +1949,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -1978,6 +2017,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1986,7 +2026,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -2027,7 +2066,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -2035,7 +2075,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -2052,6 +2093,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -2119,6 +2161,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2127,7 +2170,6 @@ WHERE versao_layout_particao = '0628'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam_exc
@@ -2168,7 +2210,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,71,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,71,8))
-        END    ) AS data_emissao_parecer_gestao_municipal_cadunico,
+        END
+    ) AS data_emissao_parecer_gestao_municipal_cadunico,
 
     --column: data_exc
     SAFE.PARSE_DATE(
@@ -2176,7 +2219,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_exclusao,
+        END
+    ) AS data_exclusao,
 
     --column: desc_mot_exc
     CAST(
@@ -2193,6 +2237,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,2))
         END AS STRING
     ) AS id_motivo_exclusao,
+
     --column: motivo_exc
     CAST(
         CASE
@@ -2260,9 +2305,9 @@ SELECT
             ELSE TRIM(SUBSTRING(text,160,2))
         END AS STRING
     ) AS sigla_uf_parecer_gestao_municipal_cadunico,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '18'
-

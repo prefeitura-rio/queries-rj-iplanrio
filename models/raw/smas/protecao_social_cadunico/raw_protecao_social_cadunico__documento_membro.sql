@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='documento_membro',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -77,6 +74,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -94,6 +92,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -111,6 +110,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -128,6 +128,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -140,6 +141,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -150,6 +152,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -167,6 +170,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -184,6 +188,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -201,6 +206,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -218,6 +224,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -235,6 +242,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -252,6 +260,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -269,6 +278,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -286,6 +296,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -303,6 +314,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -320,6 +332,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -337,6 +350,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -354,6 +368,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -371,6 +386,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -388,6 +404,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -405,6 +422,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -417,6 +435,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -427,6 +446,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -444,6 +464,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -461,6 +482,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -478,6 +500,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -495,6 +518,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -512,6 +536,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -529,6 +554,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -546,6 +572,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -563,6 +590,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -580,6 +608,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -597,6 +626,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -614,6 +644,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -631,6 +662,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -648,6 +680,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -665,6 +698,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -682,6 +716,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -699,6 +734,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -716,6 +752,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -733,6 +770,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -750,6 +788,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -767,6 +806,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -784,6 +824,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -801,6 +842,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -818,6 +860,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -843,6 +886,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -851,7 +895,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -916,6 +959,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -933,6 +977,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -950,6 +995,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -967,6 +1013,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -979,6 +1026,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -989,6 +1037,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -1006,6 +1055,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -1023,6 +1073,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -1040,6 +1091,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -1057,6 +1109,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -1074,6 +1127,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -1091,6 +1145,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -1108,6 +1163,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -1125,6 +1181,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -1142,6 +1199,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -1159,6 +1217,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -1176,6 +1235,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -1193,6 +1253,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -1210,6 +1271,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -1227,6 +1289,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -1244,6 +1307,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -1256,6 +1320,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -1266,6 +1331,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -1283,6 +1349,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -1300,6 +1367,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -1317,6 +1385,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -1334,6 +1403,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -1351,6 +1421,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -1368,6 +1439,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -1385,6 +1457,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -1402,6 +1475,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -1419,6 +1493,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -1436,6 +1511,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -1453,6 +1529,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -1470,6 +1547,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -1487,6 +1565,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -1504,6 +1583,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -1521,6 +1601,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -1538,6 +1619,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -1555,6 +1637,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -1572,6 +1655,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -1589,6 +1673,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -1606,6 +1691,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -1623,6 +1709,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -1640,6 +1727,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -1657,6 +1745,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -1682,6 +1771,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1690,7 +1780,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1755,6 +1844,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -1772,6 +1862,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -1789,6 +1880,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -1806,6 +1898,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -1818,6 +1911,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -1828,6 +1922,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -1845,6 +1940,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -1862,6 +1958,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -1879,6 +1976,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -1896,6 +1994,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -1913,6 +2012,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -1930,6 +2030,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -1947,6 +2048,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -1964,6 +2066,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -1981,6 +2084,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -1998,6 +2102,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -2015,6 +2120,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -2032,6 +2138,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -2049,6 +2156,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -2066,6 +2174,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -2083,6 +2192,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -2095,6 +2205,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -2105,6 +2216,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -2122,6 +2234,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -2139,6 +2252,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -2156,6 +2270,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -2173,6 +2288,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -2190,6 +2306,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -2207,6 +2324,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -2224,6 +2342,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -2241,6 +2360,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -2258,6 +2378,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -2275,6 +2396,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -2292,6 +2414,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -2309,6 +2432,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -2326,6 +2450,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -2343,6 +2468,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -2360,6 +2486,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -2377,6 +2504,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -2394,6 +2522,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -2411,6 +2540,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -2428,6 +2558,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -2445,6 +2576,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -2462,6 +2594,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -2479,6 +2612,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -2496,6 +2630,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -2521,6 +2656,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2529,7 +2665,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2594,6 +2729,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -2611,6 +2747,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -2628,6 +2765,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -2645,6 +2783,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -2657,6 +2796,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -2667,6 +2807,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -2684,6 +2825,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -2701,6 +2843,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -2718,6 +2861,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -2735,6 +2879,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -2752,6 +2897,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -2769,6 +2915,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -2786,6 +2933,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -2803,6 +2951,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -2820,6 +2969,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -2837,6 +2987,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -2854,6 +3005,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -2871,6 +3023,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -2888,6 +3041,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -2905,6 +3059,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -2922,6 +3077,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -2934,6 +3090,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -2944,6 +3101,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -2961,6 +3119,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -2978,6 +3137,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -2995,6 +3155,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -3012,6 +3173,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -3029,6 +3191,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -3046,6 +3209,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -3063,6 +3227,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -3080,6 +3245,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -3097,6 +3263,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -3114,6 +3281,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -3131,6 +3299,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -3148,6 +3317,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -3165,6 +3335,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -3182,6 +3353,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -3199,6 +3371,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -3216,6 +3389,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -3233,6 +3407,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -3250,6 +3425,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -3267,6 +3443,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -3284,6 +3461,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -3301,6 +3479,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -3318,6 +3497,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -3335,6 +3515,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -3360,6 +3541,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3368,7 +3550,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3433,6 +3614,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -3450,6 +3632,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -3467,6 +3650,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -3484,6 +3668,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -3496,6 +3681,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -3506,6 +3692,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -3523,6 +3710,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -3540,6 +3728,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -3557,6 +3746,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -3574,6 +3764,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -3591,6 +3782,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -3608,6 +3800,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -3625,6 +3818,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -3642,6 +3836,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -3659,6 +3854,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -3676,6 +3872,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -3693,6 +3890,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -3710,6 +3908,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -3727,6 +3926,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -3744,6 +3944,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -3761,6 +3962,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -3773,6 +3975,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -3783,6 +3986,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -3800,6 +4004,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -3817,6 +4022,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -3834,6 +4040,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -3851,6 +4058,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -3868,6 +4076,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -3885,6 +4094,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -3902,6 +4112,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -3919,6 +4130,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -3936,6 +4148,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -3953,6 +4166,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -3970,6 +4184,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -3987,6 +4202,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -4004,6 +4220,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -4021,6 +4238,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -4038,6 +4256,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -4055,6 +4274,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -4072,6 +4292,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -4089,6 +4310,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -4106,6 +4328,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -4123,6 +4346,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -4140,6 +4364,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -4157,6 +4382,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -4174,6 +4400,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -4199,6 +4426,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4207,7 +4435,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -4272,6 +4499,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -4289,6 +4517,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -4306,6 +4535,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -4323,6 +4553,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -4335,6 +4566,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -4345,6 +4577,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -4362,6 +4595,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -4379,6 +4613,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -4396,6 +4631,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -4413,6 +4649,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -4430,6 +4667,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -4447,6 +4685,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -4464,6 +4703,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -4481,6 +4721,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -4498,6 +4739,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -4515,6 +4757,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -4532,6 +4775,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -4549,6 +4793,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -4566,6 +4811,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -4583,6 +4829,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -4600,6 +4847,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -4612,6 +4860,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -4622,6 +4871,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -4639,6 +4889,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -4656,6 +4907,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -4673,6 +4925,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -4690,6 +4943,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -4707,6 +4961,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -4724,6 +4979,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -4741,6 +4997,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -4758,6 +5015,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -4775,6 +5033,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -4792,6 +5051,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -4809,6 +5069,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -4826,6 +5087,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -4843,6 +5105,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -4860,6 +5123,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -4877,6 +5141,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -4894,6 +5159,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -4911,6 +5177,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -4928,6 +5195,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -4945,6 +5213,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -4962,6 +5231,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -4979,6 +5249,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -4996,6 +5267,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -5013,6 +5285,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -5038,6 +5311,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5046,7 +5320,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5111,6 +5384,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -5128,6 +5402,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -5145,6 +5420,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -5162,6 +5438,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -5174,6 +5451,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -5184,6 +5462,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -5201,6 +5480,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -5218,6 +5498,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -5235,6 +5516,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -5252,6 +5534,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -5269,6 +5552,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -5286,6 +5570,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -5303,6 +5588,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -5320,6 +5606,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -5337,6 +5624,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -5354,6 +5642,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -5371,6 +5660,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -5388,6 +5678,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -5405,6 +5696,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -5422,6 +5714,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -5439,6 +5732,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -5451,6 +5745,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -5461,6 +5756,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -5478,6 +5774,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -5495,6 +5792,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -5512,6 +5810,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -5529,6 +5828,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -5546,6 +5846,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -5563,6 +5864,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -5580,6 +5882,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -5597,6 +5900,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -5614,6 +5918,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -5631,6 +5936,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -5648,6 +5954,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -5665,6 +5972,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -5682,6 +5990,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -5699,6 +6008,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -5716,6 +6026,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -5733,6 +6044,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -5750,6 +6062,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -5767,6 +6080,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -5784,6 +6098,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -5801,6 +6116,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -5818,6 +6134,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -5835,6 +6152,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -5852,6 +6170,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -5877,6 +6196,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5885,7 +6205,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5950,6 +6269,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -5967,6 +6287,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -5984,6 +6305,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -6001,6 +6323,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -6013,6 +6336,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -6023,6 +6347,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -6040,6 +6365,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -6057,6 +6383,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -6074,6 +6401,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -6091,6 +6419,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -6108,6 +6437,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -6125,6 +6455,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -6142,6 +6473,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -6159,6 +6491,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -6176,6 +6509,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -6193,6 +6527,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -6210,6 +6545,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -6227,6 +6563,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -6244,6 +6581,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -6261,6 +6599,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -6278,6 +6617,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -6290,6 +6630,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -6300,6 +6641,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -6317,6 +6659,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -6334,6 +6677,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -6351,6 +6695,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -6368,6 +6713,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -6385,6 +6731,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -6402,6 +6749,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -6419,6 +6767,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -6436,6 +6785,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -6453,6 +6803,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -6470,6 +6821,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -6487,6 +6839,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -6504,6 +6857,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -6521,6 +6875,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -6538,6 +6893,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -6555,6 +6911,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -6572,6 +6929,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -6589,6 +6947,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -6606,6 +6965,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -6623,6 +6983,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -6640,6 +7001,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -6657,6 +7019,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -6674,6 +7037,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -6691,6 +7055,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -6716,6 +7081,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6724,7 +7090,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -6789,6 +7154,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -6806,6 +7172,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -6823,6 +7190,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -6840,6 +7208,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -6852,6 +7221,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -6862,6 +7232,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -6879,6 +7250,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -6896,6 +7268,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -6913,6 +7286,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -6930,6 +7304,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -6947,6 +7322,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -6964,6 +7340,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -6981,6 +7358,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -6998,6 +7376,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -7015,6 +7394,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -7032,6 +7412,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -7049,6 +7430,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -7066,6 +7448,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -7083,6 +7466,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -7100,6 +7484,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -7117,6 +7502,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -7129,6 +7515,7 @@ SELECT
 
     --column: ind_paud_memb_obto_orig_arq
     NULL AS id_paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
+
     --column: ind_paud_memb_obto_orig_arq
     NULL AS paud_memb_obto_orig_arq, --Essa coluna não esta na versao posterior
 
@@ -7139,6 +7526,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -7156,6 +7544,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -7173,6 +7562,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -7190,6 +7580,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -7207,6 +7598,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -7224,6 +7616,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -7241,6 +7634,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -7258,6 +7652,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -7275,6 +7670,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -7292,6 +7688,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -7309,6 +7706,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -7326,6 +7724,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -7343,6 +7742,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -7360,6 +7760,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -7377,6 +7778,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -7394,6 +7796,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -7411,6 +7814,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -7428,6 +7832,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -7445,6 +7850,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -7462,6 +7868,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -7479,6 +7886,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -7496,6 +7904,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -7513,6 +7922,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -7530,6 +7940,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -7555,6 +7966,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -7562,7 +7974,6 @@ WHERE versao_layout_particao = '0620'
     AND SUBSTRING(text,38,2) = '14'
 
 UNION ALL
-
 
 SELECT
 
@@ -7628,6 +8039,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -7645,6 +8057,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -7662,6 +8075,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -7679,6 +8093,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -7691,6 +8106,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -7701,6 +8117,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -7718,6 +8135,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -7735,6 +8153,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -7752,6 +8171,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -7769,6 +8189,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -7786,6 +8207,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -7803,6 +8225,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -7820,6 +8243,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -7837,6 +8261,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -7854,6 +8279,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -7871,6 +8297,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -7888,6 +8315,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -7905,6 +8333,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -7922,6 +8351,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -7939,6 +8369,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -7956,6 +8387,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -7973,6 +8405,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,84,1))
         END AS STRING
     ) AS id_paud_memb_obto_orig_arq,
+
     --column: ind_paud_memb_obto_orig_arq
     CAST(
         CASE
@@ -7990,6 +8423,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -8007,6 +8441,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -8024,6 +8459,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -8041,6 +8477,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -8058,6 +8495,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -8075,6 +8513,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -8092,6 +8531,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -8109,6 +8549,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -8126,6 +8567,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -8143,6 +8585,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -8160,6 +8603,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -8177,6 +8621,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -8194,6 +8639,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -8211,6 +8657,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -8228,6 +8675,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -8245,6 +8693,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -8262,6 +8711,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -8279,6 +8729,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -8296,6 +8747,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -8313,6 +8765,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -8330,6 +8783,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -8347,6 +8801,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -8364,6 +8819,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -8381,6 +8837,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -8406,6 +8863,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -8414,7 +8872,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -8439,7 +8896,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,165,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,165,8))
-        END    ) AS data_oaud_memb_id_obto_rej,
+        END
+    ) AS data_oaud_memb_id_obto_rej,
 
     --column: dt_paud_cpf_cancel_receita
     SAFE.PARSE_DATE(
@@ -8447,7 +8905,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,173,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,173,8))
-        END    ) AS data_paud_cpf_cancel_receita,
+        END
+    ) AS data_paud_cpf_cancel_receita,
 
     --column: dt_paud_cpf_susp_receita
     SAFE.PARSE_DATE(
@@ -8455,7 +8914,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,181,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,181,8))
-        END    ) AS data_paud_cpf_susp_receita,
+        END
+    ) AS data_paud_cpf_susp_receita,
 
     --column: dt_paud_cpo_obr_memb
     SAFE.PARSE_DATE(
@@ -8463,7 +8923,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,85,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,85,8))
-        END    ) AS data_paud_cpo_obr_memb,
+        END
+    ) AS data_paud_cpo_obr_memb,
 
     --column: dt_paud_memb_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -8471,7 +8932,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,109,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,109,8))
-        END    ) AS data_paud_memb_cpf_mult_memb,
+        END
+    ) AS data_paud_memb_cpf_mult_memb,
 
     --column: dt_paud_memb_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -8479,7 +8941,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,125,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,125,8))
-        END    ) AS data_paud_memb_cpf_titular_memb,
+        END
+    ) AS data_paud_memb_cpf_titular_memb,
 
     --column: dt_paud_memb_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -8487,7 +8950,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,141,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,141,8))
-        END    ) AS data_paud_memb_eleitor_mult_memb,
+        END
+    ) AS data_paud_memb_eleitor_mult_memb,
 
     --column: dt_paud_memb_ind_obto
     SAFE.PARSE_DATE(
@@ -8495,7 +8959,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,149,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,149,8))
-        END    ) AS data_paud_memb_id_obto,
+        END
+    ) AS data_paud_memb_id_obto,
 
     --column: dt_paud_memb_obto_orig_arq
     SAFE.PARSE_DATE(
@@ -8503,7 +8968,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,157,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,157,8))
-        END    ) AS data_paud_memb_obto_orig_arq,
+        END
+    ) AS data_paud_memb_obto_orig_arq,
 
     --column: dt_paud_rf_cpf_inv_memb
     SAFE.PARSE_DATE(
@@ -8511,7 +8977,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,93,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,93,8))
-        END    ) AS data_paud_rf_cpf_inv_memb,
+        END
+    ) AS data_paud_rf_cpf_inv_memb,
 
     --column: dt_paud_rf_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -8519,7 +8986,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,101,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,101,8))
-        END    ) AS data_paud_rf_cpf_mult_memb,
+        END
+    ) AS data_paud_rf_cpf_mult_memb,
 
     --column: dt_paud_rf_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -8527,7 +8995,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,117,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,117,8))
-        END    ) AS data_paud_rf_cpf_titular_memb,
+        END
+    ) AS data_paud_rf_cpf_titular_memb,
 
     --column: dt_paud_rf_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -8535,7 +9004,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,133,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,133,8))
-        END    ) AS data_paud_rf_eleitor_mult_memb,
+        END
+    ) AS data_paud_rf_eleitor_mult_memb,
 
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
@@ -8544,6 +9014,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -8561,6 +9032,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -8578,6 +9050,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -8595,6 +9068,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -8607,6 +9081,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -8617,6 +9092,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -8634,6 +9110,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -8651,6 +9128,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -8668,6 +9146,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -8685,6 +9164,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -8702,6 +9182,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -8719,6 +9200,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -8736,6 +9218,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -8753,6 +9236,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -8770,6 +9254,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -8787,6 +9272,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -8804,6 +9290,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -8821,6 +9308,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -8838,6 +9326,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -8855,6 +9344,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -8872,6 +9362,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -8889,6 +9380,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,84,1))
         END AS STRING
     ) AS id_paud_memb_obto_orig_arq,
+
     --column: ind_paud_memb_obto_orig_arq
     CAST(
         CASE
@@ -8906,6 +9398,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -8923,6 +9416,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -8940,6 +9434,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -8957,6 +9452,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -8974,6 +9470,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -8991,6 +9488,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -9008,6 +9506,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -9025,6 +9524,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -9042,6 +9542,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -9059,6 +9560,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -9076,6 +9578,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -9093,6 +9596,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -9110,6 +9614,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -9127,6 +9632,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -9144,6 +9650,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -9161,6 +9668,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -9178,6 +9686,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -9195,6 +9704,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -9212,6 +9722,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -9229,6 +9740,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -9246,6 +9758,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -9263,6 +9776,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -9280,6 +9794,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -9297,6 +9812,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -9322,6 +9838,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -9330,7 +9847,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -9355,7 +9871,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,165,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,165,8))
-        END    ) AS data_oaud_memb_id_obto_rej,
+        END
+    ) AS data_oaud_memb_id_obto_rej,
 
     --column: dt_paud_cpf_cancel_receita
     SAFE.PARSE_DATE(
@@ -9363,7 +9880,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,173,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,173,8))
-        END    ) AS data_paud_cpf_cancel_receita,
+        END
+    ) AS data_paud_cpf_cancel_receita,
 
     --column: dt_paud_cpf_susp_receita
     SAFE.PARSE_DATE(
@@ -9371,7 +9889,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,181,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,181,8))
-        END    ) AS data_paud_cpf_susp_receita,
+        END
+    ) AS data_paud_cpf_susp_receita,
 
     --column: dt_paud_cpo_obr_memb
     SAFE.PARSE_DATE(
@@ -9379,7 +9898,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,85,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,85,8))
-        END    ) AS data_paud_cpo_obr_memb,
+        END
+    ) AS data_paud_cpo_obr_memb,
 
     --column: dt_paud_memb_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -9387,7 +9907,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,109,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,109,8))
-        END    ) AS data_paud_memb_cpf_mult_memb,
+        END
+    ) AS data_paud_memb_cpf_mult_memb,
 
     --column: dt_paud_memb_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -9395,7 +9916,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,125,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,125,8))
-        END    ) AS data_paud_memb_cpf_titular_memb,
+        END
+    ) AS data_paud_memb_cpf_titular_memb,
 
     --column: dt_paud_memb_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -9403,7 +9925,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,141,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,141,8))
-        END    ) AS data_paud_memb_eleitor_mult_memb,
+        END
+    ) AS data_paud_memb_eleitor_mult_memb,
 
     --column: dt_paud_memb_ind_obto
     SAFE.PARSE_DATE(
@@ -9411,7 +9934,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,149,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,149,8))
-        END    ) AS data_paud_memb_id_obto,
+        END
+    ) AS data_paud_memb_id_obto,
 
     --column: dt_paud_memb_obto_orig_arq
     SAFE.PARSE_DATE(
@@ -9419,7 +9943,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,157,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,157,8))
-        END    ) AS data_paud_memb_obto_orig_arq,
+        END
+    ) AS data_paud_memb_obto_orig_arq,
 
     --column: dt_paud_rf_cpf_inv_memb
     SAFE.PARSE_DATE(
@@ -9427,7 +9952,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,93,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,93,8))
-        END    ) AS data_paud_rf_cpf_inv_memb,
+        END
+    ) AS data_paud_rf_cpf_inv_memb,
 
     --column: dt_paud_rf_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -9435,7 +9961,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,101,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,101,8))
-        END    ) AS data_paud_rf_cpf_mult_memb,
+        END
+    ) AS data_paud_rf_cpf_mult_memb,
 
     --column: dt_paud_rf_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -9443,7 +9970,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,117,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,117,8))
-        END    ) AS data_paud_rf_cpf_titular_memb,
+        END
+    ) AS data_paud_rf_cpf_titular_memb,
 
     --column: dt_paud_rf_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -9451,7 +9979,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,133,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,133,8))
-        END    ) AS data_paud_rf_eleitor_mult_memb,
+        END
+    ) AS data_paud_rf_eleitor_mult_memb,
 
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
@@ -9460,6 +9989,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -9477,6 +10007,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -9494,6 +10025,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -9511,6 +10043,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -9523,6 +10056,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -9533,6 +10067,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -9550,6 +10085,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -9567,6 +10103,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -9584,6 +10121,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -9601,6 +10139,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -9618,6 +10157,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -9635,6 +10175,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -9652,6 +10193,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -9669,6 +10211,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -9686,6 +10229,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -9703,6 +10247,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -9720,6 +10265,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -9737,6 +10283,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -9754,6 +10301,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -9771,6 +10319,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -9788,6 +10337,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -9805,6 +10355,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,84,1))
         END AS STRING
     ) AS id_paud_memb_obto_orig_arq,
+
     --column: ind_paud_memb_obto_orig_arq
     CAST(
         CASE
@@ -9822,6 +10373,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -9839,6 +10391,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -9856,6 +10409,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -9873,6 +10427,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -9890,6 +10445,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -9907,6 +10463,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -9924,6 +10481,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -9941,6 +10499,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -9958,6 +10517,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -9975,6 +10535,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -9992,6 +10553,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -10009,6 +10571,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -10026,6 +10589,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -10043,6 +10607,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -10060,6 +10625,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -10077,6 +10643,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -10094,6 +10661,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -10111,6 +10679,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -10128,6 +10697,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -10145,6 +10715,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -10162,6 +10733,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -10179,6 +10751,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -10196,6 +10769,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -10213,6 +10787,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -10238,6 +10813,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -10246,7 +10822,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -10271,7 +10846,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,165,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,165,8))
-        END    ) AS data_oaud_memb_id_obto_rej,
+        END
+    ) AS data_oaud_memb_id_obto_rej,
 
     --column: dt_paud_cpf_cancel_receita
     SAFE.PARSE_DATE(
@@ -10279,7 +10855,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,173,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,173,8))
-        END    ) AS data_paud_cpf_cancel_receita,
+        END
+    ) AS data_paud_cpf_cancel_receita,
 
     --column: dt_paud_cpf_susp_receita
     SAFE.PARSE_DATE(
@@ -10287,7 +10864,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,181,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,181,8))
-        END    ) AS data_paud_cpf_susp_receita,
+        END
+    ) AS data_paud_cpf_susp_receita,
 
     --column: dt_paud_cpo_obr_memb
     SAFE.PARSE_DATE(
@@ -10295,7 +10873,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,85,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,85,8))
-        END    ) AS data_paud_cpo_obr_memb,
+        END
+    ) AS data_paud_cpo_obr_memb,
 
     --column: dt_paud_memb_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -10303,7 +10882,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,109,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,109,8))
-        END    ) AS data_paud_memb_cpf_mult_memb,
+        END
+    ) AS data_paud_memb_cpf_mult_memb,
 
     --column: dt_paud_memb_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -10311,7 +10891,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,125,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,125,8))
-        END    ) AS data_paud_memb_cpf_titular_memb,
+        END
+    ) AS data_paud_memb_cpf_titular_memb,
 
     --column: dt_paud_memb_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -10319,7 +10900,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,141,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,141,8))
-        END    ) AS data_paud_memb_eleitor_mult_memb,
+        END
+    ) AS data_paud_memb_eleitor_mult_memb,
 
     --column: dt_paud_memb_ind_obto
     SAFE.PARSE_DATE(
@@ -10327,7 +10909,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,149,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,149,8))
-        END    ) AS data_paud_memb_id_obto,
+        END
+    ) AS data_paud_memb_id_obto,
 
     --column: dt_paud_memb_obto_orig_arq
     SAFE.PARSE_DATE(
@@ -10335,7 +10918,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,157,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,157,8))
-        END    ) AS data_paud_memb_obto_orig_arq,
+        END
+    ) AS data_paud_memb_obto_orig_arq,
 
     --column: dt_paud_rf_cpf_inv_memb
     SAFE.PARSE_DATE(
@@ -10343,7 +10927,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,93,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,93,8))
-        END    ) AS data_paud_rf_cpf_inv_memb,
+        END
+    ) AS data_paud_rf_cpf_inv_memb,
 
     --column: dt_paud_rf_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -10351,7 +10936,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,101,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,101,8))
-        END    ) AS data_paud_rf_cpf_mult_memb,
+        END
+    ) AS data_paud_rf_cpf_mult_memb,
 
     --column: dt_paud_rf_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -10359,7 +10945,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,117,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,117,8))
-        END    ) AS data_paud_rf_cpf_titular_memb,
+        END
+    ) AS data_paud_rf_cpf_titular_memb,
 
     --column: dt_paud_rf_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -10367,7 +10954,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,133,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,133,8))
-        END    ) AS data_paud_rf_eleitor_mult_memb,
+        END
+    ) AS data_paud_rf_eleitor_mult_memb,
 
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
@@ -10376,6 +10964,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -10393,6 +10982,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -10410,6 +11000,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -10427,6 +11018,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -10439,6 +11031,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -10449,6 +11042,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -10466,6 +11060,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -10483,6 +11078,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -10500,6 +11096,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -10517,6 +11114,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -10534,6 +11132,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -10551,6 +11150,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -10568,6 +11168,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -10585,6 +11186,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -10602,6 +11204,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -10619,6 +11222,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -10636,6 +11240,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -10653,6 +11258,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -10670,6 +11276,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -10687,6 +11294,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -10704,6 +11312,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -10721,6 +11330,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,84,1))
         END AS STRING
     ) AS id_paud_memb_obto_orig_arq,
+
     --column: ind_paud_memb_obto_orig_arq
     CAST(
         CASE
@@ -10738,6 +11348,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -10755,6 +11366,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -10772,6 +11384,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -10789,6 +11402,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -10806,6 +11420,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -10823,6 +11438,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -10840,6 +11456,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -10857,6 +11474,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -10874,6 +11492,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -10891,6 +11510,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -10908,6 +11528,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -10925,6 +11546,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -10942,6 +11564,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -10959,6 +11582,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -10976,6 +11600,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -10993,6 +11618,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -11010,6 +11636,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -11027,6 +11654,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -11044,6 +11672,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -11061,6 +11690,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -11078,6 +11708,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -11095,6 +11726,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -11112,6 +11744,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -11129,6 +11762,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -11154,6 +11788,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -11162,7 +11797,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -11187,7 +11821,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,165,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,165,8))
-        END    ) AS data_oaud_memb_id_obto_rej,
+        END
+    ) AS data_oaud_memb_id_obto_rej,
 
     --column: dt_paud_cpf_cancel_receita
     SAFE.PARSE_DATE(
@@ -11195,7 +11830,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,173,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,173,8))
-        END    ) AS data_paud_cpf_cancel_receita,
+        END
+    ) AS data_paud_cpf_cancel_receita,
 
     --column: dt_paud_cpf_susp_receita
     SAFE.PARSE_DATE(
@@ -11203,7 +11839,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,181,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,181,8))
-        END    ) AS data_paud_cpf_susp_receita,
+        END
+    ) AS data_paud_cpf_susp_receita,
 
     --column: dt_paud_cpo_obr_memb
     SAFE.PARSE_DATE(
@@ -11211,7 +11848,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,85,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,85,8))
-        END    ) AS data_paud_cpo_obr_memb,
+        END
+    ) AS data_paud_cpo_obr_memb,
 
     --column: dt_paud_memb_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -11219,7 +11857,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,109,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,109,8))
-        END    ) AS data_paud_memb_cpf_mult_memb,
+        END
+    ) AS data_paud_memb_cpf_mult_memb,
 
     --column: dt_paud_memb_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -11227,7 +11866,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,125,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,125,8))
-        END    ) AS data_paud_memb_cpf_titular_memb,
+        END
+    ) AS data_paud_memb_cpf_titular_memb,
 
     --column: dt_paud_memb_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -11235,7 +11875,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,141,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,141,8))
-        END    ) AS data_paud_memb_eleitor_mult_memb,
+        END
+    ) AS data_paud_memb_eleitor_mult_memb,
 
     --column: dt_paud_memb_ind_obto
     SAFE.PARSE_DATE(
@@ -11243,7 +11884,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,149,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,149,8))
-        END    ) AS data_paud_memb_id_obto,
+        END
+    ) AS data_paud_memb_id_obto,
 
     --column: dt_paud_memb_obto_orig_arq
     SAFE.PARSE_DATE(
@@ -11251,7 +11893,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,157,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,157,8))
-        END    ) AS data_paud_memb_obto_orig_arq,
+        END
+    ) AS data_paud_memb_obto_orig_arq,
 
     --column: dt_paud_rf_cpf_inv_memb
     SAFE.PARSE_DATE(
@@ -11259,7 +11902,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,93,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,93,8))
-        END    ) AS data_paud_rf_cpf_inv_memb,
+        END
+    ) AS data_paud_rf_cpf_inv_memb,
 
     --column: dt_paud_rf_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -11267,7 +11911,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,101,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,101,8))
-        END    ) AS data_paud_rf_cpf_mult_memb,
+        END
+    ) AS data_paud_rf_cpf_mult_memb,
 
     --column: dt_paud_rf_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -11275,7 +11920,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,117,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,117,8))
-        END    ) AS data_paud_rf_cpf_titular_memb,
+        END
+    ) AS data_paud_rf_cpf_titular_memb,
 
     --column: dt_paud_rf_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -11283,7 +11929,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,133,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,133,8))
-        END    ) AS data_paud_rf_eleitor_mult_memb,
+        END
+    ) AS data_paud_rf_eleitor_mult_memb,
 
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
@@ -11292,6 +11939,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -11309,6 +11957,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -11326,6 +11975,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -11343,6 +11993,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -11355,6 +12006,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -11365,6 +12017,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -11382,6 +12035,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -11399,6 +12053,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -11416,6 +12071,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -11433,6 +12089,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -11450,6 +12107,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -11467,6 +12125,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -11484,6 +12143,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -11501,6 +12161,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -11518,6 +12179,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -11535,6 +12197,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -11552,6 +12215,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -11569,6 +12233,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -11586,6 +12251,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -11603,6 +12269,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -11620,6 +12287,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -11637,6 +12305,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,84,1))
         END AS STRING
     ) AS id_paud_memb_obto_orig_arq,
+
     --column: ind_paud_memb_obto_orig_arq
     CAST(
         CASE
@@ -11654,6 +12323,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -11671,6 +12341,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -11688,6 +12359,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -11705,6 +12377,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -11722,6 +12395,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -11739,6 +12413,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -11756,6 +12431,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -11773,6 +12449,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -11790,6 +12467,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -11807,6 +12485,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -11824,6 +12503,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -11841,6 +12521,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -11858,6 +12539,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -11875,6 +12557,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -11892,6 +12575,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -11909,6 +12593,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -11926,6 +12611,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -11943,6 +12629,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -11960,6 +12647,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -11977,6 +12665,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -11994,6 +12683,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -12011,6 +12701,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -12028,6 +12719,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -12045,6 +12737,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -12070,6 +12763,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -12078,7 +12772,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -12103,7 +12796,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,165,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,165,8))
-        END    ) AS data_oaud_memb_id_obto_rej,
+        END
+    ) AS data_oaud_memb_id_obto_rej,
 
     --column: dt_paud_cpf_cancel_receita
     SAFE.PARSE_DATE(
@@ -12111,7 +12805,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,173,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,173,8))
-        END    ) AS data_paud_cpf_cancel_receita,
+        END
+    ) AS data_paud_cpf_cancel_receita,
 
     --column: dt_paud_cpf_susp_receita
     SAFE.PARSE_DATE(
@@ -12119,7 +12814,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,181,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,181,8))
-        END    ) AS data_paud_cpf_susp_receita,
+        END
+    ) AS data_paud_cpf_susp_receita,
 
     --column: dt_paud_cpo_obr_memb
     SAFE.PARSE_DATE(
@@ -12127,7 +12823,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,85,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,85,8))
-        END    ) AS data_paud_cpo_obr_memb,
+        END
+    ) AS data_paud_cpo_obr_memb,
 
     --column: dt_paud_memb_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -12135,7 +12832,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,109,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,109,8))
-        END    ) AS data_paud_memb_cpf_mult_memb,
+        END
+    ) AS data_paud_memb_cpf_mult_memb,
 
     --column: dt_paud_memb_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -12143,7 +12841,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,125,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,125,8))
-        END    ) AS data_paud_memb_cpf_titular_memb,
+        END
+    ) AS data_paud_memb_cpf_titular_memb,
 
     --column: dt_paud_memb_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -12151,7 +12850,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,141,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,141,8))
-        END    ) AS data_paud_memb_eleitor_mult_memb,
+        END
+    ) AS data_paud_memb_eleitor_mult_memb,
 
     --column: dt_paud_memb_ind_obto
     SAFE.PARSE_DATE(
@@ -12159,7 +12859,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,149,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,149,8))
-        END    ) AS data_paud_memb_id_obto,
+        END
+    ) AS data_paud_memb_id_obto,
 
     --column: dt_paud_memb_obto_orig_arq
     SAFE.PARSE_DATE(
@@ -12167,7 +12868,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,157,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,157,8))
-        END    ) AS data_paud_memb_obto_orig_arq,
+        END
+    ) AS data_paud_memb_obto_orig_arq,
 
     --column: dt_paud_rf_cpf_inv_memb
     SAFE.PARSE_DATE(
@@ -12175,7 +12877,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,93,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,93,8))
-        END    ) AS data_paud_rf_cpf_inv_memb,
+        END
+    ) AS data_paud_rf_cpf_inv_memb,
 
     --column: dt_paud_rf_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -12183,7 +12886,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,101,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,101,8))
-        END    ) AS data_paud_rf_cpf_mult_memb,
+        END
+    ) AS data_paud_rf_cpf_mult_memb,
 
     --column: dt_paud_rf_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -12191,7 +12895,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,117,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,117,8))
-        END    ) AS data_paud_rf_cpf_titular_memb,
+        END
+    ) AS data_paud_rf_cpf_titular_memb,
 
     --column: dt_paud_rf_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -12199,7 +12904,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,133,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,133,8))
-        END    ) AS data_paud_rf_eleitor_mult_memb,
+        END
+    ) AS data_paud_rf_eleitor_mult_memb,
 
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
@@ -12208,6 +12914,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -12225,6 +12932,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -12242,6 +12950,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -12259,6 +12968,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -12271,6 +12981,7 @@ SELECT
 
     --column: ind_onasc_memb_identificado
     NULL AS id_nascimento_membro_identificado, --Essa coluna não esta na versao posterior
+
     --column: ind_onasc_memb_identificado
     NULL AS nascimento_membro_identificado, --Essa coluna não esta na versao posterior
 
@@ -12281,6 +12992,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -12298,6 +13010,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -12315,6 +13028,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -12332,6 +13046,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -12349,6 +13064,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -12366,6 +13082,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -12383,6 +13100,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -12400,6 +13118,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -12417,6 +13136,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -12434,6 +13154,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -12451,6 +13172,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -12468,6 +13190,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -12485,6 +13208,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -12502,6 +13226,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -12519,6 +13244,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -12536,6 +13262,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -12553,6 +13280,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,84,1))
         END AS STRING
     ) AS id_paud_memb_obto_orig_arq,
+
     --column: ind_paud_memb_obto_orig_arq
     CAST(
         CASE
@@ -12570,6 +13298,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -12587,6 +13316,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -12604,6 +13334,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -12621,6 +13352,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -12638,6 +13370,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -12655,6 +13388,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -12672,6 +13406,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -12689,6 +13424,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -12706,6 +13442,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -12723,6 +13460,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -12740,6 +13478,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -12757,6 +13496,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -12774,6 +13514,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -12791,6 +13532,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -12808,6 +13550,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -12825,6 +13568,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -12842,6 +13586,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -12859,6 +13604,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -12876,6 +13622,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -12893,6 +13640,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -12910,6 +13658,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -12927,6 +13676,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -12944,6 +13694,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -12961,6 +13712,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -12986,6 +13738,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -12993,7 +13746,6 @@ WHERE versao_layout_particao = '0628'
     AND SUBSTRING(text,38,2) = '14'
 
 UNION ALL
-
 
 SELECT
 
@@ -13019,7 +13771,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,165,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,165,8))
-        END    ) AS data_oaud_memb_id_obto_rej,
+        END
+    ) AS data_oaud_memb_id_obto_rej,
 
     --column: dt_paud_cpf_cancel_receita
     SAFE.PARSE_DATE(
@@ -13027,7 +13780,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,173,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,173,8))
-        END    ) AS data_paud_cpf_cancel_receita,
+        END
+    ) AS data_paud_cpf_cancel_receita,
 
     --column: dt_paud_cpf_susp_receita
     SAFE.PARSE_DATE(
@@ -13035,7 +13789,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,181,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,181,8))
-        END    ) AS data_paud_cpf_susp_receita,
+        END
+    ) AS data_paud_cpf_susp_receita,
 
     --column: dt_paud_cpo_obr_memb
     SAFE.PARSE_DATE(
@@ -13043,7 +13798,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,85,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,85,8))
-        END    ) AS data_paud_cpo_obr_memb,
+        END
+    ) AS data_paud_cpo_obr_memb,
 
     --column: dt_paud_memb_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -13051,7 +13807,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,109,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,109,8))
-        END    ) AS data_paud_memb_cpf_mult_memb,
+        END
+    ) AS data_paud_memb_cpf_mult_memb,
 
     --column: dt_paud_memb_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -13059,7 +13816,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,125,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,125,8))
-        END    ) AS data_paud_memb_cpf_titular_memb,
+        END
+    ) AS data_paud_memb_cpf_titular_memb,
 
     --column: dt_paud_memb_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -13067,7 +13825,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,141,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,141,8))
-        END    ) AS data_paud_memb_eleitor_mult_memb,
+        END
+    ) AS data_paud_memb_eleitor_mult_memb,
 
     --column: dt_paud_memb_ind_obto
     SAFE.PARSE_DATE(
@@ -13075,7 +13834,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,149,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,149,8))
-        END    ) AS data_paud_memb_id_obto,
+        END
+    ) AS data_paud_memb_id_obto,
 
     --column: dt_paud_memb_obto_orig_arq
     SAFE.PARSE_DATE(
@@ -13083,7 +13843,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,157,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,157,8))
-        END    ) AS data_paud_memb_obto_orig_arq,
+        END
+    ) AS data_paud_memb_obto_orig_arq,
 
     --column: dt_paud_rf_cpf_inv_memb
     SAFE.PARSE_DATE(
@@ -13091,7 +13852,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,93,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,93,8))
-        END    ) AS data_paud_rf_cpf_inv_memb,
+        END
+    ) AS data_paud_rf_cpf_inv_memb,
 
     --column: dt_paud_rf_cpf_mult_memb
     SAFE.PARSE_DATE(
@@ -13099,7 +13861,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,101,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,101,8))
-        END    ) AS data_paud_rf_cpf_mult_memb,
+        END
+    ) AS data_paud_rf_cpf_mult_memb,
 
     --column: dt_paud_rf_cpf_titular_memb
     SAFE.PARSE_DATE(
@@ -13107,7 +13870,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,117,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,117,8))
-        END    ) AS data_paud_rf_cpf_titular_memb,
+        END
+    ) AS data_paud_rf_cpf_titular_memb,
 
     --column: dt_paud_rf_eleitor_mult_memb
     SAFE.PARSE_DATE(
@@ -13115,7 +13879,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,133,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,133,8))
-        END    ) AS data_paud_rf_eleitor_mult_memb,
+        END
+    ) AS data_paud_rf_eleitor_mult_memb,
 
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
@@ -13124,6 +13889,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,77,1))
         END AS STRING
     ) AS id_oaud_indicativo_obito,
+
     --column: ind_oaud_memb_ind_obto_neg
     CAST(
         CASE
@@ -13141,6 +13907,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,79,1))
         END AS STRING
     ) AS id_oaud_carteira_trabalho_multiplicidade,
+
     --column: ind_oaud_memb_mult_ctps
     CAST(
         CASE
@@ -13158,6 +13925,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,80,1))
         END AS STRING
     ) AS id_oaud_certidao_nascimento_multiplicidade,
+
     --column: ind_oaud_memb_mult_rcn
     CAST(
         CASE
@@ -13175,6 +13943,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,81,1))
         END AS STRING
     ) AS id_oaud_rg_multiplicidade,
+
     --column: ind_oaud_memb_mult_rg
     CAST(
         CASE
@@ -13192,6 +13961,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,189,1))
         END AS STRING
     ) AS id_nascimento_membro_identificado,
+
     --column: ind_onasc_memb_identificado
     CAST(
         CASE
@@ -13209,6 +13979,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,75,1))
         END AS STRING
     ) AS id_osrg_nao_sabe_registrada_cartorio,
+
     --column: ind_osrg_nao_sabe_pes
     CAST(
         CASE
@@ -13226,6 +13997,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,73,1))
         END AS STRING
     ) AS id_osrg_registrada_sem_cetidao_civil,
+
     --column: ind_osrg_sem_certidao_pes
     CAST(
         CASE
@@ -13243,6 +14015,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,74,1))
         END AS STRING
     ) AS id_osrg_nao_registrada_cartorio,
+
     --column: ind_osrg_sem_registro_pes
     CAST(
         CASE
@@ -13260,6 +14033,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,71,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_familia_existente,
+
     --column: ind_otrn_exist_pes
     CAST(
         CASE
@@ -13277,6 +14051,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_otrn_transferida_este_municipio_nova_familia,
+
     --column: ind_otrn_nova_pes
     CAST(
         CASE
@@ -13294,6 +14069,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,72,1))
         END AS STRING
     ) AS id_otrn_transferida_outra_familia,
+
     --column: ind_otrn_outra_pes
     CAST(
         CASE
@@ -13311,6 +14087,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,69,1))
         END AS STRING
     ) AS id_otrn_transferida_outro_municipio,
+
     --column: ind_otrn_outro_mun_pes
     CAST(
         CASE
@@ -13328,6 +14105,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,82,1))
         END AS STRING
     ) AS id_paud_cpf_cancelado_base_receita_federal,
+
     --column: ind_paud_cpf_cancel_receita
     CAST(
         CASE
@@ -13345,6 +14123,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,83,1))
         END AS STRING
     ) AS id_paud_cpf_suspenso_base_receita_federal,
+
     --column: ind_paud_cpf_susp_receita
     CAST(
         CASE
@@ -13362,6 +14141,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_paud_campo_obrigatorio_nao_preenchido,
+
     --column: ind_paud_cpo_obr_memb
     CAST(
         CASE
@@ -13379,6 +14159,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,76,1))
         END AS STRING
     ) AS id_paud_cadatrado_com_certidao_obito,
+
     --column: ind_paud_mbo_cad_com_cert_obit
     CAST(
         CASE
@@ -13396,6 +14177,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,63,1))
         END AS STRING
     ) AS id_paud_cpf_invalido,
+
     --column: ind_paud_memb_cpf_inv_memb
     CAST(
         CASE
@@ -13413,6 +14195,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,60,1))
         END AS STRING
     ) AS id_paud_cpf_multiplicidade,
+
     --column: ind_paud_memb_cpf_mult_memb
     CAST(
         CASE
@@ -13430,6 +14213,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,62,1))
         END AS STRING
     ) AS id_paud_cpf_divergencia_titularidade,
+
     --column: ind_paud_memb_cpf_titular_memb
     CAST(
         CASE
@@ -13447,6 +14231,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,64,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_invalido,
+
     --column: ind_paud_memb_eleitor_inv_memb
     CAST(
         CASE
@@ -13464,6 +14249,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,66,1))
         END AS STRING
     ) AS id_paud_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -13481,6 +14267,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,84,1))
         END AS STRING
     ) AS id_paud_memb_obto_orig_arq,
+
     --column: ind_paud_memb_obto_orig_arq
     CAST(
         CASE
@@ -13498,6 +14285,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_paud_rejeicao_inclusao_atualizacao_dados_cadastrais,
+
     --column: ind_paud_rejei_memb
     CAST(
         CASE
@@ -13515,6 +14303,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_paud_responsavel_sem_cpf_tiluto_eleitor,
+
     --column: ind_paud_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -13532,6 +14321,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_invalido,
+
     --column: ind_paud_rf_cpf_inv_memb
     CAST(
         CASE
@@ -13549,6 +14339,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,59,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_multiplicidade,
+
     --column: ind_paud_rf_cpf_mult_memb
     CAST(
         CASE
@@ -13566,6 +14357,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,61,1))
         END AS STRING
     ) AS id_paud_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_paud_rf_cpf_titular_memb
     CAST(
         CASE
@@ -13583,6 +14375,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,65,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_invalido,
+
     --column: ind_paud_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -13600,6 +14393,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,78,1))
         END AS STRING
     ) AS id_paud_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_paud_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -13617,6 +14411,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,67,1))
         END AS STRING
     ) AS id_paud_responsavel_idade_inferior_16_anos,
+
     --column: ind_paud_rf_idade_16_memb
     CAST(
         CASE
@@ -13634,6 +14429,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,41,1))
         END AS STRING
     ) AS id_pmig_campo_obrigatorio_nao_preenchido,
+
     --column: ind_pmig_cpo_obr_memb
     CAST(
         CASE
@@ -13651,6 +14447,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,51,1))
         END AS STRING
     ) AS id_pmig_cpf_invalido,
+
     --column: ind_pmig_memb_cpf_inv_memb
     CAST(
         CASE
@@ -13668,6 +14465,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,46,1))
         END AS STRING
     ) AS id_pmig_cpf_multiplicidade,
+
     --column: ind_pmig_memb_cpf_mult_memb
     CAST(
         CASE
@@ -13685,6 +14483,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,48,1))
         END AS STRING
     ) AS id_pmig_cpf_divergencia_titularidade,
+
     --column: ind_pmig_memb_cpf_titular_memb
     CAST(
         CASE
@@ -13702,6 +14501,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,52,1))
         END AS STRING
     ) AS id_pmig_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_memb_eleitor_mult_memb
     CAST(
         CASE
@@ -13719,6 +14519,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,1))
         END AS STRING
     ) AS id_pmig_responsavel_sem_cpf_titulo_eleitor,
+
     --column: ind_pmig_rf_cpf_eleitor_memb
     CAST(
         CASE
@@ -13736,6 +14537,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,44,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_invalido,
+
     --column: ind_pmig_rf_cpf_inv_memb
     CAST(
         CASE
@@ -13753,6 +14555,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,45,1))
         END AS STRING
     ) AS id_pmig_reponsavel_cpf_multiplicidade,
+
     --column: ind_pmig_rf_cpf_mult_memb
     CAST(
         CASE
@@ -13770,6 +14573,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,47,1))
         END AS STRING
     ) AS id_pmig_responsavel_cpf_divergencia_titularidade,
+
     --column: ind_pmig_rf_cpf_titular_memb
     CAST(
         CASE
@@ -13787,6 +14591,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,49,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_invalido,
+
     --column: ind_pmig_rf_eleitor_inv_memb
     CAST(
         CASE
@@ -13804,6 +14609,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,50,1))
         END AS STRING
     ) AS id_pmig_responsavel_titulo_eleitor_multiplicidade,
+
     --column: ind_pmig_rf_eleitor_mult_memb
     CAST(
         CASE
@@ -13821,6 +14627,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,53,1))
         END AS STRING
     ) AS id_pmig_responsavel_idade_inferior_16_anos,
+
     --column: ind_pmig_rf_idade_16_memb
     CAST(
         CASE
@@ -13838,6 +14645,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,42,1))
         END AS STRING
     ) AS id_pmig_sem_nunhuma_documentacao,
+
     --column: ind_pmig_sem_doc_memb
     CAST(
         CASE
@@ -13855,6 +14663,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_ptab_desativacao_inep,
+
     --column: ind_ptab_desat_inep_memb
     CAST(
         CASE
@@ -13872,6 +14681,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,54,1))
         END AS STRING
     ) AS id_ptrn_verficacao_dados_inep,
+
     --column: ind_ptrn_memb_inep_memb
     CAST(
         CASE
@@ -13889,6 +14699,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,55,1))
         END AS STRING
     ) AS id_ptrn_sem_relacao_parentesco,
+
     --column: ind_ptrn_memb_parente_memb
     CAST(
         CASE
@@ -13914,9 +14725,9 @@ SELECT
             ELSE TRIM(SUBSTRING(text,38,2))
         END AS STRING
     ) AS numero_registro_arquivo,
+
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '14'
-

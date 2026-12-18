@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='familia',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -46,6 +43,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -71,6 +69,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -174,6 +173,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -218,11 +218,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -323,6 +325,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -330,13 +340,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -346,13 +356,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -362,13 +372,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -378,13 +388,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -394,13 +404,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -410,13 +420,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -426,13 +436,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -441,7 +444,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -475,6 +477,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -500,6 +503,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -603,6 +607,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -647,11 +652,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -752,6 +759,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -759,13 +774,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -775,13 +790,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -791,13 +806,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -807,13 +822,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -823,13 +838,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -839,13 +854,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -855,13 +870,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -870,7 +878,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -904,6 +911,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -929,6 +937,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -1032,6 +1041,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -1076,11 +1086,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -1181,6 +1193,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -1188,13 +1208,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -1204,13 +1224,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -1220,13 +1240,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -1236,13 +1256,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -1252,13 +1272,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -1268,13 +1288,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -1284,13 +1304,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1299,7 +1312,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1333,6 +1345,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -1358,6 +1371,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -1461,6 +1475,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -1505,11 +1520,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -1610,6 +1627,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -1617,13 +1642,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -1633,13 +1658,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -1649,13 +1674,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -1665,13 +1690,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -1681,13 +1706,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -1697,13 +1722,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -1713,13 +1738,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1728,7 +1746,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1762,6 +1779,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -1787,6 +1805,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -1890,6 +1909,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -1934,11 +1954,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -2039,6 +2061,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -2046,13 +2076,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -2062,13 +2092,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -2078,13 +2108,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -2094,13 +2124,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -2110,13 +2140,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -2126,13 +2156,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -2142,13 +2172,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2157,7 +2180,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2191,6 +2213,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -2216,6 +2239,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -2319,6 +2343,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -2363,11 +2388,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -2468,6 +2495,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -2475,13 +2510,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -2491,13 +2526,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -2507,13 +2542,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -2523,13 +2558,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -2539,13 +2574,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -2555,13 +2590,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -2571,13 +2606,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2586,7 +2614,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2620,6 +2647,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -2645,6 +2673,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -2748,6 +2777,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -2792,11 +2822,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -2897,6 +2929,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -2904,13 +2944,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -2920,13 +2960,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -2936,13 +2976,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -2952,13 +2992,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -2968,13 +3008,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -2984,13 +3024,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -3000,13 +3040,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3015,7 +3048,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3049,6 +3081,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -3074,6 +3107,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -3177,6 +3211,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -3221,11 +3256,13 @@ SELECT
 
     --column: ind_risco_scl_inseg_alim
     NULL AS id_risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_inseg_alim
     NULL AS risco_inseguranca_alimentar, --Essa coluna não esta na versao posterior
 
     --column: ind_risco_scl_vlco_drts
     NULL AS id_risco_violacao_direitos, --Essa coluna não esta na versao posterior
+
     --column: ind_risco_scl_vlco_drts
     NULL AS risco_violacao_direitos, --Essa coluna não esta na versao posterior
 
@@ -3326,6 +3363,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -3333,13 +3378,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -3349,13 +3394,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -3365,13 +3410,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -3381,13 +3426,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -3397,13 +3442,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -3413,13 +3458,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -3429,13 +3474,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3444,7 +3482,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3478,6 +3515,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -3503,6 +3541,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -3535,7 +3574,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -3543,7 +3583,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -3616,6 +3657,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -3665,6 +3707,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -3682,6 +3725,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -3789,6 +3833,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -3796,13 +3848,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -3812,13 +3864,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -3828,13 +3880,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -3844,13 +3896,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -3860,13 +3912,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -3876,13 +3928,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -3892,13 +3944,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3907,7 +3952,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3941,6 +3985,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -3966,6 +4011,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -3998,7 +4044,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -4006,7 +4053,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -4079,6 +4127,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -4128,6 +4177,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -4145,6 +4195,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -4252,6 +4303,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -4259,13 +4318,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -4275,13 +4334,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -4291,13 +4350,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -4307,13 +4366,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -4323,13 +4382,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -4339,13 +4398,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -4355,13 +4414,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4370,7 +4422,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -4404,6 +4455,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -4429,6 +4481,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -4461,7 +4514,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -4469,7 +4523,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -4542,6 +4597,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -4591,6 +4647,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -4608,6 +4665,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -4715,6 +4773,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -4722,13 +4788,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -4738,13 +4804,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -4754,13 +4820,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -4770,13 +4836,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -4786,13 +4852,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -4802,13 +4868,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -4818,13 +4884,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4833,7 +4892,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -4867,6 +4925,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -4892,6 +4951,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -4924,7 +4984,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -4932,7 +4993,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -5005,6 +5067,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -5054,6 +5117,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -5071,6 +5135,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -5178,6 +5243,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -5185,13 +5258,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -5201,13 +5274,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -5217,13 +5290,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -5233,13 +5306,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -5249,13 +5322,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -5265,13 +5338,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -5281,13 +5354,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5296,7 +5362,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5330,6 +5395,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -5355,6 +5421,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -5387,7 +5454,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -5395,7 +5463,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -5468,6 +5537,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -5517,6 +5587,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -5534,6 +5605,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -5641,6 +5713,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -5648,13 +5728,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -5664,13 +5744,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -5680,13 +5760,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -5696,13 +5776,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -5712,13 +5792,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -5728,13 +5808,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -5744,13 +5824,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5759,7 +5832,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5793,6 +5865,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -5818,6 +5891,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -5850,7 +5924,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -5858,7 +5933,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -5931,6 +6007,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -5980,6 +6057,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -5997,6 +6075,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -6104,6 +6183,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -6111,13 +6198,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -6127,13 +6214,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -6143,13 +6230,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -6159,13 +6246,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -6175,13 +6262,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -6191,13 +6278,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -6207,13 +6294,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6222,7 +6302,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -6256,6 +6335,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -6281,6 +6361,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -6313,7 +6394,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -6321,7 +6403,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -6394,6 +6477,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -6443,6 +6527,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -6460,6 +6545,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -6567,6 +6653,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -6574,13 +6668,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -6590,13 +6684,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -6606,13 +6700,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -6622,13 +6716,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -6638,13 +6732,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -6654,13 +6748,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -6670,13 +6764,6 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6685,7 +6772,6 @@ WHERE versao_layout_particao = '0628'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -6719,6 +6805,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,40,1))
         END AS STRING
     ) AS id_familia_indigena,
+
     --column: cod_familia_indigena_fam
     CAST(
         CASE
@@ -6744,6 +6831,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,115,1))
         END AS STRING
     ) AS id_indigena_residente,
+
     --column: cod_indigena_reside_fam
     CAST(
         CASE
@@ -6776,7 +6864,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,548,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,548,8))
-        END    ) AS data_risco_inseguranca_alimentar,
+        END
+    ) AS data_risco_inseguranca_alimentar,
 
     --column: dt_intgo_rsco_scl_vlco_drts_
     SAFE.PARSE_DATE(
@@ -6784,7 +6873,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,539,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,539,8))
-        END    ) AS data_risco_violacao_direitos,
+        END
+    ) AS data_risco_violacao_direitos,
 
     --column: ind_comunidade_quilombola_fam
     CAST(
@@ -6857,6 +6947,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,193,1))
         END AS STRING
     ) AS id_familia_quilombola,
+
     --column: ind_familia_quilombola_fam
     CAST(
         CASE
@@ -6906,6 +6997,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,547,1))
         END AS STRING
     ) AS id_risco_inseguranca_alimentar,
+
     --column: ind_risco_scl_inseg_alim
     CAST(
         CASE
@@ -6923,6 +7015,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,538,1))
         END AS STRING
     ) AS id_risco_violacao_direitos,
+
     --column: ind_risco_scl_vlco_drts
     CAST(
         CASE
@@ -7030,6 +7123,14 @@ SELECT
     ) AS pessoas_domicilio,
 
     --column: val_desp_agua_esgoto_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS despesa_agua_esgoto,
+
+    --column: val_desp_agua_esgoto_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
@@ -7037,13 +7138,13 @@ SELECT
         END AS STRING
     ) AS despesa_agua_esgoto_original,
 
-    --column: val_desp_agua_esgoto_fam
+    --column: val_desp_alimentacao_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,338,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,338,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_agua_esgoto,
+    ) AS despesa_alimentacao,
 
     --column: val_desp_alimentacao_fam
     CAST(
@@ -7053,13 +7154,13 @@ SELECT
         END AS STRING
     ) AS despesa_alimentacao_original,
 
-    --column: val_desp_alimentacao_fam
+    --column: val_desp_aluguel_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,350,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,350,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_alimentacao,
+    ) AS despesa_aluguel,
 
     --column: val_desp_aluguel_fam
     CAST(
@@ -7069,13 +7170,13 @@ SELECT
         END AS STRING
     ) AS despesa_aluguel_original,
 
-    --column: val_desp_aluguel_fam
+    --column: val_desp_energia_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,362,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,362,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_aluguel,
+    ) AS despesa_energia,
 
     --column: val_desp_energia_fam
     CAST(
@@ -7085,13 +7186,13 @@ SELECT
         END AS STRING
     ) AS despesa_energia_original,
 
-    --column: val_desp_energia_fam
+    --column: val_desp_gas_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,332,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,332,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_energia,
+    ) AS despesa_gas,
 
     --column: val_desp_gas_fam
     CAST(
@@ -7101,13 +7202,13 @@ SELECT
         END AS STRING
     ) AS despesa_gas_original,
 
-    --column: val_desp_gas_fam
+    --column: val_desp_medicamentos_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,344,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,344,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_gas,
+    ) AS despesa_medicamentos,
 
     --column: val_desp_medicamentos_fam
     CAST(
@@ -7117,13 +7218,13 @@ SELECT
         END AS STRING
     ) AS despesa_medicamentos_original,
 
-    --column: val_desp_medicamentos_fam
+    --column: val_desp_transpor_fam
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,368,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,368,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS despesa_medicamentos,
+    ) AS despesa_transporte,
 
     --column: val_desp_transpor_fam
     CAST(
@@ -7133,16 +7234,8 @@ SELECT
         END AS STRING
     ) AS despesa_transporte_original,
 
-    --column: val_desp_transpor_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,356,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,356,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS despesa_transporte,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '03'
-

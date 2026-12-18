@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='identificacao_controle',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -30,6 +27,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -53,6 +51,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -80,6 +79,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -126,11 +126,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -183,7 +185,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -194,7 +197,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -208,7 +212,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -232,7 +237,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -240,7 +246,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     NULL AS data_integracao_escolaridade, --Essa coluna não esta na versao posterior
@@ -263,6 +270,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -276,6 +284,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -286,6 +295,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -352,6 +362,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -465,6 +476,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -472,13 +491,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -487,7 +499,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -505,6 +516,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -528,6 +540,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -555,6 +568,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -601,11 +615,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -658,7 +674,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -669,7 +686,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -683,7 +701,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -707,7 +726,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -715,7 +735,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     NULL AS data_integracao_escolaridade, --Essa coluna não esta na versao posterior
@@ -738,6 +759,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -751,6 +773,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -761,6 +784,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -827,6 +851,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -945,6 +970,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -952,13 +985,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -967,7 +993,6 @@ WHERE versao_layout_particao = '0603'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -985,6 +1010,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -1008,6 +1034,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -1035,6 +1062,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -1081,11 +1109,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -1138,7 +1168,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -1149,7 +1180,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -1163,7 +1195,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -1187,7 +1220,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -1195,7 +1229,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     NULL AS data_integracao_escolaridade, --Essa coluna não esta na versao posterior
@@ -1218,6 +1253,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -1231,6 +1267,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -1241,6 +1278,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -1307,6 +1345,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -1425,6 +1464,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -1432,13 +1479,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1447,7 +1487,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1465,6 +1504,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -1488,6 +1528,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -1515,6 +1556,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -1561,11 +1603,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -1618,7 +1662,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -1629,7 +1674,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -1643,7 +1689,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -1667,7 +1714,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -1675,7 +1723,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     NULL AS data_integracao_escolaridade, --Essa coluna não esta na versao posterior
@@ -1698,6 +1747,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -1711,6 +1761,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -1721,6 +1772,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -1787,6 +1839,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -1905,6 +1958,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -1912,13 +1973,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1927,7 +1981,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1945,6 +1998,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -1968,6 +2022,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -1995,6 +2050,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -2041,11 +2097,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -2098,7 +2156,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -2109,7 +2168,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -2123,7 +2183,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -2147,7 +2208,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -2155,7 +2217,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     NULL AS data_integracao_escolaridade, --Essa coluna não esta na versao posterior
@@ -2178,6 +2241,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -2191,6 +2255,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -2201,6 +2266,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -2267,6 +2333,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -2385,6 +2452,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -2392,13 +2467,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2407,7 +2475,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2425,6 +2492,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -2448,6 +2516,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -2475,6 +2544,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -2521,11 +2591,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -2578,7 +2650,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -2589,7 +2662,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -2603,7 +2677,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -2627,7 +2702,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -2635,7 +2711,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     NULL AS data_integracao_escolaridade, --Essa coluna não esta na versao posterior
@@ -2646,7 +2723,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -2663,6 +2741,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -2676,6 +2755,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -2686,6 +2766,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -2752,6 +2833,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -2870,6 +2952,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -2877,13 +2967,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2892,7 +2975,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2910,6 +2992,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -2933,6 +3016,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -2960,6 +3044,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -3006,11 +3091,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -3063,7 +3150,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -3074,7 +3162,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -3088,7 +3177,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -3112,7 +3202,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -3120,7 +3211,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     NULL AS data_integracao_escolaridade, --Essa coluna não esta na versao posterior
@@ -3131,7 +3223,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -3148,6 +3241,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -3161,6 +3255,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -3171,6 +3266,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -3237,6 +3333,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -3355,6 +3452,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -3362,13 +3467,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3377,7 +3475,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3395,6 +3492,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -3418,6 +3516,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -3445,6 +3544,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -3491,11 +3591,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -3548,7 +3650,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -3559,7 +3662,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -3573,7 +3677,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -3597,7 +3702,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -3605,7 +3711,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -3613,7 +3720,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -3621,7 +3729,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -3638,6 +3747,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -3651,6 +3761,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -3661,6 +3772,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -3727,6 +3839,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -3845,6 +3958,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -3852,13 +3973,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3867,7 +3981,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3885,6 +3998,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -3908,6 +4022,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -3935,6 +4050,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -3981,11 +4097,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -4038,7 +4156,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -4049,7 +4168,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -4063,7 +4183,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -4087,7 +4208,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -4095,7 +4217,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -4103,7 +4226,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -4111,7 +4235,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -4128,6 +4253,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -4141,6 +4267,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -4151,6 +4278,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -4217,6 +4345,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -4335,6 +4464,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -4342,13 +4479,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4357,7 +4487,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -4375,6 +4504,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -4398,6 +4528,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -4425,6 +4556,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -4471,11 +4603,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -4528,7 +4662,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -4539,7 +4674,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -4553,7 +4689,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -4577,7 +4714,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -4585,7 +4723,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -4593,7 +4732,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -4601,7 +4741,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -4618,6 +4759,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -4631,6 +4773,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -4641,6 +4784,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -4707,6 +4851,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -4825,6 +4970,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -4832,13 +4985,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4847,7 +4993,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -4865,6 +5010,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -4888,6 +5034,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -4915,6 +5062,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -4961,11 +5109,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -5023,7 +5173,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -5034,7 +5185,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -5048,7 +5200,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -5072,7 +5225,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -5080,7 +5234,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -5088,7 +5243,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -5096,7 +5252,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -5113,6 +5270,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -5126,6 +5284,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -5136,6 +5295,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -5202,6 +5362,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -5325,6 +5486,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -5332,13 +5501,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5347,7 +5509,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5365,6 +5526,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -5388,6 +5550,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -5415,6 +5578,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -5461,11 +5625,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -5523,7 +5689,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -5534,7 +5701,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -5548,7 +5716,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -5572,7 +5741,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -5580,7 +5750,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -5588,7 +5759,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -5596,7 +5768,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -5613,6 +5786,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -5626,6 +5800,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -5636,6 +5811,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -5702,6 +5878,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -5825,6 +6002,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -5832,13 +6017,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5847,7 +6025,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5865,6 +6042,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -5888,6 +6066,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -5915,6 +6094,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -5961,11 +6141,13 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
     --column: cod_mot_impossib_visita_fam
     NULL AS id_mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_impossib_visita_fam
     NULL AS mot_impossib_visita_fam, --Essa coluna não esta na versao posterior
 
@@ -6023,7 +6205,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -6034,7 +6217,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -6048,7 +6232,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -6072,7 +6257,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -6080,7 +6266,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -6088,7 +6275,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -6096,7 +6284,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -6113,6 +6302,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -6126,6 +6316,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -6136,6 +6327,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -6202,6 +6394,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -6325,6 +6518,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -6332,13 +6533,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6347,7 +6541,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -6365,6 +6558,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -6388,6 +6582,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -6415,6 +6610,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -6461,6 +6657,7 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
@@ -6471,6 +6668,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1263,1))
         END AS STRING
     ) AS id_mot_impossib_visita_fam,
+
     --column: cod_mot_impossib_visita_fam
     CAST(
         CASE
@@ -6537,7 +6735,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -6548,7 +6747,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -6562,7 +6762,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -6586,7 +6787,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -6594,7 +6796,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -6602,7 +6805,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -6610,7 +6814,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -6627,6 +6832,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -6640,6 +6846,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -6650,6 +6857,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -6716,6 +6924,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -6839,6 +7048,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -6846,13 +7063,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -6861,7 +7071,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -6879,6 +7088,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,1))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -6902,6 +7112,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -6929,6 +7140,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,85,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -6975,6 +7187,7 @@ SELECT
 
     --column: cod_mot_atualizacao_cidadao
     NULL AS id_motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
+
     --column: cod_mot_atualizacao_cidadao
     NULL AS motivo_atualizacao_cidadao, --Essa coluna não esta na versao posterior
 
@@ -6985,6 +7198,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1263,1))
         END AS STRING
     ) AS id_mot_impossib_visita_fam,
+
     --column: cod_mot_impossib_visita_fam
     CAST(
         CASE
@@ -7051,7 +7265,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     NULL AS data_atualizacao_cidadao, --Essa coluna não esta na versao posterior
@@ -7062,7 +7277,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1112,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1112,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     NULL AS data_atualizacao_gestao_municipal, --Essa coluna não esta na versao posterior
@@ -7076,7 +7292,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -7100,7 +7317,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1103,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -7108,7 +7326,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,91,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,91,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -7116,7 +7335,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1241,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1241,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -7124,7 +7344,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1233,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1233,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -7141,6 +7362,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1111,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -7154,6 +7376,7 @@ SELECT
 
     --column: ind_cad_familia_finalizado
     NULL AS id_cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
+
     --column: ind_cad_familia_finalizado
     NULL AS cadastro_familia_finalizado, --Essa coluna não esta na versao posterior
 
@@ -7164,6 +7387,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -7230,6 +7454,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,68,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -7353,6 +7578,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
@@ -7360,13 +7593,6 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,9), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,9)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -7374,7 +7600,6 @@ WHERE versao_layout_particao = '0628'
     AND SUBSTRING(text,38,2) = '01'
 
 UNION ALL
-
 
 SELECT
 
@@ -7393,6 +7618,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,58,2))
         END AS STRING
     ) AS id_condicao_cadastro,
+
     --column: cod_condicao_cadastro_fam
     CAST(
         CASE
@@ -7416,6 +7642,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,56,1))
         END AS STRING
     ) AS id_estado_cadastro,
+
     --column: cod_est_cadastral_fam
     CAST(
         CASE
@@ -7443,6 +7670,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,87,1))
         END AS STRING
     ) AS id_forma_coleta,
+
     --column: cod_forma_coleta_fam
     CAST(
         CASE
@@ -7494,6 +7722,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1290,2))
         END AS STRING
     ) AS id_motivo_atualizacao_cidadao,
+
     --column: cod_mot_atualizacao_cidadao
     CAST(
         CASE
@@ -7511,6 +7740,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1265,1))
         END AS STRING
     ) AS id_mot_impossib_visita_fam,
+
     --column: cod_mot_impossib_visita_fam
     CAST(
         CASE
@@ -7577,7 +7807,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,48,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,48,8))
-        END    ) AS data_alteracao,
+        END
+    ) AS data_alteracao,
 
     --column: dat_atualizacao_cidadao
     SAFE.PARSE_DATE(
@@ -7585,7 +7816,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1274,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1274,8))
-        END    ) AS data_atualizacao_cidadao,
+        END
+    ) AS data_atualizacao_cidadao,
 
     --column: dat_atualizacao_familia
     SAFE.PARSE_DATE(
@@ -7593,7 +7825,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1114,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1114,8))
-        END    ) AS data_atualizacao,
+        END
+    ) AS data_atualizacao,
 
     --column: dat_atualizacao_gestao_municipal
     SAFE.PARSE_DATE(
@@ -7601,7 +7834,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1266,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1266,8))
-        END    ) AS data_atualizacao_gestao_municipal,
+        END
+    ) AS data_atualizacao_gestao_municipal,
 
     --column: dat_atualizacao_integracao
     SAFE.PARSE_DATE(
@@ -7609,7 +7843,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1282,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1282,8))
-        END    ) AS data_atualizacao_integracao,
+        END
+    ) AS data_atualizacao_integracao,
 
     --column: dat_cadastramento_fam
     SAFE.PARSE_DATE(
@@ -7617,7 +7852,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,40,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,40,8))
-        END    ) AS data_catrastro,
+        END
+    ) AS data_catrastro,
 
     --column: des_complemento_adic_fam
     CAST(
@@ -7641,7 +7877,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1105,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1105,8))
-        END    ) AS data_limite_catastro_atual,
+        END
+    ) AS data_limite_catastro_atual,
 
     --column: dta_entrevista_fam
     SAFE.PARSE_DATE(
@@ -7649,7 +7886,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,93,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,93,8))
-        END    ) AS data_entrevista,
+        END
+    ) AS data_entrevista,
 
     --column: dta_integracao_escolaridade_fam
     SAFE.PARSE_DATE(
@@ -7657,7 +7895,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1243,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1243,8))
-        END    ) AS data_integracao_escolaridade,
+        END
+    ) AS data_integracao_escolaridade,
 
     --column: dta_integracao_fam
     SAFE.PARSE_DATE(
@@ -7665,7 +7904,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,1235,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,1235,8))
-        END    ) AS data_integracao_familia,
+        END
+    ) AS data_integracao_familia,
 
     --column: filler
     CAST(
@@ -7682,6 +7922,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1113,1))
         END AS STRING
     ) AS id_alterada_v7,
+
     --column: flag_fam_alterada_v7
     CAST(
         CASE
@@ -7700,6 +7941,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,1292,1))
         END AS STRING
     ) AS id_cadastro_familia_finalizado,
+
     --column: ind_cad_familia_finalizado
     CAST(
         CASE
@@ -7717,6 +7959,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,57,1))
         END AS STRING
     ) AS id_cadastro_valido,
+
     --column: ind_cadastro_valido_fam
     CAST(
         CASE
@@ -7783,6 +8026,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,70,1))
         END AS STRING
     ) AS id_trabalho_infantil,
+
     --column: ind_trabalho_infantil_fam
     CAST(
         CASE
@@ -7906,6 +8150,14 @@ SELECT
     ) AS refencia_logradouro,
 
     --column: vlr_renda_media_fam
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,60,10), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,60,10)) AS INT64) / 100
+        END AS FLOAT64
+    ) AS valor_renda_media,
+
+    --column: vlr_renda_media_fam
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,60,10), r'^\s*$') THEN NULL
@@ -7913,16 +8165,8 @@ SELECT
         END AS STRING
     ) AS valor_renda_media_original,
 
-    --column: vlr_renda_media_fam
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,60,10), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,60,10)) AS INT64) / 100
-        END AS FLOAT64
-    ) AS valor_renda_media,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '01'
-

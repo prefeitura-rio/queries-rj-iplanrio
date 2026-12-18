@@ -1,4 +1,3 @@
-
 {{
     config(
         alias='trabalho_remuneracao',
@@ -11,8 +10,6 @@
         }
     )
 }}
-
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -49,36 +46,43 @@ SELECT
 
     --column: cod_orgm_vlr_outra_fonte_renda
     NULL AS id_origem_valor_outra_fonte, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_outra_fonte_renda
     NULL AS origem_valor_outra_fonte, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_pensao_ali
     NULL AS id_origem_valor_pensao_alimenticia, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_pensao_ali
     NULL AS origem_valor_pensao_alimenticia, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     NULL AS id_origem_valor_rendimento_bruto, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     NULL AS origem_valor_rendimento_bruto, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_rndmo_mes_passado
     NULL AS id_origem_valor_rendimento_mes_passado, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     NULL AS origem_valor_rendimento_mes_passado, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_seguro_desemprego
     NULL AS id_origem_valor_seguro_desemprego, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_seguro_desemprego
     NULL AS origem_valor_seguro_desemprego, --Essa coluna não esta na versao posterior
 
     --column: cod_origem_valor_ajuda_doacao
     NULL AS id_origem_valor_ajuda_doacao, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_valor_ajuda_doacao
     NULL AS origem_valor_ajuda_doacao, --Essa coluna não esta na versao posterior
 
     --column: cod_origem_valor_aposentadoria
     NULL AS id_origem_valor_aposentadoria, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_valor_aposentadoria
     NULL AS origem_valor_aposentadoria, --Essa coluna não esta na versao posterior
 
@@ -89,6 +93,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -209,6 +214,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,83,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,83,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,83,5), r'^\s*$') THEN NULL
@@ -216,13 +229,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,83,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,83,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -232,13 +245,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,65,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,65,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -248,13 +261,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,65,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,65,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,54,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,54,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -264,13 +277,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,54,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,54,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -280,13 +293,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,77,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,77,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -296,13 +309,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,77,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,77,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,71,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,71,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -312,13 +325,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,71,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,71,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -327,7 +333,6 @@ WHERE versao_layout_particao = '0601'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -364,36 +369,43 @@ SELECT
 
     --column: cod_orgm_vlr_outra_fonte_renda
     NULL AS id_origem_valor_outra_fonte, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_outra_fonte_renda
     NULL AS origem_valor_outra_fonte, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_pensao_ali
     NULL AS id_origem_valor_pensao_alimenticia, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_pensao_ali
     NULL AS origem_valor_pensao_alimenticia, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     NULL AS id_origem_valor_rendimento_bruto, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     NULL AS origem_valor_rendimento_bruto, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_rndmo_mes_passado
     NULL AS id_origem_valor_rendimento_mes_passado, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     NULL AS origem_valor_rendimento_mes_passado, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_seguro_desemprego
     NULL AS id_origem_valor_seguro_desemprego, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_seguro_desemprego
     NULL AS origem_valor_seguro_desemprego, --Essa coluna não esta na versao posterior
 
     --column: cod_origem_valor_ajuda_doacao
     NULL AS id_origem_valor_ajuda_doacao, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_valor_ajuda_doacao
     NULL AS origem_valor_ajuda_doacao, --Essa coluna não esta na versao posterior
 
     --column: cod_origem_valor_aposentadoria
     NULL AS id_origem_valor_aposentadoria, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_valor_aposentadoria
     NULL AS origem_valor_aposentadoria, --Essa coluna não esta na versao posterior
 
@@ -404,6 +416,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -524,6 +537,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,83,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,83,5)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,83,5), r'^\s*$') THEN NULL
@@ -531,13 +552,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,83,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,83,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -547,13 +568,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,65,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,65,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -563,13 +584,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,65,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,65,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,54,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,54,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -579,13 +600,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,54,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,54,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,59,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -595,13 +616,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,59,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,59,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,77,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,77,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -611,13 +632,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,77,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,77,5)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,71,5), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,71,5)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -627,13 +648,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,71,5), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,71,5)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -641,7 +655,6 @@ WHERE versao_layout_particao = '0603'
     AND SUBSTRING(text,38,2) = '08'
 
 UNION ALL
-
 
 SELECT
 
@@ -679,36 +692,43 @@ SELECT
 
     --column: cod_orgm_vlr_outra_fonte_renda
     NULL AS id_origem_valor_outra_fonte, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_outra_fonte_renda
     NULL AS origem_valor_outra_fonte, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_pensao_ali
     NULL AS id_origem_valor_pensao_alimenticia, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_pensao_ali
     NULL AS origem_valor_pensao_alimenticia, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     NULL AS id_origem_valor_rendimento_bruto, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     NULL AS origem_valor_rendimento_bruto, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_rndmo_mes_passado
     NULL AS id_origem_valor_rendimento_mes_passado, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     NULL AS origem_valor_rendimento_mes_passado, --Essa coluna não esta na versao posterior
 
     --column: cod_orgm_vlr_seguro_desemprego
     NULL AS id_origem_valor_seguro_desemprego, --Essa coluna não esta na versao posterior
+
     --column: cod_orgm_vlr_seguro_desemprego
     NULL AS origem_valor_seguro_desemprego, --Essa coluna não esta na versao posterior
 
     --column: cod_origem_valor_ajuda_doacao
     NULL AS id_origem_valor_ajuda_doacao, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_valor_ajuda_doacao
     NULL AS origem_valor_ajuda_doacao, --Essa coluna não esta na versao posterior
 
     --column: cod_origem_valor_aposentadoria
     NULL AS id_origem_valor_aposentadoria, --Essa coluna não esta na versao posterior
+
     --column: cod_origem_valor_aposentadoria
     NULL AS origem_valor_aposentadoria, --Essa coluna não esta na versao posterior
 
@@ -719,6 +739,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -839,6 +860,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -846,13 +875,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -862,13 +891,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -878,13 +907,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -894,13 +923,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -910,13 +939,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -926,13 +955,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -942,13 +971,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -957,7 +979,6 @@ WHERE versao_layout_particao = '0604'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -999,6 +1020,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -1016,6 +1038,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -1033,6 +1056,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -1050,6 +1074,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -1067,6 +1092,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -1084,6 +1110,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -1101,6 +1128,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -1118,6 +1146,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -1238,6 +1267,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -1245,13 +1282,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -1261,13 +1298,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -1277,13 +1314,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -1293,13 +1330,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -1309,13 +1346,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -1325,13 +1362,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -1341,13 +1378,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1356,7 +1386,6 @@ WHERE versao_layout_particao = '0609'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1398,6 +1427,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -1415,6 +1445,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -1432,6 +1463,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -1449,6 +1481,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -1466,6 +1499,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -1483,6 +1517,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -1500,6 +1535,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -1517,6 +1553,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -1637,6 +1674,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -1644,13 +1689,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -1660,13 +1705,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -1676,13 +1721,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -1692,13 +1737,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -1708,13 +1753,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -1724,13 +1769,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -1740,13 +1785,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -1755,7 +1793,6 @@ WHERE versao_layout_particao = '0612'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -1797,6 +1834,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -1814,6 +1852,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -1831,6 +1870,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -1848,6 +1888,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -1865,6 +1906,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -1882,6 +1924,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -1899,6 +1942,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -1916,6 +1960,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -1957,7 +2002,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -1965,7 +2011,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -1973,7 +2020,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -1981,7 +2029,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -2056,6 +2105,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -2063,13 +2120,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -2079,13 +2136,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -2095,13 +2152,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -2111,13 +2168,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -2127,13 +2184,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -2143,13 +2200,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -2159,13 +2216,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2174,7 +2224,6 @@ WHERE versao_layout_particao = '0615'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2216,6 +2265,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -2233,6 +2283,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -2250,6 +2301,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -2267,6 +2319,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -2284,6 +2337,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -2301,6 +2355,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -2318,6 +2373,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -2335,6 +2391,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -2376,7 +2433,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -2384,7 +2442,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -2392,7 +2451,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -2400,7 +2460,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -2475,6 +2536,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -2482,13 +2551,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -2498,13 +2567,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -2514,13 +2583,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -2530,13 +2599,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -2546,13 +2615,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -2562,13 +2631,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -2578,13 +2647,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -2593,7 +2655,6 @@ WHERE versao_layout_particao = '0617'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -2635,6 +2696,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -2652,6 +2714,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -2669,6 +2732,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -2686,6 +2750,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -2703,6 +2768,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -2720,6 +2786,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -2737,6 +2804,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -2754,6 +2822,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -2795,7 +2864,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -2803,7 +2873,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -2811,7 +2882,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -2819,7 +2891,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -2894,6 +2967,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -2901,13 +2982,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -2917,13 +2998,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -2933,13 +3014,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -2949,13 +3030,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -2965,13 +3046,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -2981,13 +3062,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -2997,13 +3078,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3012,7 +3086,6 @@ WHERE versao_layout_particao = '0619'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3054,6 +3127,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -3071,6 +3145,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -3088,6 +3163,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -3105,6 +3181,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -3122,6 +3199,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -3139,6 +3217,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -3156,6 +3235,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -3173,6 +3253,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -3214,7 +3295,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -3222,7 +3304,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -3230,7 +3313,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -3238,7 +3322,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -3313,6 +3398,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -3320,13 +3413,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -3336,13 +3429,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -3352,13 +3445,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -3368,13 +3461,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -3384,13 +3477,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -3400,13 +3493,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -3416,13 +3509,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3431,7 +3517,6 @@ WHERE versao_layout_particao = '0620'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3473,6 +3558,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -3490,6 +3576,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -3507,6 +3594,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -3524,6 +3612,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -3541,6 +3630,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -3558,6 +3648,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -3575,6 +3666,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -3592,6 +3684,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -3633,7 +3726,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -3641,7 +3735,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -3649,7 +3744,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -3657,7 +3753,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -3732,6 +3829,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -3739,13 +3844,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -3755,13 +3860,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -3771,13 +3876,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -3787,13 +3892,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -3803,13 +3908,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -3819,13 +3924,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -3835,13 +3940,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -3850,7 +3948,6 @@ WHERE versao_layout_particao = '0623'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -3892,6 +3989,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -3909,6 +4007,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -3926,6 +4025,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -3943,6 +4043,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -3960,6 +4061,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -3977,6 +4079,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -3994,6 +4097,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -4011,6 +4115,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -4052,7 +4157,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -4060,7 +4166,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -4068,7 +4175,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -4076,7 +4184,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -4151,6 +4260,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -4158,13 +4275,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -4174,13 +4291,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -4190,13 +4307,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -4206,13 +4323,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -4222,13 +4339,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -4238,13 +4355,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -4254,13 +4371,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4269,7 +4379,6 @@ WHERE versao_layout_particao = '0624'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -4311,6 +4420,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -4328,6 +4438,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -4345,6 +4456,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -4362,6 +4474,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -4379,6 +4492,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -4396,6 +4510,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -4413,6 +4528,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -4430,6 +4546,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -4471,7 +4588,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -4479,7 +4597,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -4487,7 +4606,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -4495,7 +4615,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -4570,6 +4691,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -4577,13 +4706,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -4593,13 +4722,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -4609,13 +4738,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -4625,13 +4754,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -4641,13 +4770,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -4657,13 +4786,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -4673,13 +4802,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -4688,7 +4810,6 @@ WHERE versao_layout_particao = '0625'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -4730,6 +4851,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -4747,6 +4869,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -4764,6 +4887,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -4781,6 +4905,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -4798,6 +4923,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -4815,6 +4941,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -4832,6 +4959,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -4849,6 +4977,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -4890,7 +5019,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -4898,7 +5028,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -4906,7 +5037,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -4914,7 +5046,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -4989,6 +5122,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -4996,13 +5137,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -5012,13 +5153,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -5028,13 +5169,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -5044,13 +5185,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -5060,13 +5201,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -5076,13 +5217,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -5092,13 +5233,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5107,7 +5241,6 @@ WHERE versao_layout_particao = '0626'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5149,6 +5282,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -5166,6 +5300,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -5183,6 +5318,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -5200,6 +5336,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -5217,6 +5354,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -5234,6 +5372,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -5251,6 +5390,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -5268,6 +5408,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -5309,7 +5450,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -5317,7 +5459,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -5325,7 +5468,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -5333,7 +5477,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -5408,6 +5553,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -5415,13 +5568,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -5431,13 +5584,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -5447,13 +5600,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -5463,13 +5616,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -5479,13 +5632,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -5495,13 +5648,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -5511,13 +5664,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5526,7 +5672,6 @@ WHERE versao_layout_particao = '0627'
 
 UNION ALL
 
-
 SELECT
 
     --column: chv_natural_prefeitura_fam
@@ -5568,6 +5713,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,102,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -5585,6 +5731,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,101,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -5602,6 +5749,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,97,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -5619,6 +5767,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,96,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -5636,6 +5785,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,100,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -5653,6 +5803,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,98,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -5670,6 +5821,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,99,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -5687,6 +5839,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -5728,7 +5881,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,119,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,119,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -5736,7 +5890,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,127,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,127,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -5744,7 +5899,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,111,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,111,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -5752,7 +5908,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,103,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,103,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -5827,6 +5984,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
@@ -5834,13 +5999,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,89,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,89,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -5850,13 +6015,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -5866,13 +6031,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,68,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,68,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -5882,13 +6047,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,55,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,55,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -5898,13 +6063,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,61,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,61,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -5914,13 +6079,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,82,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,82,6)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -5930,13 +6095,6 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,75,6), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,75,6)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
@@ -5944,7 +6102,6 @@ WHERE versao_layout_particao = '0628'
     AND SUBSTRING(text,38,2) = '08'
 
 UNION ALL
-
 
 SELECT
 
@@ -5987,6 +6144,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,109,1))
         END AS STRING
     ) AS id_origem_valor_outra_fonte,
+
     --column: cod_orgm_vlr_outra_fonte_renda
     CAST(
         CASE
@@ -6004,6 +6162,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,108,1))
         END AS STRING
     ) AS id_origem_valor_pensao_alimenticia,
+
     --column: cod_orgm_vlr_pensao_ali
     CAST(
         CASE
@@ -6021,6 +6180,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,104,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_bruto,
+
     --column: cod_orgm_vlr_rndmo_bruto_prdo
     CAST(
         CASE
@@ -6038,6 +6198,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,103,1))
         END AS STRING
     ) AS id_origem_valor_rendimento_mes_passado,
+
     --column: cod_orgm_vlr_rndmo_mes_passado
     CAST(
         CASE
@@ -6055,6 +6216,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,107,1))
         END AS STRING
     ) AS id_origem_valor_seguro_desemprego,
+
     --column: cod_orgm_vlr_seguro_desemprego
     CAST(
         CASE
@@ -6072,6 +6234,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,105,1))
         END AS STRING
     ) AS id_origem_valor_ajuda_doacao,
+
     --column: cod_origem_valor_ajuda_doacao
     CAST(
         CASE
@@ -6089,6 +6252,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,106,1))
         END AS STRING
     ) AS id_origem_valor_aposentadoria,
+
     --column: cod_origem_valor_aposentadoria
     CAST(
         CASE
@@ -6106,6 +6270,7 @@ SELECT
             ELSE TRIM(SUBSTRING(text,43,2))
         END AS STRING
     ) AS id_funcao_principal_trabalho,
+
     --column: cod_principal_trab_memb
     CAST(
         CASE
@@ -6147,7 +6312,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,126,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,126,8))
-        END    ) AS data_integracao_aposentadoria,
+        END
+    ) AS data_integracao_aposentadoria,
 
     --column: dt_intgo_vlr_outra_fonte_rnda
     SAFE.PARSE_DATE(
@@ -6155,7 +6321,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,134,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,134,8))
-        END    ) AS data_integracao_outras_fonte,
+        END
+    ) AS data_integracao_outras_fonte,
 
     --column: dt_intgo_vlr_rndmo_bruto
     SAFE.PARSE_DATE(
@@ -6163,7 +6330,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,118,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,118,8))
-        END    ) AS data_integracao_renda_bruta_12_meses,
+        END
+    ) AS data_integracao_renda_bruta_12_meses,
 
     --column: dt_intgo_vlr_rndmo_mes_passado
     SAFE.PARSE_DATE(
@@ -6171,7 +6339,8 @@ SELECT
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,110,8), r'^\s*$') THEN NULL
             ELSE TRIM(SUBSTRING(text,110,8))
-        END    ) AS data_integracao_emprego_ultimo_mes,
+        END
+    ) AS data_integracao_emprego_ultimo_mes,
 
     --column: ind_val_outras_rendas_memb
     CAST(
@@ -6246,6 +6415,14 @@ SELECT
     ) AS meses_trabalhados_nos_ultimos_12,
 
     --column: val_outras_rendas_memb
+    SAFE_CAST(
+        CASE
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,95,7), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,95,7)) AS INT64) / 1
+        END AS FLOAT64
+    ) AS outras_fontes,
+
+    --column: val_outras_rendas_memb
     CAST(
         CASE
             WHEN REGEXP_CONTAINS(SUBSTRING(text,95,7), r'^\s*$') THEN NULL
@@ -6253,13 +6430,13 @@ SELECT
         END AS STRING
     ) AS outras_fontes_original,
 
-    --column: val_outras_rendas_memb
+    --column: val_remuner_emprego_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,95,7), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,95,7)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,7), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,45,7)) AS INT64) / 1
         END AS FLOAT64
-    ) AS outras_fontes,
+    ) AS remuneracao,
 
     --column: val_remuner_emprego_memb
     CAST(
@@ -6269,13 +6446,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_original,
 
-    --column: val_remuner_emprego_memb
+    --column: val_renda_aposent_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,45,7), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,45,7)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,71,7), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,71,7)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao,
+    ) AS aposentadoria,
 
     --column: val_renda_aposent_memb
     CAST(
@@ -6285,13 +6462,13 @@ SELECT
         END AS STRING
     ) AS aposentadoria_original,
 
-    --column: val_renda_aposent_memb
+    --column: val_renda_bruta_12_meses_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,71,7), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,71,7)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,56,7), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,56,7)) AS INT64) / 1
         END AS FLOAT64
-    ) AS aposentadoria,
+    ) AS remuneracao_bruta,
 
     --column: val_renda_bruta_12_meses_memb
     CAST(
@@ -6301,13 +6478,13 @@ SELECT
         END AS STRING
     ) AS remuneracao_bruta_original,
 
-    --column: val_renda_bruta_12_meses_memb
+    --column: val_renda_doacao_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,56,7), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,56,7)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,63,7), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,63,7)) AS INT64) / 1
         END AS FLOAT64
-    ) AS remuneracao_bruta,
+    ) AS doacoes,
 
     --column: val_renda_doacao_memb
     CAST(
@@ -6317,13 +6494,13 @@ SELECT
         END AS STRING
     ) AS doacoes_original,
 
-    --column: val_renda_doacao_memb
+    --column: val_renda_pensao_alimen_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,63,7), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,63,7)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,87,7), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,87,7)) AS INT64) / 1
         END AS FLOAT64
-    ) AS doacoes,
+    ) AS pensao_alimenticia,
 
     --column: val_renda_pensao_alimen_memb
     CAST(
@@ -6333,13 +6510,13 @@ SELECT
         END AS STRING
     ) AS pensao_alimenticia_original,
 
-    --column: val_renda_pensao_alimen_memb
+    --column: val_renda_seguro_desemp_memb
     SAFE_CAST(
         CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,87,7), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,87,7)) AS INT64) / 1
+            WHEN REGEXP_CONTAINS(SUBSTRING(text,79,7), r'^\s*$') THEN NULL
+            ELSE SAFE_CAST(TRIM(SUBSTRING(text,79,7)) AS INT64) / 1
         END AS FLOAT64
-    ) AS pensao_alimenticia,
+    ) AS seguro_desemprego,
 
     --column: val_renda_seguro_desemp_memb
     CAST(
@@ -6349,16 +6526,8 @@ SELECT
         END AS STRING
     ) AS seguro_desemprego_original,
 
-    --column: val_renda_seguro_desemp_memb
-    SAFE_CAST(
-        CASE
-            WHEN REGEXP_CONTAINS(SUBSTRING(text,79,7), r'^\s*$') THEN NULL
-            ELSE SAFE_CAST( TRIM(SUBSTRING(text,79,7)) AS INT64) / 1
-        END AS FLOAT64
-    ) AS seguro_desemprego,
     SAFE_CAST(versao_layout_particao AS STRING) AS versao_layout,
     SAFE_CAST(data_particao AS DATE) AS data_particao
 FROM `rj-iplanrio.brutos_cadunico_staging.registro_familia`
 WHERE versao_layout_particao = '0629'
     AND SUBSTRING(text,38,2) = '08'
-
