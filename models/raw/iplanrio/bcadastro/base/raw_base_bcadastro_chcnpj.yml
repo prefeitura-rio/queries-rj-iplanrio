@@ -1,0 +1,93 @@
+version: 2
+
+# A versão atual de cada documento do CouchDB do bcadastro, com os campos do documento
+# e o bloco de colunas da versão no fim (macros/bcadastro/bcadastro_versao.sql). Só as
+# colunas da versão e as legadas estão descritas: as outras são os campos do documento,
+# com o nome que têm nele.
+
+models:
+  - name: raw_base_bcadastro_chcnpj
+    description: >
+      Versão atual de cada documento de empresa (CNPJ de 8 dígitos) e de estabelecimento
+      (14) do bcadastro, uma linha por documento. A sucessão de um estabelecimento
+      (documento `<cnpj>-SUCESSAO`) entra na linha dele, em cnpjSucedida e sucessoes, e a
+      versão da linha é a mais recente das duas.
+    columns:
+      - name: couchdb
+        description: >
+          Legado, mantido porque brutos_bcadastro.cnpj o expõe para a API: id, key (igual
+          a id), rev, seq e last_seq do documento na réplica do CouchDB. seq e last_seq
+          mudam quando a réplica é reconstruída e não ordenam as versões: use versao_ordem
+        data_type: struct
+
+      - name: id
+        description: "Id do documento no CouchDB do bcadastro"
+        data_type: string
+
+      - name: version
+        description: >
+          Campo `~version` da versão mais recente entre o documento e a sua sucessão, gravado pelo
+          Hyperledger Fabric (base64). Dele saem bloco e transacao
+        data_type: string
+
+      - name: bloco
+        description: "Bloco do ledger da versão mais recente entre o documento e a sua sucessão"
+        data_type: integer
+
+      - name: transacao
+        description: "Transação, dentro do bloco, da versão mais recente entre o documento e a sua sucessão"
+        data_type: integer
+
+      - name: versao_ordem
+        description: >
+          bloco * 1000000 + transacao. Ordena as versões em uma coluna e serve de cursor
+          incremental: cresce a cada alteração, inclusive uma exclusão
+        data_type: integer
+
+      - name: data_versao
+        description: >
+          Dia da carga do SERPRO em que a versão mais recente foi gravada, pelo primeiro
+          relatório diário gravado depois dela. Nula para uma versão anterior ao primeiro
+          relatório (de 2021) ou posterior ao último
+        data_type: date
+
+      - name: excluido
+        description: >
+          Se o documento foi excluído da base. Um documento excluído mantém os dados da
+          última versão antes da exclusão
+        data_type: boolean
+
+      - name: _prefect_extracted_at
+        description: "Carga da versão mais recente do documento pelo Prefect"
+        data_type: timestamp
+
+      - name: cnaeFiscal
+        description: "CNAE fiscal (atividade principal) do estabelecimento"
+        data_type: string
+
+      - name: cep
+        description: "CEP do estabelecimento"
+        data_type: string
+
+      - name: capitalSocial
+        description: "Capital social da empresa"
+        data_type: integer
+
+      - name: cnae
+        description: "Legado: sempre nulo, o documento não tem esse campo. Use cnaeFiscal"
+        data_type: string
+
+      - name: timestamp
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
+        data_type: string
+
+      - name: language
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
+        data_type: string
+
+      - name: codMunDomic
+        description: >
+          Legado: sempre nulo, como codMunNat, codNatOcup, codOcup, codPaisNac,
+          codPaisRes, codSexo, codSitCad e codUA. São campos do CPF que o documento do
+          CNPJ não tem
+        data_type: string

@@ -113,7 +113,15 @@ with
 
             -- Outros
             couchdb,
-            _prefect_extracted_at  AS _prefect_extracted_at
+            _prefect_extracted_at  AS _prefect_extracted_at,
+
+            -- Versão atual do documento
+            id,
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido
 
         from cnpj_base
     ),
@@ -521,6 +529,14 @@ with
             t._prefect_extracted_at  AS _prefect_extracted_at,
             t.couchdb,
 
+            -- Versão atual do documento
+            t.id,
+            t.bloco,
+            t.transacao,
+            t.versao_ordem,
+            t.data_versao,
+            t.excluido,
+
             -- Joins
             md.municipio_nome as endereco_municipio_nome,
             sc.descricao as situacao_cadastral_descricao,
@@ -675,10 +691,19 @@ with
             -- Metadata
             t.timestamp,
             t.language,
+            t.version,
 
             -- Outros
             t.couchdb,
             t._prefect_extracted_at  AS _prefect_extracted_at,
+
+            -- Versão atual do documento
+            t.id,
+            t.bloco,
+            t.transacao,
+            t.versao_ordem,
+            t.data_versao,
+            t.excluido,
             
             -- descricoes
             {{ proper_br("tipo_orgao_registro_descricao") }}
@@ -702,7 +727,7 @@ with
         from cnpj_base_padronizada
         qualify
             row_number() over (
-                partition by id_cnpj order by data_situacao_cadastral desc
+                partition by id_cnpj order by versao_ordem desc
             )
             = 1
     ),
@@ -806,12 +831,21 @@ with
             socios,
             sucessoes,
 
-            -- Metadata
+            -- Metadata (legado: só os relatórios diários tinham timestamp e language)
             timestamp,
             language,
 
-            -- Outros
+            -- Versão atual do documento
             couchdb,
+            id,
+            version,
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido,
+
+            -- Outros
             _prefect_extracted_at  AS _prefect_extracted_at,
 
             -- Partition

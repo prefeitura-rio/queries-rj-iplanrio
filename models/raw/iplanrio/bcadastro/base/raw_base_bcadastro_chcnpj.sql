@@ -21,14 +21,7 @@
 
 with
     fonte as (
-        select *
-        from {{ source("brutos_bcadastro_staging", "chcnpj_bcadastros") }}
-
-        {% if target.name == "dev" %}
-            where
-                timestamp(_prefect_extracted_at)
-                >= timestamp_sub(current_timestamp(), interval 3 day)
-        {% endif %}
+        {{ bcadastro_versao_atual(source("brutos_bcadastro_staging", "chcnpj_bcadastros")) }}
     ),
 
     fonte_parseada as (
@@ -44,8 +37,13 @@ with
                 as string
             ) as classificacaoCrcContadorPJ,
             nullif(json_value(doc, '$.cnae'), '') as cnae,
-            nullif(json_value(doc, '$.cnaeSecundarias'), '') as cnaeSecundarias,
-            nullif(json_value(doc, '$.cnpj'), '') as cnpj,
+            coalesce(
+                nullif(json_value(doc, '$.cnaeSecundarias'), ''),
+                json_query(doc, '$.cnaeSecundarias')
+            ) as cnaeSecundarias,
+            coalesce(
+                nullif(json_value(doc, '$.cnpj'), ''), split(id, '-')[offset(0)]
+            ) as cnpj,
             nullif(json_value(doc, '$.cnpjSucedida'), '') as cnpjSucedida,
             nullif(json_value(doc, '$.codMunDomic'), '') as codMunDomic,
             nullif(json_value(doc, '$.codMunNat'), '') as codMunNat,
@@ -92,7 +90,6 @@ with
                 safe_cast(nullif(trim(json_value(doc, '$.indicadorMatriz')), '') as int64)
                 as string
             ) as indicadorMatriz,
-            nullif(json_value(doc, '$.language'), '') as language,
             nullif(json_value(doc, '$.logradouro'), '') as logradouro,
             cast(
                 safe_cast(nullif(trim(json_value(doc, '$.motivoSituacao')), '') as int64) as string
@@ -128,7 +125,6 @@ with
             json_extract_array(doc, '$.sucessoes') as sucessoes,
             nullif(json_value(doc, '$.telefone1'), '') as telefone1,
             nullif(json_value(doc, '$.telefone2'), '') as telefone2,
-            nullif(json_value(doc, '$.timestamp'), '') as timestamp,
             nullif(json_value(doc, '$.tipoLogradouro'), '') as tipoLogradouro,
             nullif(json_value(doc, '$.tipoOrgaoRegistro'), '') as tipoOrgaoRegistro,
             json_extract_array(doc, '$.tiposUnidade') as tiposUnidade,
@@ -137,13 +133,86 @@ with
             nullif(json_value(doc, '$.uf'), '') as uf,
             nullif(json_value(doc, '$.ufCrcContadorPF'), '') as ufCrcContadorPF,
             nullif(json_value(doc, '$.ufCrcContadorPJ'), '') as ufCrcContadorPJ,
-            nullif(
-                json_value(replace(to_json_string(doc), '~', ''), '$.version'), ''
-            ) as version,
+
+            -- Campos que faltavam
+            nullif(json_value(doc, '$.cnaeFiscal'), '') as cnaeFiscal,
+            nullif(json_value(doc, '$.cep'), '') as cep,
+            safe_cast(
+                nullif(trim(json_value(doc, '$.capitalSocial')), '') as int64
+            ) as capitalSocial,
+
+            -- Legados: timestamp e language só existiam nos relatórios diários
+            nullif(json_value(doc, '$.timestamp'), '') as timestamp,
+            nullif(json_value(doc, '$.language'), '') as language,
+
+            -- Legado: brutos_bcadastro.cnpj expõe este struct para a API
+            {{ bcadastro_couchdb() }} as couchdb,
+
+            -- Versão atual do documento (macro bcadastro_versao_atual)
+            id,
+            version,
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido,
 
             _prefect_extracted_at AS _prefect_extracted_at
 
         from fonte
+    ),
+
+    -- Os documentos `<cnpj>-SUCESSAO` guardam a sucessão de um estabelecimento: entram
+    -- na linha dele, que fica com a versão mais recente dos dois.
+    sucessao as (
+        select
+            split(id, '-')[offset(0)] as cnpj_sucedido,
+            cnpjSucedida,
+            sucessoes,
+            versao_ordem,
+            data_versao,
+            version
+        from fonte_parseada
+        where id like '%-SUCESSAO'
+    ),
+
+    com_sucessao as (
+        select
+            documento.* replace (
+                coalesce(documento.cnpjSucedida, sucessao.cnpjSucedida) as cnpjSucedida,
+                coalesce(documento.sucessoes, sucessao.sucessoes) as sucessoes,
+                if(
+                    sucessao.versao_ordem > documento.versao_ordem,
+                    sucessao.version,
+                    documento.version
+                ) as version,
+                div(
+                    greatest(
+                        documento.versao_ordem,
+                        coalesce(sucessao.versao_ordem, documento.versao_ordem)
+                    ),
+                    1000000
+                ) as bloco,
+                mod(
+                    greatest(
+                        documento.versao_ordem,
+                        coalesce(sucessao.versao_ordem, documento.versao_ordem)
+                    ),
+                    1000000
+                ) as transacao,
+                greatest(
+                    documento.versao_ordem,
+                    coalesce(sucessao.versao_ordem, documento.versao_ordem)
+                ) as versao_ordem,
+                if(
+                    sucessao.versao_ordem > documento.versao_ordem,
+                    sucessao.data_versao,
+                    documento.data_versao
+                ) as data_versao
+            )
+        from fonte_parseada as documento
+        left join sucessao on documento.cnpj = sucessao.cnpj_sucedido
+        where documento.id not like '%-SUCESSAO'
     ),
 
     dedup as (
@@ -152,9 +221,9 @@ with
         -- a particao usa hash em vez de CAST direto do numero do CNPJ, garantindo que o
         -- resultado seja sempre int64 e caiba no range 0-99999999999999 do partition_by.
             {{ hash_particao("cnpj") }} as cnpj_particao,
-        from fonte_parseada
+        from com_sucessao
         qualify
-            row_number() over (partition by cnpj order by _prefect_extracted_at desc)
+            row_number() over (partition by cnpj order by versao_ordem desc)
             = 1
     )
 

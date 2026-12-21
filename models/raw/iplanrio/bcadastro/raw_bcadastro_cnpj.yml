@@ -432,12 +432,12 @@ models:
         quote: true
 
       - name: timestamp
-        description: Timestamp da extração dos dados.
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
         data_type: string
         quote: true
 
       - name: language
-        description: Código do idioma.
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
         data_type: string
         quote: true
 
@@ -445,6 +445,51 @@ models:
         description: Timestamp da extração dos dados pelo Prefect.
         data_type: timestamp
         quote: true
+
+      - name: couchdb
+        description: >
+          Legado, mantido porque brutos_bcadastro.cnpj o expõe para a API: id, key (igual
+          a id), rev, seq e last_seq do documento na réplica do CouchDB. seq e last_seq
+          mudam quando a réplica é reconstruída e não ordenam as versões: use versao_ordem
+        data_type: struct
+
+      - name: id
+        description: "Id do documento do estabelecimento no CouchDB do bcadastro"
+        data_type: string
+
+      - name: version
+        description: >
+          Campo `~version` da versão mais recente do documento, gravado pelo Hyperledger
+          Fabric (base64). Dele saem bloco e transacao
+        data_type: string
+
+      - name: bloco
+        description: >
+          Bloco do ledger (Hyperledger Fabric) da versão mais recente entre o
+          estabelecimento, a matriz e a sucessão, decodificado do campo `~version`
+        data_type: integer
+
+      - name: transacao
+        description: "Transação, dentro do bloco, da versão mais recente entre o estabelecimento, a matriz e a sucessão"
+        data_type: integer
+
+      - name: versao_ordem
+        description: >
+          bloco * 1000000 + transacao. Ordena as versões em uma coluna e serve de cursor
+          incremental: cresce a cada alteração, inclusive uma exclusão
+        data_type: integer
+
+      - name: data_versao
+        description: >
+          Dia da carga do SERPRO em que a versão mais recente foi gravada, pelo primeiro
+          relatório diário gravado depois dela. Nula fora do período dos relatórios
+        data_type: date
+
+      - name: excluido
+        description: >
+          Se o estabelecimento foi excluído da base. Um estabelecimento excluído mantém os
+          dados da última versão antes da exclusão
+        data_type: boolean
 
 
       - name: cnpj_particao
