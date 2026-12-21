@@ -3,6 +3,14 @@ version: 2
 models:
   - name: mart_czrm__mestre_historico_ordem_servico
     description: '{{ doc("czrm_salesforce__mart__mestre_historico_ordem_servico") }}'
+    data_tests:
+      - dbt_utils.expression_is_true:
+          name: mart_czrm__mestre_historico_ordem_servico__valor_anterior_difere_do_novo
+          description: 'O Salesforce não grava mudança sem mudança. Linha com o valor anterior igual ao novo indica trocas do mesmo instante juntadas errado.'
+          arguments:
+            expression: "valor_anterior != valor_novo"
+          config:
+            severity: warn
     columns:
       - name: os_id
         description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__os_id") }}'
@@ -19,8 +27,8 @@ models:
       - name: numero_os
         description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__numero_os") }}'
         data_type: string
-      - name: numero_protocolo
-        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__numero_protocolo") }}'
+      - name: protocolo_texto
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__protocolo_texto") }}'
         data_type: string
       - name: campo
         description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__campo") }}'
@@ -63,6 +71,12 @@ models:
       - name: ordem
         description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__ordem") }}'
         data_type: int64
+      - name: estado_atual
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__estado_atual") }}'
+        data_type: boolean
       - name: dias_estado
         description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_estado") }}'
+        data_type: int64
+      - name: horas_estado
+        description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__horas_estado") }}'
         data_type: int64

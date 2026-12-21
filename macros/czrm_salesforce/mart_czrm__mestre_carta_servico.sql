@@ -374,15 +374,15 @@ select
 
     -- publicacao e gestao
     t.validation_status,
-    t.first_published_date                       as primeira_publicacao,
-    t.last_published_date                        as ultima_publicacao,
-    t.scheduled_publication_date                 as publicacao_agendada,
-    t.next_review_date                           as proxima_revisao,
+    {{ czrm_datetime_brasilia('t.first_published_date') }} as primeira_publicacao,
+    {{ czrm_datetime_brasilia('t.last_published_date') }} as ultima_publicacao,
+    {{ czrm_datetime_brasilia('t.scheduled_publication_date') }} as publicacao_agendada,
+    {{ czrm_datetime_brasilia('t.next_review_date') }} as proxima_revisao,
     t.content_valid_until                        as validade_conteudo,
     t.content_verified_on                        as verificado_em,
-    t.created_date,
-    t.last_modified_date,
-    t._airbyte_extracted_at
+    {{ czrm_datetime_brasilia('t.created_date') }} as created_date,
+    {{ czrm_datetime_brasilia('t.last_modified_date') }} as last_modified_date,
+    {{ czrm_datetime_brasilia('t._airbyte_extracted_at') }} as _airbyte_extracted_at
 
 from selecionadas t
 left join servico s   on s.id = t.service_catalog_id

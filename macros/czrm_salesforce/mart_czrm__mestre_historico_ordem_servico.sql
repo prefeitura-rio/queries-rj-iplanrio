@@ -6,11 +6,16 @@ hist as (
     select
         work_order_id,
         field,
-        data_type,
+        case
+            when data_type = 'EntityId' then 'id'
+            when data_type = 'Text' then 'texto'
+            when data_type in ('DateTime', 'Date') then 'data'
+            else 'outro'
+        end as familia,
         old_value,
         new_value,
         created_by_id,
-        datetime(timestamp(created_date), 'America/Sao_Paulo') as created_date,
+        {{ czrm_datetime_brasilia('created_date') }} as created_date,
         id
     from {{ ref(ref_prefix ~ 'work_order_history') }}
     where not coalesce(is_deleted, false)
@@ -78,24 +83,73 @@ alvo as (
     from fila
 ),
 
--- Para campos de lookup o Salesforce grava DUAS linhas no mesmo instante:
--- uma 'EntityId' (o ID) e uma 'Text' (o rótulo). Aqui viram uma linha só.
+-- Duas trocas do mesmo campo na mesma transação chegam com o mesmo instante,
+-- por exemplo o dono que passa de um usuário para uma fila e da fila para outro
+-- usuário. Dentro de OS, campo, instante e família do valor, a troca inicial é
+-- a que tem um valor anterior que nenhuma outra troca deixou, e a final é a que
+-- deixa um valor que nenhuma outra troca recebe.
+elo as (
+    select
+        work_order_id,
+        field,
+        familia,
+        old_value,
+        new_value,
+        created_by_id,
+        created_date,
+        id,
+        coalesce(
+            old_value not in unnest(array_agg(new_value ignore nulls) over grupo), true
+        ) as inicio,
+        coalesce(
+            new_value not in unnest(array_agg(old_value ignore nulls) over grupo), true
+        ) as fim
+    from hist
+    window grupo as (partition by work_order_id, field, created_date, familia)
+),
+
+-- Marca uma troca inicial e uma final por grupo. Quando o encadeamento não
+-- aponta nenhuma, como numa ida e volta no mesmo instante, vale a ordem do Id.
+ponta as (
+    select
+        work_order_id,
+        field,
+        familia,
+        old_value,
+        new_value,
+        created_by_id,
+        created_date,
+        id,
+        row_number() over (
+            partition by work_order_id, field, created_date, familia
+            order by inicio desc, id
+        ) = 1 as primeira,
+        row_number() over (
+            partition by work_order_id, field, created_date, familia
+            order by fim desc, id desc
+        ) = 1 as ultima
+    from elo
+),
+
+-- Para campos de lookup o Salesforce grava duas linhas no mesmo instante:
+-- uma 'EntityId' (o ID) e uma 'Text' (o rótulo). Aqui viram uma linha só, com
+-- o valor anterior da troca inicial e o valor novo da troca final.
 mudanca as (
     select
         work_order_id,
         field,
         created_date,
-        min(id)                                                       as id,
-        max(if(data_type = 'EntityId', old_value, null))              as id_anterior,
-        max(if(data_type = 'EntityId', new_value, null))              as id_novo,
-        max(if(data_type = 'Text', old_value, null))                  as texto_anterior,
-        max(if(data_type = 'Text', new_value, null))                  as texto_novo,
-        max(if(data_type in ('DateTime', 'Date'), old_value, null))   as data_txt_anterior,
-        max(if(data_type in ('DateTime', 'Date'), new_value, null))   as data_txt_novo,
-        max(if(data_type not in ('EntityId', 'Text', 'DateTime', 'Date'), old_value, null)) as outro_anterior,
-        max(if(data_type not in ('EntityId', 'Text', 'DateTime', 'Date'), new_value, null)) as outro_novo,
-        max(created_by_id)                                            as created_by_id
-    from hist
+        min(id)                                                      as id,
+        max(if(familia = 'id' and primeira, old_value, null))        as id_anterior,
+        max(if(familia = 'id' and ultima, new_value, null))          as id_novo,
+        max(if(familia = 'texto' and primeira, old_value, null))     as texto_anterior,
+        max(if(familia = 'texto' and ultima, new_value, null))       as texto_novo,
+        max(if(familia = 'data' and primeira, old_value, null))      as data_txt_anterior,
+        max(if(familia = 'data' and ultima, new_value, null))        as data_txt_novo,
+        max(if(familia = 'outro' and primeira, old_value, null))     as outro_anterior,
+        max(if(familia = 'outro' and ultima, new_value, null))       as outro_novo,
+        max(created_by_id)                                           as created_by_id
+    from ponta
     group by work_order_id, field, created_date
 ),
 
@@ -123,8 +177,22 @@ enriquecido as (
         lookup_novo.name                                                   as nome_novo,
         lookup_anterior.orgao                                              as orgao_anterior,
         lookup_novo.orgao                                                  as orgao_novo,
-        datetime(safe_cast(m.data_txt_anterior as timestamp), 'America/Sao_Paulo')   as data_anterior,
-        datetime(safe_cast(m.data_txt_novo as timestamp), 'America/Sao_Paulo') as data_novo
+        -- Campo Date chega só com o dia e fica nele, à meia-noite. Campo DateTime
+        -- chega em UTC e é convertido para Brasília.
+        if(
+            regexp_contains(m.data_txt_anterior, r'^\d{4}-\d{2}-\d{2}$'),
+            datetime(safe_cast(m.data_txt_anterior as date)),
+            datetime(safe_cast(m.data_txt_anterior as timestamp), 'America/Sao_Paulo')
+        )                                                                  as data_anterior,
+        if(
+            regexp_contains(m.data_txt_novo, r'^\d{4}-\d{2}-\d{2}$'),
+            datetime(safe_cast(m.data_txt_novo as date)),
+            datetime(safe_cast(m.data_txt_novo as timestamp), 'America/Sao_Paulo')
+        )                                                                  as data_novo,
+        lead(m.created_date) over (
+            partition by m.work_order_id, m.field
+            order by m.created_date
+        )                                                                  as proxima_mudanca_em
     from mudanca m
     left join alvo lookup_anterior on lookup_anterior.field = m.field and lookup_anterior.id = m.id_anterior
     left join alvo lookup_novo     on lookup_novo.field     = m.field and lookup_novo.id     = m.id_novo
@@ -133,7 +201,7 @@ enriquecido as (
 select
     e.work_order_id                                             as os_id,
     os.work_order_number                                        as numero_os,
-    p.protocolo_texto                                           as numero_protocolo,
+    p.protocolo_texto,
     e.field                                                     as campo,
     e.tipo                                                      as tipo_valor,
     coalesce(e.id_anterior, e.texto_anterior, e.data_txt_anterior, e.outro_anterior)    as valor_anterior,
@@ -150,14 +218,18 @@ select
         partition by e.work_order_id
         order by e.created_date, e.id
     )                                                           as ordem,
+    -- O estado atual, que ainda não tem mudança seguinte, conta até agora.
+    e.proxima_mudanca_em is null                                as estado_atual,
     date_diff(
-        lead(e.created_date) over (
-            partition by e.work_order_id, e.field
-            order by e.created_date
-        ),
+        coalesce(e.proxima_mudanca_em, current_datetime('America/Sao_Paulo')),
         e.created_date,
         day
-    )                                                           as dias_estado
+    )                                                           as dias_estado,
+    datetime_diff(
+        coalesce(e.proxima_mudanca_em, current_datetime('America/Sao_Paulo')),
+        e.created_date,
+        hour
+    )                                                           as horas_estado
 
 from enriquecido e
 left join os          on os.id = e.work_order_id

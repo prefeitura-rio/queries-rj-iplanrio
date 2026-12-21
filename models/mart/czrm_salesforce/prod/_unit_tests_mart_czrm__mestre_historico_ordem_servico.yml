@@ -1,0 +1,41 @@
+version: 2
+
+unit_tests:
+  - name: ut_mestre_historico_ordem_servico_trocas_no_mesmo_instante
+    description: |
+      O dono da OS passa de um usuário para uma fila e da fila para outro usuário
+      na mesma transação, e o Salesforce grava as quatro linhas com o mesmo
+      instante. A mart publica uma linha só, com o dono anterior da primeira
+      troca e o dono novo da última. Os Ids das linhas estão fora da ordem das
+      trocas, e a fila vem depois dos dois usuários na ordem alfabética: o
+      resultado tem que sair do encadeamento, e não da ordem.
+    model: mart_czrm__mestre_historico_ordem_servico
+    given:
+      - input: ref('raw_czrm__work_order_history')
+        rows:
+          - {id: h1, work_order_id: os1, field: Owner, data_type: EntityId, old_value: 00GZ, new_value: 005B, created_date: "2026-03-10 15:00:00", created_by_id: 005A}
+          - {id: h2, work_order_id: os1, field: Owner, data_type: Text, old_value: Zeladoria, new_value: Bruno, created_date: "2026-03-10 15:00:00", created_by_id: 005A}
+          - {id: h3, work_order_id: os1, field: Owner, data_type: EntityId, old_value: 005A, new_value: 00GZ, created_date: "2026-03-10 15:00:00", created_by_id: 005A}
+          - {id: h4, work_order_id: os1, field: Owner, data_type: Text, old_value: Ana, new_value: Zeladoria, created_date: "2026-03-10 15:00:00", created_by_id: 005A}
+          - {id: h5, work_order_id: os1, field: Status, data_type: DynamicEnum, old_value: Aberta, new_value: Fechada, created_date: "2026-03-11 02:30:00", created_by_id: 005A}
+      - input: ref('raw_czrm__work_order')
+        rows:
+          - {id: os1, work_order_number: "00000001", case_id: c1}
+      - input: ref('raw_czrm__service_case')
+        rows:
+          - {id: c1, protocolo_texto: RIO-2026-00000001}
+      - input: ref('raw_czrm__user')
+        rows:
+          - {id: 005A, name: Ana}
+          - {id: 005B, name: Bruno}
+      - input: ref('raw_czrm__queue_group')
+        rows:
+          - {id: 00GZ, name: Zeladoria}
+      - input: ref('raw_czrm__organizational_unity')
+        rows: []
+      - input: ref('raw_czrm__neighborhood')
+        rows: []
+    expect:
+      rows:
+        - {os_id: os1, protocolo_texto: RIO-2026-00000001, campo: Owner, tipo_valor: Lookup, valor_anterior: 005A, valor_novo: 005B, nome_anterior: Ana, nome_novo: Bruno, alterado_em: "2026-03-10 12:00:00", ordem: 1}
+        - {os_id: os1, protocolo_texto: RIO-2026-00000001, campo: Status, tipo_valor: Texto, valor_anterior: Aberta, valor_novo: Fechada, alterado_em: "2026-03-10 23:30:00", ordem: 2}

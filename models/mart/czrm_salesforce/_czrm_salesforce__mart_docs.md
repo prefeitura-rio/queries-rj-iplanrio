@@ -7,15 +7,15 @@ Tabela mestra de ordens de serviço: 1 linha por OS, com o protocolo desnormaliz
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__mestre_carta_servico %}
-Carta de serviço do portal. 1 linha por versão de artigo do tipo `Carta_de_Servico` (`Knowledge__kav`), sem versões duplicadas e sem registros deletados. Mantém todas as versões publicadas (a vigente e as anteriores), o rascunho mais recente quando é posterior à versão publicada ou o artigo nunca foi publicado, e o arquivado mais recente só quando não há versão publicada. Datas e horas em horário de Brasília (America/Sao_Paulo), como no raw `knowledge_article`.
+Carta de serviço do portal. 1 linha por versão de artigo do tipo `Carta_de_Servico` (`Knowledge__kav`), sem versões duplicadas e sem registros deletados. Mantém todas as versões publicadas (a vigente e as anteriores), o rascunho mais recente quando é posterior à versão publicada ou o artigo nunca foi publicado, e o arquivado mais recente só quando não há versão publicada. Datas e horas em horário de Brasília (America/Sao_Paulo), convertidas do UTC que o raw `knowledge_article` grava.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__mestre_pesquisa_satisfacao %}
-Pesquisa de satisfação quebrada por resposta. 1 linha por resposta (`CSAT_Answers__c`) não deletada, de pesquisas (`CSAT__c`) não deletadas cujo nome está em `czrm_csat_pesquisa` (um nome ou uma lista; padrão: CSAT 1746). Traz a pesquisa, o protocolo, a OS e o caso avaliados, o responsável pelo atendimento, a UO dona do serviço, a UO que atendeu a OS e a pergunta respondida. Os campos da pesquisa se repetem em todas as respostas dela. Datas e horas em horário de Brasília (America/Sao_Paulo).
+Pesquisa de satisfação quebrada por resposta. 1 linha por resposta (`CSAT_Answers__c`) não deletada, de pesquisas (`CSAT__c`) não deletadas cujo nome está em `czrm_csat_pesquisa` (um nome ou uma lista; padrão: CSAT 1746). Traz a pesquisa, o protocolo, a OS e o caso avaliados, o responsável pelo atendimento, a UO dona do serviço, a UO que atendeu a OS, a origem de cada uma das duas UOs e a pergunta respondida. Os campos da pesquisa se repetem em todas as respostas dela. Datas e horas em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__mestre_historico_ordem_servico %}
-Histórico de mudanças de campo das ordens de serviço (`WorkOrderHistory`). 1 linha por OS, campo e instante da mudança: as duas linhas que o Salesforce grava para campos de lookup (`EntityId` com o ID e `Text` com o rótulo) viram uma só. Registros deletados ficam de fora. Datas e horas em horário de Brasília (America/Sao_Paulo).
+Histórico de mudanças de campo das ordens de serviço (`WorkOrderHistory`). 1 linha por OS, campo e instante da mudança: as duas linhas que o Salesforce grava para campos de lookup (`EntityId` com o ID e `Text` com o rótulo) viram uma só. Quando o mesmo campo muda mais de uma vez no mesmo instante, a linha traz o valor anterior da primeira troca e o valor novo da última, e o estado intermediário não aparece. Registros deletados ficam de fora. Datas e horas em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__andamento_id %}
@@ -79,7 +79,7 @@ Nome do usuário que criou o registro.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__data_hora %}
-Data do andamento: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nunca nula. Em horário de Brasília (America/Sao_Paulo).
+Data do andamento: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nunca nula. Quando o órgão informa a data sem hora, o valor fica à meia-noite do dia informado. Quando informa com hora, sai em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__descricao %}
@@ -123,7 +123,7 @@ Nome da fila responsável pela OS. Preenchido apenas quando o dono é um grupo; 
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__informado_em %}
-Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM. Em horário de Brasília (America/Sao_Paulo).
+Data/hora informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM. Quando o órgão informa a data sem hora, o valor fica à meia-noite do dia informado. Quando informa com hora, sai em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__latitude %}
@@ -351,11 +351,11 @@ Código do andamento mais recente (`WorkOrderUpdate__c.Name`, formato `AOS-00000
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_em %}
-Data do andamento mais recente: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nula quando a OS não tem andamento fora de Rascunho. Em horário de Brasília (America/Sao_Paulo).
+Data do andamento mais recente: `coalesce(data_hora_andamento, created_date)`. Usa a data informada pelo órgão quando existe e a criação do registro quando não. Nula quando a OS não tem andamento fora de Rascunho. Quando o órgão informa a data sem hora, o valor fica à meia-noite do dia informado. Quando informa com hora, sai em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_informado_em %}
-Data/hora crua informada pelo órgão (`Data_Hora_Andamento__c`). Nula nos andamentos criados no CRM. Em horário de Brasília (America/Sao_Paulo).
+Data/hora informada pelo órgão (`Data_Hora_Andamento__c`) no andamento mais recente. Nula nos andamentos criados no CRM. Quando o órgão informa a data sem hora, o valor fica à meia-noite do dia informado. Quando informa com hora, sai em horário de Brasília (America/Sao_Paulo).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__ultimo_andamento_publicado_em %}
@@ -635,15 +635,15 @@ Data/hora em que o cidadão respondeu a pesquisa (`Data_da_resposta__c`), em hor
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__protocolo %}
-Número do protocolo em texto, como informado na pesquisa (`Protocol__c`).
+Protocolo em texto, como informado na pesquisa (`Protocol__c`). Chega em dois formatos: o oficial (ex.: `RIO-2026-00087600`) e só o número. Pode vir vazio. Para juntar com as outras marts, use `numero_protocolo`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__caso_avaliado_id %}
 Id do caso avaliado (`Caso_avaliado__c`).
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__numero_caso %}
-Número do caso avaliado (`Case.CaseNumber`). Nulo se o caso não existe ou foi deletado.
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__numero_protocolo %}
+Número do protocolo do caso avaliado (`Case.CaseNumber`), o mesmo conteúdo de `numero_protocolo` na `mestre_ordem_servico` e na `mestre_andamento`. Nulo se o caso não existe ou foi deletado.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__os_avaliada_id %}
@@ -674,6 +674,10 @@ Id do usuário responsável pelo atendimento avaliado (`Responsavel_pelo_atendim
 Nome do usuário responsável pelo atendimento (`User.Name`).
 {% enddocs %}
 
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_servico_origem %}
+De onde veio a UO dona do serviço: `pesquisa`, quando o campo `Service_Unit__c` da pesquisa está preenchido, ou `catalogo`, quando vem da UO responsável pelo serviço da OS (`Service_Catalog__c.Responsible_Org_Unit__c`). Nulo quando a pesquisa não tem nenhuma das duas.
+{% enddocs %}
+
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_servico_sigla %}
 Sigla da UO dona do serviço (`Service_Unit__c`, N1). Nas pesquisas sem o campo preenchido, usa a UO responsável pelo serviço da OS no catálogo (`Service_Catalog__c.Responsible_Org_Unit__c`).
 {% enddocs %}
@@ -684,6 +688,10 @@ Nome da UO dona do serviço (`Service_Unit__c`, N1). Nas pesquisas sem o campo p
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__orgao_servico %}
 Órgão central (`main_organizational_unit`) da UO dona do serviço, com a mesma regra de `uo_servico_sigla`.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_atendimento_origem %}
+De onde veio a UO que atendeu: `pesquisa`, quando o campo `Attending_Unit__c` da pesquisa está preenchido, ou `os`, quando vem da UO atribuída à OS hoje (`WorkOrder.Assigned_UO__c`), que pode não ser a que atendeu na época. Nulo quando a pesquisa não tem nenhuma das duas.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_pesquisa_satisfacao__uo_atendimento_sigla %}
@@ -738,8 +746,8 @@ OS alterada (`WorkOrderId`).
 Número da OS (`WorkOrder.WorkOrderNumber`). Nulo se a OS foi deletada.
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__numero_protocolo %}
-Número do protocolo do caso da OS (`Case.Protocolo_Texto__c`). Nulo se a OS ou o caso foram deletados.
+{% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__protocolo_texto %}
+Número do protocolo do caso da OS no formato oficial (`Case.Protocolo_Texto__c`, ex.: `RIO-2026-00087600`), o mesmo conteúdo de `protocolo_texto` na `mestre_ordem_servico`. Nulo se a OS ou o caso foram deletados.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__campo %}
@@ -751,11 +759,11 @@ Natureza do valor: `Lookup` quando há linha `EntityId`, `Data` quando o valor �
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__valor_anterior %}
-Valor anterior sem tratamento, na ordem de prioridade: ID (lookup), texto, data em texto ou outro tipo.
+Valor anterior sem tratamento, na ordem de prioridade: ID (lookup), texto, data em texto ou outro tipo. Com mais de uma troca do campo no mesmo instante, é o valor anterior da primeira.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__valor_novo %}
-Valor novo sem tratamento, na mesma ordem de prioridade de `valor_anterior`.
+Valor novo sem tratamento, na mesma ordem de prioridade de `valor_anterior`. Com mais de uma troca do campo no mesmo instante, é o valor novo da última.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__nome_anterior %}
@@ -775,11 +783,11 @@ Nome do valor novo, com a mesma regra de `nome_anterior`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__data_anterior %}
-Valor anterior convertido para data/hora em horário de Brasília (America/Sao_Paulo), nos campos `DateTime` e `Date` (ex.: `SLA_Target_Date__c`). Nulo se não é data ou não converte.
+Valor anterior convertido para data/hora, nos campos `DateTime` e `Date`. O campo `DateTime` (ex.: `SLA_Target_Date__c`) sai em horário de Brasília (America/Sao_Paulo). O campo `Date` fica no dia gravado, à meia-noite. Nulo se não é data ou não converte.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__data_novo %}
-Valor novo convertido para data/hora em horário de Brasília (America/Sao_Paulo), nos campos `DateTime` e `Date`. Quando `campo` é `SLA_Target_Date__c`, é a previsão de fechamento. Nulo se não é data ou não converte.
+Valor novo convertido para data/hora, com a mesma regra de `data_anterior`. Quando `campo` é `SLA_Target_Date__c`, é a previsão de fechamento. Nulo se não é data ou não converte.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__alterado_em %}
@@ -794,8 +802,16 @@ Nome do usuário que fez a mudança (`User.Name` de `CreatedById`).
 Posição da mudança na linha do tempo da OS, considerando todos os campos, ordenada por `alterado_em`.
 {% enddocs %}
 
+{% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__estado_atual %}
+Verdadeiro na última mudança do campo na OS, que é o estado em que o campo está agora.
+{% enddocs %}
+
 {% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__dias_estado %}
-Diferença em dias de calendário entre esta mudança e a próxima mudança do mesmo campo na mesma OS. Nulo na última mudança do campo.
+Dias de calendário em que o campo ficou neste estado: da mudança até a próxima mudança do mesmo campo na mesma OS. No estado atual (`estado_atual`), conta até o momento em que a tabela foi construída. Conta viradas de dia, e não períodos de 24 horas: para duração, use `horas_estado`.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__mestre_historico_ordem_servico__horas_estado %}
+Horas cheias em que o campo ficou neste estado, com a mesma regra de `dias_estado`. No estado atual (`estado_atual`), conta até o momento em que a tabela foi construída.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__protocolo_texto %}
@@ -846,8 +862,8 @@ Quantidade de reiterações da OS (`WorkOrder_Relationship__c` tipo `Reiteracao`
 Número da OS que originou esta (vínculo em que esta OS é a `wo_relacionada` e o tipo não é `Equivalencia`). Nulo quando não há vínculo. Se houver mais de um vínculo, usa o mais recente.
 {% enddocs %}
 
-{% docs czrm_salesforce__mart__col__protocolo_origem_numero %}
-Número do protocolo (`Protocolo_Texto__c`) da OS de origem.
+{% docs czrm_salesforce__mart__col__protocolo_texto_origem %}
+Número do protocolo da OS de origem no formato oficial (`Protocolo_Texto__c`, ex.: `RIO-2026-00087600`). Não confundir com `protocolo_origem`, que é o canal de origem do protocolo desta OS.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__descricao_os_origem %}

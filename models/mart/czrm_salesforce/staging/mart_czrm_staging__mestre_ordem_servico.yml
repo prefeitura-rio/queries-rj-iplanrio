@@ -256,9 +256,9 @@ models:
       - name: os_origem_numero
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__os_origem_numero") }}'
-      - name: protocolo_origem_numero
+      - name: protocolo_texto_origem
         data_type: string
-        description: '{{ doc("czrm_salesforce__mart__col__protocolo_origem_numero") }}'
+        description: '{{ doc("czrm_salesforce__mart__col__protocolo_texto_origem") }}'
       - name: descricao_os_origem
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__descricao_os_origem") }}'

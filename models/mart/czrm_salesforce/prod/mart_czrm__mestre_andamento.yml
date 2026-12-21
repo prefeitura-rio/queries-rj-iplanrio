@@ -49,6 +49,14 @@ models:
       - name: informado_em
         data_type: datetime
         description: '{{ doc("czrm_salesforce__mart__col__informado_em") }}'
+        data_tests:
+          - dbt_utils.expression_is_true:
+              name: mart_czrm__mestre_andamento__informado_em__sem_21h_em_ponto
+              description: 'Valor às 21:00:00 em ponto é data sem hora convertida de UTC, que caiu no dia anterior.'
+              arguments:
+                expression: "is null or time(informado_em) != time '21:00:00'"
+              config:
+                severity: warn
       - name: situacao
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__situacao") }}'

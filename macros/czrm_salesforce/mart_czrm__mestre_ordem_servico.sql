@@ -159,8 +159,11 @@ ultimo_andamento as (
         u.status_normalizado                          as status_orgao,
         u.status                                      as situacao,
         u.modified_comments                           as relato,
-        coalesce(u.data_hora_andamento, u.created_date) as ocorrido_em,
-        u.data_hora_andamento                         as informado_em,
+        coalesce(
+            {{ czrm_datetime_brasilia_data_informada('u.data_hora_andamento') }},
+            {{ czrm_datetime_brasilia('u.created_date') }}
+        )                                             as ocorrido_em,
+        {{ czrm_datetime_brasilia_data_informada('u.data_hora_andamento') }} as informado_em,
         u.publication_datetime                        as publicado_em
     from {{ ref(ref_prefix ~ 'work_order_update') }} u
     left join {{ ref(ref_prefix ~ 'work_order_update_event') }} e
@@ -243,8 +246,8 @@ select
     os.work_order_number         as numero_os,
     p.case_number                as numero_protocolo,
     p.protocolo_texto,
-    datetime(timestamp(os.created_date), 'America/Sao_Paulo') as criado_em,
-    datetime(timestamp(os.system_modstamp), 'America/Sao_Paulo') as atualizado_em,
+    {{ czrm_datetime_brasilia('os.created_date') }} as criado_em,
+    {{ czrm_datetime_brasilia('os.system_modstamp') }} as atualizado_em,
 
     -- status e classificação
     os.status,
@@ -281,8 +284,8 @@ select
     criador.name                 as criado_por,
 
     -- datas
-    datetime(timestamp(os.data_fechamento), 'America/Sao_Paulo') as fechada_em,
-    datetime(timestamp(os.sla_target_date), 'America/Sao_Paulo') as sla_prazo,
+    {{ czrm_datetime_brasilia('os.data_fechamento') }} as fechada_em,
+    {{ czrm_datetime_brasilia('os.sla_target_date') }} as sla_prazo,
 
     -- local
     os.public_way                as logradouro,
@@ -321,21 +324,21 @@ select
     p.subject                    as protocolo_assunto,
     p.origin                     as protocolo_origem,
     p.priority                   as protocolo_prioridade,
-    datetime(timestamp(p.created_date), 'America/Sao_Paulo') as protocolo_criado_em,
-    datetime(timestamp(p.closed_date), 'America/Sao_Paulo') as protocolo_fechado_em,
+    {{ czrm_datetime_brasilia('p.created_date') }} as protocolo_criado_em,
+    {{ czrm_datetime_brasilia('p.closed_date') }} as protocolo_fechado_em,
     p.is_closed                  as protocolo_fechado,
 
     -- último andamento
     coalesce(a.qtd_andamentos, 0)  as qtd_andamentos,
-    datetime(timestamp(ult.ocorrido_em), 'America/Sao_Paulo') as ultimo_andamento_em,
+    ult.ocorrido_em                as ultimo_andamento_em,
     ult.codigo                     as ultimo_andamento,
     ult.tipo                       as ultimo_andamento_tipo,
     ult.evento                     as ultimo_andamento_evento,
     ult.status_orgao               as ultimo_andamento_status,
     ult.situacao                   as ultimo_andamento_situacao,
-    datetime(timestamp(ult.informado_em), 'America/Sao_Paulo') as ultimo_andamento_informado_em,
+    ult.informado_em               as ultimo_andamento_informado_em,
     ult.relato                     as ultimo_andamento_relato,
-    datetime(timestamp(ult.publicado_em), 'America/Sao_Paulo') as ultimo_andamento_publicado_em,
+    {{ czrm_datetime_brasilia('ult.publicado_em') }} as ultimo_andamento_publicado_em,
 
     -- vínculos
     pai.work_order_number          as os_pai_numero,
@@ -343,7 +346,7 @@ select
     os.is_equivalencia             as e_equivalencia,
     coalesce(reit.qtd, 0)          as qtd_reiteracoes,
     org.os_origem_numero,
-    org.protocolo_origem           as protocolo_origem_numero,
+    org.protocolo_origem           as protocolo_texto_origem,
     org.descricao_os_origem,
 
     -- formulário

@@ -2897,6 +2897,14 @@ models:
       - name: service_unit_id
         description: '{{ doc("czrm_salesforce__col__service_unit_id") }}'
         data_type: string
+        data_tests:
+          - relationships:
+              name: raw_czrm__csat__service_unit_id__relationships
+              arguments:
+                to: ref('raw_czrm__organizational_unity')
+                field: id
+              config:
+                severity: warn
       - name: attending_unit_id
         description: '{{ doc("czrm_salesforce__col__attending_unit_id") }}'
         data_type: string
@@ -2974,6 +2982,10 @@ models:
         description: '{{ doc("czrm_salesforce__col__pesquisa_satisfacao_id") }}'
         data_type: string
         data_tests:
+          - not_null:
+              name: raw_czrm__csat_answer__pesquisa_satisfacao_id__not_null
+              config:
+                severity: error
           - relationships:
               name: raw_czrm__csat_answer__pesquisa_satisfacao_id__relationships
               config:
@@ -3495,6 +3507,14 @@ models:
       - name: work_order_id
         description: "OS alterada (`WorkOrderId`)"
         data_type: string
+        data_tests:
+          - relationships:
+              name: raw_czrm__work_order_history__work_order_id__relationships
+              arguments:
+                to: ref('raw_czrm__work_order')
+                field: id
+              config:
+                severity: warn
       - name: field
         description: "Campo alterado (`Field`), por exemplo `Assigned_UO__c`, `Owner`, `SLA_Target_Date__c`, `Status` ou `created`"
         data_type: string
