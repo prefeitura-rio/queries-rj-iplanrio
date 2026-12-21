@@ -99,10 +99,10 @@ elo as (
         created_date,
         id,
         coalesce(
-            old_value not in unnest(array_agg(new_value ignore nulls) over grupo), true
+            old_value not in unnest(array_agg(new_value) over grupo), true
         ) as inicio,
         coalesce(
-            new_value not in unnest(array_agg(old_value ignore nulls) over grupo), true
+            new_value not in unnest(array_agg(old_value) over grupo), true
         ) as fim
     from hist
     window grupo as (partition by work_order_id, field, created_date, familia)

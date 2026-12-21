@@ -6,11 +6,12 @@ models:
     data_tests:
       - dbt_utils.expression_is_true:
           name: mart_czrm__mestre_historico_ordem_servico__valor_anterior_difere_do_novo
-          description: 'O Salesforce não grava mudança sem mudança. Linha com o valor anterior igual ao novo indica trocas do mesmo instante juntadas errado.'
+          description: 'Troca de dono, UO ou bairro com o valor anterior igual ao novo indica trocas do mesmo instante juntadas errado. Campo de data fica fora: o prazo que vai e volta no mesmo instante sai, corretamente, com os dois valores iguais.'
           arguments:
             expression: "valor_anterior != valor_novo"
           config:
             severity: warn
+            where: "tipo_valor = 'Lookup'"
     columns:
       - name: os_id
         description: '{{ doc("czrm_salesforce__mart__col__mestre_historico_ordem_servico__os_id") }}'
