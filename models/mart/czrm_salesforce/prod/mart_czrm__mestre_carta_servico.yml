@@ -22,6 +22,11 @@ models:
         data_tests:
           - not_null
           - unique:
+              name: mart_czrm__mestre_carta_servico__knowledge_article_id__unique
+              description: 'Hoje há uma linha por artigo. O aviso dispara quando a origem passar a trazer mais de uma versão do mesmo artigo.'
+              config:
+                severity: warn
+          - unique:
               name: mart_czrm__mestre_carta_servico__knowledge_article_id__vigente_unique
               description: 'No máximo uma versão vigente por artigo.'
               config:
