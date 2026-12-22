@@ -38,4 +38,4 @@ unit_tests:
     expect:
       rows:
         - {os_id: os1, protocolo_texto: RIO-2026-00000001, campo: Owner, tipo_valor: Lookup, valor_anterior: 005A, valor_novo: 005B, nome_anterior: Ana, nome_novo: Bruno, alterado_em: "2026-03-10 12:00:00", ordem: 1}
-        - {os_id: os1, protocolo_texto: RIO-2026-00000001, campo: Status, tipo_valor: Texto, valor_anterior: Aberta, valor_novo: Fechada, alterado_em: "2026-03-10 23:30:00", ordem: 2}
+        - {os_id: os1, protocolo_texto: RIO-2026-00000001, campo: Status, tipo_valor: Texto, valor_anterior: Aberta, valor_novo: Fechada, nome_anterior: null, nome_novo: null, alterado_em: "2026-03-10 23:30:00", ordem: 2}
