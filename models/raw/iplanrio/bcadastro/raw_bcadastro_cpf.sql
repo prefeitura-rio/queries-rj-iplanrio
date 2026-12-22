@@ -17,16 +17,7 @@
 }}
 
 with
-    fonte as (
-        select *
-        from {{ source("brutos_bcadastro_staging", "chcpf_bcadastros") }}
-
-        {% if target.name == "dev" %}
-            where
-                timestamp(_prefect_extracted_at)
-                >= timestamp_sub(current_timestamp(), interval 3 day)
-        {% endif %}
-    ),
+    fonte as (select * from {{ ref("raw_base_bcadastro_chcpf") }}),
 
     municipio_bd as (
         select id_municipio_rf, nome as municipio_nome
@@ -41,78 +32,69 @@ with
     fonte_parseada as (
         select
             -- Primary key
-            nullif(json_value(doc, '$.cpfId'), "") as cpf_id,
+            cpfId as cpf_id,
 
             -- Foreign keys
-            nullif(json_value(doc, '$.codMunDomic'), "") as id_municipio_domicilio,
-            nullif(json_value(doc, '$.codMunNat'), "") as id_nascimento_municipio,
-            nullif(json_value(doc, '$.codPaisNac'), "") as id_pais_nascimento,
-            nullif(json_value(doc, '$.codPaisRes'), "") as id_pais_residencia,
-            nullif(json_value(doc, '$.codNatOcup'), "") as id_natureza_ocupacao,
-            nullif(json_value(doc, '$.codOcup'), "") as id_ocupacao,
-            nullif(json_value(doc, '$.codUA'), "") as id_ua,
+            codMunDomic as id_municipio_domicilio,
+            codMunNat as id_nascimento_municipio,
+            codPaisNac as id_pais_nascimento,
+            codPaisRes as id_pais_residencia,
+            codNatOcup as id_natureza_ocupacao,
+            codOcup as id_ocupacao,
+            codUA as id_ua,
 
             -- Person data
-            nullif(json_value(doc, '$.nomeContribuinte'), "") as nome,
-            nullif(json_value(doc, '$.nomeSocial'), "") as nome_social,
-            nullif(json_value(doc, '$.nomeMae'), "") as mae_nome,
+            nomeContribuinte as nome,
+            nomeSocial as nome_social,
+            nomeMae as mae_nome,
 
             -- Dates
-            safe.parse_date(
-                '%Y%m%d', nullif(json_value(doc, '$.dtNasc'), "")
-            ) as nascimento_data,
-            safe.parse_date(
-                '%Y%m%d', nullif(json_value(doc, '$.dtInscricao'), "")
-            ) as inscricao_data,
-            safe.parse_date(
-                '%Y%m%d', nullif(json_value(doc, '$.dtUltAtualiz'), "")
-            ) as atualizacao_data,
+            dtNasc as nascimento_data,
+            dtInscricao as inscricao_data,
+            dtUltAtualiz as atualizacao_data,
 
             -- Status and demographics
-            nullif(json_value(doc, '$.codSitCad'), "") as id_situacao_cadastral,
-            nullif(json_value(doc, '$.codSexo'), "") as id_sexo,
-            nullif(json_value(doc, '$.anoObito'), "") as obito_ano,
-            nullif(json_value(doc, '$.indEstrangeiro'), "") as indicativo_estrangeiro,
-            nullif(json_value(doc, '$.indResExt'), "") as indicativo_residente_exterior,
+            codSitCad as id_situacao_cadastral,
+            codSexo as id_sexo,
+            anoObito as obito_ano,
+            indEstrangeiro as indicativo_estrangeiro,
+            indResExt as indicativo_residente_exterior,
 
             -- Contact
-            nullif(json_value(doc, '$.telefone'), "") as telefone,  -- necessário tratativa para extrair ddi,ddd,numero
-            nullif(json_value(doc, '$.email'), "") as email,
+            telefone,  -- necessário tratativa para extrair ddi,ddd,numero
+            email,
 
             -- Address
-            nullif(json_value(doc, '$.cep'), "") as endereco_cep,
-            nullif(json_value(doc, '$.ufMunDomic'), "") as endereco_uf,
-            nullif(json_value(doc, '$.bairro'), "") as endereco_bairro,
-            nullif(json_value(doc, '$.tipoLogradouro'), "") as endereco_tipo_logradouro,
-            nullif(json_value(doc, '$.logradouro'), "") as endereco_logradouro,
-            nullif(json_value(doc, '$.nroLogradouro'), "") as endereco_numero,
-            nullif(json_value(doc, '$.complemento'), "") as endereco_complemento,
-            nullif(json_value(doc, '$.municipio'), "") as endereco_municipio,
+            cep as endereco_cep,
+            ufMunDomic as endereco_uf,
+            bairro as endereco_bairro,
+            tipoLogradouro as endereco_tipo_logradouro,
+            logradouro as endereco_logradouro,
+            nroLogradouro as endereco_numero,
+            complemento as endereco_complemento,
+            municipio as endereco_municipio,
 
             -- Birth and residence
-            nullif(json_value(doc, '$.ufMunNat'), "") as nascimento_uf,
-            nullif(json_value(doc, '$.nomePaisNac'), "") as nascimento_pais,
-            nullif(json_value(doc, '$.nomePaisRes'), "") as residencia_pais,
+            ufMunNat as nascimento_uf,
+            nomePaisNac as nascimento_pais,
+            nomePaisRes as residencia_pais,
 
             -- Metadata
-            safe_cast(nullif(trim(json_value(doc, '$.anoExerc')), "") as int64) as exercicio_ano,
-            nullif(
-                json_value(replace(to_json_string(doc), '~', ''), '$.version'), ""
-            ) as version,
-            nullif(json_value(doc, '$.tipo'), "") as tipo,
-            nullif(json_value(doc, '$.timestamp'), "") as timestamp,
+            anoExerc as exercicio_ano,
+            version,
+            tipo,
+            timestamp,
 
             -- Technical fields
-            seq,
-            last_seq,
-            nullif(json_value(doc, '$.id'), "") as id_doc,
             id,
-            key,
-            nullif(json_value(value, '$.rev'), "") as rev,
-
-            nullif(json_value(doc, '$._id'), "") as _id,
-            nullif(json_value(doc, '$._rev'), "") as _rev,
             SAFE_CAST(_prefect_extracted_at AS TIMESTAMP) AS _prefect_extracted_at,
+
+            -- Versão atual do documento (macro bcadastro_versao_atual)
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido,
         from fonte
     ),
 
@@ -177,8 +159,6 @@ with
             timestamp,
 
             -- Technical fields
-            seq,
-            last_seq,
             _prefect_extracted_at,
 
             -- Partition
@@ -186,11 +166,13 @@ with
 
             -- Outros
             id,
-            _id,
-            key,
-            rev,
-            _rev,
-            id_doc,
+
+            -- Versão atual do documento
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido,
 
         from fonte_parseada t
         left join
@@ -334,18 +316,20 @@ with
 
             -- Outros
             id,
-            _id,
-            key,
-            rev,
-            _rev,
-            id_doc
+
+            -- Versão atual do documento
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido
         from fonte_intermediaria
     ),
 
     fonte_deduplicada as (
         select *
         from fonte_padronizada
-        qualify row_number() over (partition by cpf order by atualizacao_data desc) = 1
+        qualify row_number() over (partition by cpf order by versao_ordem desc) = 1
     ),
 
     final as (
@@ -423,8 +407,18 @@ with
                 id_ua
             ) as ocupacao,
 
-            -- Metadados
+            -- Metadados (legado: version repete a coluna version, e tipo e timestamp só
+            -- existiam nos relatórios diários)
             struct(ano_exercicio, version, tipo, timestamp) as metadados,
+
+            -- Versão atual do documento
+            id,
+            version,
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido,
 
             -- Technical fields
             _prefect_extracted_at,

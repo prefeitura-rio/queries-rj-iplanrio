@@ -21,14 +21,7 @@
 
 with
     fonte as (
-        select *
-        from {{ source("brutos_bcadastro_staging", "chcpf_bcadastros") }}
-
-        {% if target.name == "dev" %}
-            where
-                timestamp(_prefect_extracted_at)
-                >= timestamp_sub(current_timestamp(), interval 3 day)
-        {% endif %}
+        {{ bcadastro_versao_atual(source("brutos_bcadastro_staging", "chcpf_bcadastros")) }}
     ),
 
     fonte_parseada as (
@@ -48,7 +41,9 @@ with
             nullif(json_value(doc, '$.codSitCad'), "") as codSitCad,
             nullif(json_value(doc, '$.codUA'), "") as codUA,
             nullif(json_value(doc, '$.complemento'), "") as complemento,
-            nullif(json_value(doc, '$.cpfId'), "") as cpfId,
+            coalesce(
+                nullif(json_value(doc, '$.cpfId'), ""), split(id, '-')[offset(0)]
+            ) as cpfId,
             safe.parse_date(
                 '%Y%m%d', nullif(json_value(doc, '$.dtInscricao'), "")
             ) as dtInscricao,
@@ -70,17 +65,25 @@ with
             nullif(json_value(doc, '$.nomeSocial'), "") as nomeSocial,
             nullif(json_value(doc, '$.nroLogradouro'), "") as nroLogradouro,
             nullif(json_value(doc, '$.telefone'), "") as telefone,
-            nullif(json_value(doc, '$.timestamp'), "") as timestamp,
-            nullif(json_value(doc, '$.tipo'), "") as tipo,
             nullif(json_value(doc, '$.tipoLogradouro'), "") as tipoLogradouro,
             nullif(json_value(doc, '$.ufMunDomic'), "") as ufMunDomic,
             nullif(json_value(doc, '$.ufMunNat'), "") as ufMunNat,
-            nullif(
-                json_value(replace(to_json_string(doc), '~', ''), '$.version'), ""
-            ) as version,
+
+            -- Legados: só os relatórios diários tinham esses campos
+            nullif(json_value(doc, '$.timestamp'), "") as timestamp,
+            nullif(json_value(doc, '$.tipo'), "") as tipo,
+
+            -- Versão atual do documento (macro bcadastro_versao_atual)
+            id,
+            version,
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido,
 
             _prefect_extracted_at AS _prefect_extracted_at
-            
+
         from fonte
     ),
 
@@ -91,7 +94,7 @@ with
         
         from fonte_parseada
         qualify
-            row_number() over (partition by cpfId order by _prefect_extracted_at desc)
+            row_number() over (partition by cpfId order by versao_ordem desc)
             = 1
     )
 

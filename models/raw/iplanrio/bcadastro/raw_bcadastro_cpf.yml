@@ -180,15 +180,15 @@ models:
         data_type: integer
 
       - name: metadados.version
-        description: "Versão do registro"
+        description: "Legado: igual à coluna version"
         data_type: string
 
       - name: metadados.tipo
-        description: "Tipo do registro"
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
         data_type: string
 
       - name: metadados.timestamp
-        description: "Timestamp do registro"
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
         data_type: string
 
       # Campos técnicos
@@ -196,6 +196,44 @@ models:
         description: Timestamp da extração dos dados pelo Prefect.
         data_type: timestamp
         quote: true
+
+      - name: id
+        description: "Id do documento no CouchDB do bcadastro"
+        data_type: string
+
+      - name: version
+        description: >
+          Campo `~version` da versão mais recente do documento, gravado pelo Hyperledger
+          Fabric (base64). Dele saem bloco e transacao
+        data_type: string
+
+      - name: bloco
+        description: >
+          Bloco do ledger (Hyperledger Fabric) em que a versão mais recente do documento
+          foi gravada, decodificado do campo `~version`
+        data_type: integer
+
+      - name: transacao
+        description: "Transação, dentro do bloco, em que a versão mais recente do documento foi gravada"
+        data_type: integer
+
+      - name: versao_ordem
+        description: >
+          bloco * 1000000 + transacao. Ordena as versões de um documento em uma coluna e
+          serve de cursor incremental: cresce a cada alteração, inclusive uma exclusão
+        data_type: integer
+
+      - name: data_versao
+        description: >
+          Dia da carga do SERPRO em que a versão mais recente foi gravada, pelo primeiro
+          relatório diário gravado depois dela. Nula fora do período dos relatórios
+        data_type: date
+
+      - name: excluido
+        description: >
+          Se o documento foi excluído da base. Um documento excluído mantém os dados da
+          última versão antes da exclusão
+        data_type: boolean
 
       # Campo de particionamento
       - name: cpf_particao

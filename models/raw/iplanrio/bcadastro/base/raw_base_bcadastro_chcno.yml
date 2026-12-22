@@ -1,0 +1,72 @@
+version: 2
+
+# A versão atual de cada documento do CouchDB do bcadastro, com os campos do documento
+# e o bloco de colunas da versão no fim (macros/bcadastro/bcadastro_versao.sql). Só as
+# colunas da versão e as legadas estão descritas: as outras são os campos do documento,
+# com o nome que têm nele.
+
+models:
+  - name: raw_base_bcadastro_chcno
+    description: >
+      Versão atual de cada obra (CNO) do bcadastro, uma linha por obra.
+    columns:
+      - name: id
+        description: "Id do documento no CouchDB do bcadastro"
+        data_type: string
+
+      - name: version
+        description: >
+          Campo `~version` da versão mais recente do documento, gravado pelo
+          Hyperledger Fabric (base64). Dele saem bloco e transacao
+        data_type: string
+
+      - name: bloco
+        description: "Bloco do ledger da versão mais recente do documento"
+        data_type: integer
+
+      - name: transacao
+        description: "Transação, dentro do bloco, da versão mais recente do documento"
+        data_type: integer
+
+      - name: versao_ordem
+        description: >
+          bloco * 1000000 + transacao. Ordena as versões em uma coluna e serve de cursor
+          incremental: cresce a cada alteração, inclusive uma exclusão
+        data_type: integer
+
+      - name: data_versao
+        description: >
+          Dia da carga do SERPRO em que a versão mais recente foi gravada, pelo primeiro
+          relatório diário gravado depois dela. Nula para uma versão anterior ao primeiro
+          relatório (de 2021) ou posterior ao último
+        data_type: date
+
+      - name: excluido
+        description: >
+          Se o documento foi excluído da base. Um documento excluído mantém os dados da
+          última versão antes da exclusão
+        data_type: boolean
+
+      - name: _prefect_extracted_at
+        description: "Carga da versão mais recente do documento pelo Prefect"
+        data_type: timestamp
+
+      - name: timestamp
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
+        data_type: string
+
+      - name: tipo
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
+        data_type: string
+
+      - name: id_doc
+        description: "Legado: sempre nulo, só os relatórios diários do SERPRO tinham esse campo"
+        data_type: string
+
+      - name: _id
+        description: "Legado: igual a id"
+        data_type: string
+
+      - name: _rev
+        description: "Legado: revisão do documento no CouchDB, que não ordena as versões"
+        data_type: string

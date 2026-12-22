@@ -20,14 +20,7 @@
 
 with
     fonte as (
-        select *
-        from {{ source("brutos_bcadastro_staging", "chcaepf_bcadastros") }}
-
-        {% if target.name == "dev" %}
-            where
-                timestamp(_prefect_extracted_at)
-                >= timestamp_sub(current_timestamp(), interval 3 day)
-        {% endif %}
+        {{ bcadastro_versao_atual(source("brutos_bcadastro_staging", "chcaepf_bcadastros")) }}
     ),
 
     fonte_parseada as (
@@ -54,7 +47,6 @@ with
                 '%Y-%m-%d', nullif(json_value(doc, '$.dataSituacao'), '')
             ) as dataSituacao,
             nullif(json_value(doc, '$.emailContato'), '') as emailContato,
-            nullif(json_value(doc, '$.language'), '') as language,
             nullif(json_value(doc, '$.logradouro'), '') as logradouro,
             nullif(json_value(doc, '$.nomeAtividade'), '') as nomeAtividade,
             nullif(json_value(doc, '$.nomeCpf'), '') as nomeCpf,
@@ -66,19 +58,32 @@ with
             nullif(json_value(doc, '$.nomeTipoContribuinte'), '') as nomeTipoContribuinte,
             nullif(json_value(doc, '$.nroAepf'), '') as nroAepf,
             nullif(json_value(doc, '$.nroAepfCompleto'), '') as nroAepfCompleto,
-            nullif(json_value(doc, '$.nroCpf'), '') as nroCpf,
+            coalesce(
+                nullif(json_value(doc, '$.nroCpf'), ''), left(split(id, '-')[offset(0)], 11)
+            ) as nroCpf,
             nullif(json_value(doc, '$.numeroLogradouro'), '') as numeroLogradouro,
             nullif(json_value(doc, '$.telefoneContato'), '') as telefoneContato,
+            nullif(json_value(doc, '$.ufMunicipio'), '') as ufMunicipio,
+
+            -- Legados: timestamp, tipo e language só existiam nos relatórios diários,
+            -- _id é igual a id e _rev é a revisão do documento no CouchDB
             nullif(json_value(doc, '$.timestamp'), '') as timestamp,
             nullif(json_value(doc, '$.tipo'), '') as tipo,
-            nullif(json_value(doc, '$.ufMunicipio'), '') as ufMunicipio,
-            nullif(json_value(doc, '$.version'), '') as version,
+            nullif(json_value(doc, '$.language'), '') as language,
             nullif(json_value(doc, '$._id'), '') as _id,
             nullif(json_value(doc, '$._rev'), '') as _rev,
 
+            -- Versão atual do documento (macro bcadastro_versao_atual)
+            id,
+            version,
+            bloco,
+            transacao,
+            versao_ordem,
+            data_versao,
+            excluido,
+
             _prefect_extracted_at AS _prefect_extracted_at
 
-            
         from fonte
     ),
 
@@ -89,7 +94,7 @@ with
 
         from fonte_parseada
         qualify
-            row_number() over (partition by nroCpf order by _prefect_extracted_at desc)
+            row_number() over (partition by id order by versao_ordem desc)
             = 1
     )
 
