@@ -22,6 +22,8 @@ sources:
       - name: Organizational_Unity__c
       - name: Service_Attribute_Library__c
       - name: Service_Catalog__c
+      - name: WorkOrderHistory
+      - name: Justification_Catalog__c
       - name: Service_Category_Config__c
       - name: Administrative_Division__c
       - name: CSAT__c
@@ -54,6 +56,8 @@ sources:
       - name: Organizational_Unity__c
       - name: Service_Attribute_Library__c
       - name: Service_Catalog__c
+      - name: WorkOrderHistory
+      - name: Justification_Catalog__c
       - name: Service_Category_Config__c
       - name: Administrative_Division__c
       - name: CSAT__c
