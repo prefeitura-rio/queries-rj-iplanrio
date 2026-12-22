@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg__dimensao_faixa_etaria
+    description: "Tabela dimensão que contém as faixas etárias para análises das métricas estudadas no BI, de acordo com a idade do funcionárioo na data de ocorrência de cada evento estudado."
+
+    columns:
+      - name: id_faixa
+        description: Código sequencial para enquadramento dos funcionários em cada faixa etária.
+        data_type: string
+        quote: true
+      - name: nome_faixa
+        description: Nome faixa etária segundo definição da DTGG.
+        data_type: string
+        quote: true
+      - name: idade_inicial
+        description: Idade mínima para enquadramento na faixa etária.
+        data_type: int64
+      - name: idade_final
+        description: Idade máxima para enquadramento na faixa etária.
+        data_type: int64
+      - name: id_idade
+        description: Idade do funcionário que servirá de input entry na tabela fato.
+        data_type: string
+        quote: true

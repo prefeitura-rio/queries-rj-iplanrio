@@ -105,6 +105,10 @@ sources:
         description: "Afastamentos do sistema SIRHU"
       - name: vagas_concurso
         description: "Vagas de concursos públicos"
+      - name: designacoes_ev
+        description: "Designações de funções de confiança para os funcionários"
+      - name: funcoes_ev_
+        description: "Funções de confiança para as quais os funcionários são designados"
     config:
       loaded_at_field: _prefect_extracted_at
       freshness: # default freshness

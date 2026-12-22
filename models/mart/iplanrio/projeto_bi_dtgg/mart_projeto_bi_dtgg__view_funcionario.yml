@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg__view_funcionario
+    description: "View que contém informações dos funcionários da IplanRio sobre vínculos, provimentos e designações para funções ou empregos de confiança, complementadas por dados pessoais do censo."
+
+    columns:
+      - name: id_funcionario
+        description: Código do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: nome_funcionario
+        description: Nome do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: data_nascimento
+        description: Data de nascimento do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: idade
+        description: Idade do funcionário em anos completos na data atual.
+        data_type: int64
+      - name: faixa_etaria
+        description: Faixa etária do funcionário, agrupada por geração.
+        data_type: string
+        quote: true
+      - name: escolaridade
+        description: Escolaridade do funcionário de acordo com o cadastro no Ergon; quando ausente, é indicada como não informada.
+        data_type: string
+        quote: true
+      - name: nivel_escolaridade
+        description: Código do nível de escolaridade do funcionário, derivado da escolaridade cadastrada.
+        data_type: string
+        quote: true
+      - name: nome_sexo
+        description: Nome do sexo interpretado a partir do cadastro de funcionários no Ergon.
+        data_type: string
+        quote: true
+      - name: identidade_genero
+        description: Identidade de gênero informada pelo funcionário no censo.
+        data_type: string
+        quote: true
+      - name: nome_raca_cor_etnia
+        description: Raça, cor ou etnia informada pelo funcionário no censo.
+        data_type: string
+        quote: true
+      - name: condicao_pcd
+        description: Estrutura com as informações de deficiência do funcionário, conforme informado no censo.
+        data_type: struct
+      - name: condicao_pcd.possui_deficiencia
+        description: Indica se o funcionário possui deficiência, conforme informado no censo.
+        data_type: string
+        quote: true
+      - name: condicao_pcd.tipo_deficiencia
+        description: Tipo de deficiência informado pelo funcionário no censo.
+        data_type: string
+        quote: true
+      - name: condicao_pcd.nome_deficiencia
+        description: Nome da deficiência informada pelo funcionário no censo.
+        data_type: string
+        quote: true
+      - name: provimentos
+        description: Array com os vínculos e provimentos do funcionário, incluindo cargo e setor.
+        data_type: array<struct>
+      - name: provimentos.id_vinculo
+        description: Código do vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: provimentos.id_matricula_vinculo
+        description: Código da matrícula do funcionário de acordo com o vínculo no Ergon.
+        data_type: string
+        quote: true
+      - name: provimentos.tipo_vinculo
+        description: Nome do tipo de vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: provimentos.nome_cargo
+        description: Nome do cargo do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: provimentos.subcategoria_cargo
+        description: Subcategoria do cargo exercido pelo funcionário.
+        data_type: string
+        quote: true
+      - name: provimentos.categoria_cargo
+        description: Categoria do cargo exercido pelo funcionário.
+        data_type: string
+        quote: true
+      - name: provimentos.regime_juridico
+        description: Nome do regime jurídico do funcionário de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: provimentos.data_inicio_vinculo
+        description: Data de início do vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: provimentos.data_fim_vinculo
+        description: Data de término do vínculo do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: provimentos.inicio_provimento
+        description: Data de início do provimento do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: provimentos.fim_provimento
+        description: Data de fim do provimento do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: provimentos.id_setor
+        description: Código do setor do provimento, de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: provimentos.sigla_setor
+        description: Caminho hierárquico das siglas do setor do provimento.
+        data_type: string
+        quote: true
+      - name: provimentos.nome_setor
+        description: Nome completo do setor do provimento.
+        data_type: string
+        quote: true
+      - name: designacoes
+        description: Array com as designações do funcionário para funções e os respectivos setores.
+        data_type: array<struct>
+      - name: designacoes.id_matricula_vinculo
+        description: Código da matrícula do funcionário de acordo com o vínculo no Ergon.
+        data_type: string
+        quote: true
+      - name: designacoes.id_funcao
+        description: Código da função de liderança exercida pelo funcionário, de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: designacoes.nome_funcao
+        description: Nome da função exercida pelo funcionário, de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: designacoes.inicio_designacao
+        description: Data de início da designação do funcionário em função de liderança.
+        data_type: date
+      - name: designacoes.fim_designacao
+        description: Data de fim da designação do funcionário em função de liderança.
+        data_type: date
+      - name: designacoes.id_setor_funcao
+        description: Código do setor associado à função, de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: designacoes.sigla_setor_funcao
+        description: Caminho hierárquico das siglas do setor associado à função.
+        data_type: string
+        quote: true
+      - name: designacoes.nome_setor_funcao
+        description: Nome completo do setor associado à função.
+        data_type: string
+        quote: true
+      - name: updated_at
+        description: Data e hora da última atualização do registro.
+        data_type: timestamp

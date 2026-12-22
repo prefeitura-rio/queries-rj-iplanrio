@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: mart_projeto_bi_dtgg_fato__censo
+    description: "Tabela fato que contém a distribuição dos funcionários da IplanRio por censo demográfico ao longo do tempo, com base nos dados de provimentos e setores disponíveis no Ergon."
+
+    columns:
+      - name: id_matricula_vinculo_funcionario
+        description: Código da matrícula do funcionário de acordo com o vínculo referenciado no provimento no cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: id_setor_hash
+        description: Identificador hash do setor de lotação do funcionário na hierarquia de setores no mês de referência, de acordo com os registros de provimento do Ergon.
+        data_type: string
+        quote: true
+      - name: id_cargo
+        description: Código do cargo exercido pelo funcionário no referido provimento, de acordo com o cadastro no Ergon.
+        data_type: string
+        quote: true
+      - name: id_funcao
+        description: Código da função de liderança exercida pelo funcionário na referida designação, de acordo com o cadastro no Ergon. Caso não haja função, o valor será '000000'.
+        data_type: string
+      - name: id_idade
+        description: Idade do funcionário, em anos completos, na data de referência mensal.
+        data_type: string
+        quote: true
+      - name: id_data
+        description: Código do mês de referência no formato AAAAMM.
+        data_type: string
+        quote: true
+      - name: data_inicio_provimento
+        description: Data de início do provimento do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: data_fim_provimento
+        description: Data de fim do provimento do funcionário de acordo com o cadastro no Ergon.
+        data_type: date
+      - name: data_inicio_designacao
+        description: Data de início da designação do funcionário em função de liderança.
+        data_type: date
+      - name: data_fim_designacao
+        description: Data de fim da designação do funcionário em função de liderança.
+        data_type: date
+      - name: data_atualizacao
+        description: Data de atualização do registro no datalake, no formato AAAA-MM-DD HH:MM:SS.
+        data_type: datetime

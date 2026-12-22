@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: raw_recursos_humanos_ergon__designacao
+    description: "**Descrição**: Designações de funcionários para exercer funções de confiança.\n**Frequência de atualização**: Diária\n**Cobertura temporal**: Data do menor registro\n**Órgão gestor dos dados**: SMA\n**Publicado por**: Luciano Muniz Francisco\n**Publicado por (email)**: luciano.muniz@prefeitura.rio\n"
+    columns:
+      - name: id_funcionario
+        description: Identificador no banco de dados do funcionário designado.
+        data_type: string
+        quote: true
+      - name: id_vinculo
+        description: Identificador no banco de dados do vínculo funcional do funcionário.
+        data_type: string
+        quote: true
+      - name: id_funcao
+        description: Código da função de confiança para a qual o funcionário foi designado.
+        data_type: string
+        quote: true
+      - name: data_inicio
+        description: Data de início da designação.
+        data_type: date
+      - name: data_fim
+        description: Data de término da designação.
+        data_type: date
+      - name: id_empresa
+        description: Código da empresa à qual a designação está vinculada.
+        data_type: string
+        quote: true
+      - name: id_setor
+        description: Código do setor relacionado à designação.
+        data_type: string
+        quote: true
+      - name: numero_vaga
+        description: Número da vaga associada à designação.
+        data_type: string
+        quote: true
+      - name: updated_at
+        description: Data e hora da última atualização do registro.
+        data_type: timestamp
