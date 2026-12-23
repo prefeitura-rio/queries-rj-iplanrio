@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__chamado_cpf
+    description: "**Descrição**: CPF associado aos chamados do 1746.\n**Frequência de atualização**: Diário\n**Cobertura temporal**: Março de  2011\n**Órgão gestor dos dados**: SEGOVI\n**Publicado por**: Patricia Catandi\n**Publicado por (email)**: patriciabcatandi@gmail.com\n"
+    columns:
+      - name: id_chamado
+        description: Identificador único do chamado no banco de dados.
+      - name: cpf
+        description: CPF do cidadão que fez o chamado.
+      - name: id_pessoa
+        description: Identificador do cidadão que fez o chamado.
+      - name: id_protocolo
+        description: Identificador do protocolo.
+      - name: id_protocolo_chamado
+        description: Identificador do protocolo/chamado.
+      - name: numero_protocolo
+        description: Número do protocolo informado ao cidadão.
+      - name: ic_motivo
+        description: Indicador motivo.
+      - name: extracted_at
+        description: Data e hora em que o registro foi extraído pelo Airbyte.
+      - name: data_particao
+        description: Data de partição dos dados. Trunc(data_inicio da tb_protocolo)

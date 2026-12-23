@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__status
+    description: "**Descrição**: Status dos chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_sms
+        description: Descrição para envio via SMS.
+      - name: fl_ativo
+        description: Flag que indica se o status está ativo.
+      - name: fl_encerramento
+        description: Flag que indica se o status representa encerramento.
+      - name: fl_falha_integracao
+        description: Flag que indica se o status é de falha de integração.
+      - name: fl_nao_conta_sla
+        description: Flag que indica se o status não contabiliza no SLA.
+      - name: fl_solucao
+        description: Flag que indica se o status representa solução.
+      - name: id_status
+        description: Identificador único do status.
+        tests:
+          - not_null
+          - unique
+      - name: no_status
+        description: Nome do status.
+      - name: no_status_espanhol
+        description: Nome do status em espanhol.
+      - name: no_status_ingles
+        description: Nome do status em inglês.
+      - name: no_status_view
+        description: Nome do status exibido na view.

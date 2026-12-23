@@ -31,3 +31,10 @@ sources:
         description: Tabela fonte de regiões administrativas
       - name: logradouro
         description: Tabela fonte de logradouros (ruas)
+
+  - name: brutos_dados_mestres
+    database: rj-iplanrio
+    schema: brutos_dados_mestres
+    tables:
+      - name: enderecos_geolocalizados
+        description: Geocodificação de endereços (logradouro + número de porta) feita em 2022. Cópia de rj-escritorio-dev.dados_mestres.enderecos_geolocalizados.

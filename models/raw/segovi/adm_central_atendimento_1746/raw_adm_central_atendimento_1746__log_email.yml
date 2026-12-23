@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__log_email
+    description: "**Descrição**: Log de e-mails enviados pelo sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_destinatario
+        description: Endereço de e-mail do destinatário.
+      - name: ds_enviado_assunto
+        description: Assunto do e-mail enviado.
+      - name: ds_enviado_corpo
+        description: Corpo do e-mail enviado.
+      - name: ds_erro
+        description: Descrição do erro ocorrido no envio, se houver.
+      - name: dt_envio
+        description: Data e hora do envio do e-mail.
+      - name: dt_primeiro_envio
+        description: Data e hora do primeiro envio do e-mail.
+      - name: id_chamado_fk
+        description: Chave estrangeira para o chamado associado.
+      - name: id_envio_email_destinatario_fk
+        description: Chave estrangeira para o destinatário do envio.
+      - name: id_log_email
+        description: Identificador único do log de e-mail.
+        tests:
+          - not_null
+          - unique
+      - name: id_log_webservice_fk
+        description: Chave estrangeira para o log de webservice.
+      - name: id_protocolo_fk
+        description: Chave estrangeira para o protocolo.
+      - name: id_reintegracao_fk
+        description: Chave estrangeira para a reintegração.
+      - name: id_template_email_fk
+        description: Chave estrangeira para o template de e-mail.

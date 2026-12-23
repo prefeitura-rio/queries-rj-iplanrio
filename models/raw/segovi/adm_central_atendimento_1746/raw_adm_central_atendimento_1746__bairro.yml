@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__bairro
+    description: "**Descrição**: Bairros cadastrados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_ativo
+        description: Flag que indica se o bairro está ativo.
+      - name: id_bairro
+        description: Identificador único do bairro no banco de dados.
+        tests:
+          - not_null
+          - unique
+      - name: no_bairro
+        description: Nome do bairro.

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__grupo_email
+    description: "**Descrição**: Grupos de e-mail do sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_grupo_email
+        description: Descrição do grupo de e-mail.
+      - name: fl_ativo
+        description: Flag que indica se o grupo de e-mail está ativo.
+      - name: id_grupo_email
+        description: Identificador único do grupo de e-mail.
+        tests:
+          - not_null
+          - unique
+      - name: id_unidade_organizacional_fk
+        description: Chave estrangeira para a unidade organizacional.
+      - name: nm_grupo_email
+        description: Nome do grupo de e-mail.

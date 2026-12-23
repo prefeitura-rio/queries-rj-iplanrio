@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__reclassificacao
+    description: "**Descrição**: Reclassificações de chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_justificativa
+        description: Descrição da justificativa da reclassificação.
+      - name: dt_reclassificacao
+        description: Data e hora da reclassificação.
+      - name: ic_origem
+        description: Indicador de origem da reclassificação.
+      - name: id_chamado_fk
+        description: Chave estrangeira para o chamado reclassificado.
+      - name: id_classificacao_anterior_fk
+        description: Chave estrangeira para a classificação anterior.
+      - name: id_classificacao_nova_fk
+        description: Chave estrangeira para a nova classificação.
+      - name: id_pessoa_operador_fk
+        description: Chave estrangeira para o operador que realizou a reclassificação.
+      - name: id_reclassificacao
+        description: Identificador único da reclassificação.
+        tests:
+          - not_null
+          - unique
