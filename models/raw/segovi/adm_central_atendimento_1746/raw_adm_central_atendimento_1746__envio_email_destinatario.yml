@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__envio_email_destinatario
+    description: "**Descrição**: Destinatários dos e-mails enviados pelo sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: data_resposta
+        description: Data e hora da resposta do destinatário.
+      - name: ds_resposta
+        description: Texto da resposta do destinatário.
+      - name: fl_lido
+        description: Flag que indica se o e-mail foi lido pelo destinatário.
+      - name: ic_tipo_destinatario
+        description: Indicador do tipo de destinatário (ex. Para, CC, CCO).
+      - name: id_email_fk
+        description: Chave estrangeira para o e-mail do destinatário.
+      - name: id_envio_email_destinatario
+        description: Identificador único do destinatário do envio.
+        tests:
+          - not_null
+          - unique
+      - name: id_envio_email_fk
+        description: Chave estrangeira para o envio de e-mail.

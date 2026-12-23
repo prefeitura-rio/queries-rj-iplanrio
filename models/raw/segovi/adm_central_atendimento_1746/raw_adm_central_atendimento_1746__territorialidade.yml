@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__territorialidade
+    description: "**Descrição**: Territorialidades (áreas de planejamento) cadastradas no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_area_planejamento
+        description: Descrição da área de planejamento.
+      - name: fl_ativo
+        description: Flag que indica se a territorialidade está ativa.
+      - name: id_territorialidade
+        description: Identificador único da territorialidade.
+        tests:
+          - not_null
+          - unique
+      - name: no_area_planejamento
+        description: Nome da área de planejamento.

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__protocolo_chamado
+    description: "**Descrição**: Protocolos associados aos chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: dt_insercao
+        description: Data e hora de inserção do protocolo.
+      - name: fl_ativo
+        description: Flag que indica se o protocolo está ativo.
+      - name: fl_enviado
+        description: Flag que indica se o protocolo foi enviado.
+      - name: ic_motivo
+        description: Indicador do motivo do protocolo.
+      - name: id_chamado_fk
+        description: Chave estrangeira para o chamado.
+      - name: id_pessoa_operador_fk
+        description: Chave estrangeira para o operador.
+      - name: id_protocolo_chamado
+        description: Identificador único do protocolo/chamado.
+        tests:
+          - not_null
+          - unique
+      - name: id_protocolo_fk
+        description: Chave estrangeira para o protocolo.
+      - name: nu_tentativa_integracao
+        description: Número de tentativas de integração.
