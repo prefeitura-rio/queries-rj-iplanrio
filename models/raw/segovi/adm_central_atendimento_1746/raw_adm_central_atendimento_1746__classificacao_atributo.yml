@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__classificacao_atributo
+    description: "**Descrição**: Associação entre classificações e atributos no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_equivalente
+        description: Flag que indica se o atributo é equivalente.
+      - name: fl_obrigatorio
+        description: Flag que indica se o atributo é obrigatório.
+      - name: fl_visivel
+        description: Flag que indica se o atributo é visível.
+      - name: id_atributo_fk
+        description: Chave estrangeira para o atributo.
+      - name: id_classificacao_atributo
+        description: Identificador único da associação classificação/atributo.
+        tests:
+          - not_null
+          - unique
+      - name: id_classificacao_fk
+        description: Chave estrangeira para a classificação.

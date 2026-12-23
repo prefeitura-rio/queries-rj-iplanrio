@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__origem_ocorrencia
+    description: "**Descrição**: Origem da ocorrência dos chamados do 1746.\n**Frequência de atualização**: Diário\n**Cobertura temporal**: Março de  2011\n**Órgão gestor dos dados**: SEGOVI\n**Publicado por**: Patricia Catandi\n**Publicado por (email)**: patriciabcatandi@gmail.com\n"
+    columns:
+      - name: id_origem_ocorrencia
+        description: Identificador único da origem da ocorrência.
+        tests:
+          - not_null
+          - unique
+      - name: no_origem_ocorrencia
+        description: Nome da origem da ocorrência.
+      - name: id_origem_ocorrencia_categoria_fk
+        description: Identificador da categoria da ocorrencia
+      - name: fl_ativo
+        description: Flag que indica se a origem da ocorrencia está ativa
+      - name: extracted_at
+        description: Data e hora em que o registro foi extraído pelo Airbyte.

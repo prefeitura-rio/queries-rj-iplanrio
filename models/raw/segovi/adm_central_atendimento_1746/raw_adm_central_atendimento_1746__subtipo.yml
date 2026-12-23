@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__subtipo
+    description: "**Descrição**: Subtipos de chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_palavra_chave
+        description: Palavras-chave associadas ao subtipo.
+      - name: ds_script_atendimento
+        description: Script de atendimento do subtipo.
+      - name: fl_ativo
+        description: Flag que indica se o subtipo está ativo.
+      - name: fl_nao_selecionavel_atendimento
+        description: Flag que indica se o subtipo não é selecionável no atendimento.
+      - name: ic_grau_prioridade
+        description: Indicador do grau de prioridade do subtipo.
+      - name: id_subtipo
+        description: Identificador único do subtipo.
+        tests:
+          - not_null
+          - unique
+      - name: id_tipo_fk
+        description: Chave estrangeira para o tipo.
+      - name: no_subtipo
+        description: Nome do subtipo.
+      - name: no_subtipo_espanhol
+        description: Nome do subtipo em espanhol.
+      - name: no_subtipo_ingles
+        description: Nome do subtipo em inglês.

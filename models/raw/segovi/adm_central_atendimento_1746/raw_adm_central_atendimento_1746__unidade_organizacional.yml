@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__unidade_organizacional
+    description: "**Descrição**: Unidades organizacionais responsáveis por chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_bi
+        description: Descrição para Business Intelligence.
+      - name: ds_email
+        description: E-mail da unidade organizacional.
+      - name: ds_endereco_numero
+        description: Número do endereço da unidade organizacional.
+      - name: ds_sigla
+        description: Sigla da unidade organizacional.
+      - name: ds_telefone_1
+        description: Telefone principal da unidade organizacional.
+      - name: ds_telefone_2
+        description: Telefone secundário da unidade organizacional.
+      - name: ds_telefone_3
+        description: Telefone terciário da unidade organizacional.
+      - name: ds_url_webservice
+        description: URL do webservice da unidade organizacional.
+      - name: fl_ativo
+        description: Flag que indica se a unidade organizacional está ativa.
+      - name: fl_bi_incluir
+        description: Flag que indica se a unidade deve ser incluída no BI.
+      - name: fl_integrar_chamado
+        description: Flag que indica se a unidade integra chamados.
+      - name: fl_orgao
+        description: Flag que indica se a unidade é um órgão.
+      - name: fl_ouvidoria
+        description: Flag que indica se a unidade é uma ouvidoria.
+      - name: fl_recebe_email_multi_transferencia
+        description: Flag que indica se a unidade recebe e-mail de múltiplas transferências.
+      - name: id_bairro_logradouro_fk
+        description: Chave estrangeira para o bairro/logradouro da unidade.
+      - name: id_instituicao_fk
+        description: Chave estrangeira para a instituição.
+      - name: id_unidade_organizacional
+        description: Identificador único da unidade organizacional.
+        tests:
+          - not_null
+          - unique
+      - name: id_unidade_pai_fk
+        description: Chave estrangeira para a unidade organizacional pai.
+      - name: no_unidade_organizacional
+        description: Nome da unidade organizacional.
+      - name: nu_expediente_fim
+        description: Horário de fim do expediente.
+      - name: nu_expediente_inicio
+        description: Horário de início do expediente.

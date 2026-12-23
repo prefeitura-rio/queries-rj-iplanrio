@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__logradouro
+    description: "**Descrição**: Logradouros cadastrados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_ativo
+        description: Flag que indica se o logradouro está ativo.
+      - name: id_logradouro
+        description: Identificador único do logradouro.
+        tests:
+          - not_null
+          - unique
+      - name: no_logradouro
+        description: Nome do logradouro.
+      - name: no_logradouro_invertido
+        description: Nome do logradouro na forma invertida.

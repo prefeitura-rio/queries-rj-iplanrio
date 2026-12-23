@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__atributo
+    description: "**Descrição**: Atributos configuráveis dos chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: cd_atributo_comum
+        description: Código do atributo comum.
+      - name: ds_expressao
+        description: Expressão de validação do atributo.
+      - name: ds_instrucao
+        description: Instrução de preenchimento do atributo.
+      - name: ds_valores
+        description: Valores possíveis para o atributo.
+      - name: fl_ativo
+        description: Flag que indica se o atributo está ativo.
+      - name: fl_reposta_numerica
+        description: Flag que indica se a resposta do atributo é numérica.
+      - name: ic_interface_atributo
+        description: Indicador do tipo de interface do atributo.
+      - name: ic_tipo_atributo
+        description: Indicador do tipo do atributo.
+      - name: id_atributo
+        description: Identificador único do atributo.
+        tests:
+          - not_null
+          - unique
+      - name: no_amigavel
+        description: Nome amigável do atributo.
