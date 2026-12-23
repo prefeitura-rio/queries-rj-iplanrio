@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__tipo
+    description: "**Descrição**: Tipos de chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_ativo
+        description: Flag que indica se o tipo está ativo.
+      - name: id_tipo
+        description: Identificador único do tipo.
+        tests:
+          - not_null
+          - unique
+      - name: no_tipo
+        description: Nome do tipo.

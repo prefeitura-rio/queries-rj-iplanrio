@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__email
+    description: "**Descrição**: E-mails cadastrados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_email
+        description: Endereço de e-mail.
+      - name: fl_ativo
+        description: Flag que indica se o e-mail está ativo.
+      - name: id_email
+        description: Identificador único do e-mail.
+        tests:
+          - not_null
+          - unique
+      - name: id_setor_fk
+        description: Chave estrangeira para o setor.
+      - name: id_unidade_organizacional_fk
+        description: Chave estrangeira para a unidade organizacional.
+      - name: no_pessoa
+        description: Nome da pessoa associada ao e-mail.

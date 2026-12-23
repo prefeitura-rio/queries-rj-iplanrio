@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__status_especifico
+    description: "**Descrição**: Status específicos por unidade organizacional no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_ativo
+        description: Flag que indica se o status específico está ativo.
+      - name: fl_encerramento_atendimento
+        description: Flag que indica se o status representa encerramento de atendimento.
+      - name: fl_moderacao_obrigatoria
+        description: Flag que indica se a moderação é obrigatória.
+      - name: fl_publico
+        description: Flag que indica se o status é público.
+      - name: id_status_especifico
+        description: Identificador único do status específico.
+        tests:
+          - not_null
+          - unique
+      - name: id_status_fk
+        description: Chave estrangeira para o status.
+      - name: id_unidade_organizacional_fk
+        description: Chave estrangeira para a unidade organizacional.
+      - name: no_status_especifico
+        description: Nome do status específico.

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__classificacao
+    description: "**Descrição**: Classificações de chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_envia_sms_fechamento
+        description: Flag que indica se envia SMS no fechamento do chamado.
+      - name: fl_exibe_alerta_monitoramento
+        description: Flag que indica se exibe alerta de monitoramento.
+      - name: fl_exibe_arvore_chamado
+        description: Flag que indica se exibe a árvore do chamado.
+      - name: fl_exige_solicitante
+        description: Flag que indica se exige solicitante identificado.
+      - name: fl_integrada_portal_web
+        description: Flag que indica se a classificação está integrada ao portal web.
+      - name: fl_nao_exibir_script_atendimento
+        description: Flag que indica se não deve exibir o script de atendimento.
+      - name: fl_prazo_corrido
+        description: Flag que indica se o prazo é em dias corridos.
+      - name: fl_resolver
+        description: Flag que indica se a classificação é do tipo resolver.
+      - name: fl_sigilo_obrigatorio
+        description: Flag que indica se o sigilo é obrigatório.
+      - name: ic_prazo_unidade_tempo
+        description: Indicador da unidade de tempo do prazo (D ou H).
+      - name: id_categoria_fk
+        description: Chave estrangeira para a categoria.
+      - name: id_classificacao
+        description: Identificador único da classificação.
+        tests:
+          - not_null
+          - unique
+      - name: id_subtipo_fk
+        description: Chave estrangeira para o subtipo.
+      - name: id_unidade_organizacional_fk
+        description: Chave estrangeira para a unidade organizacional.
+      - name: nu_prazo
+        description: Prazo da classificação.
+      - name: nu_prazo_reincidencia
+        description: Prazo de reincidência da classificação.
