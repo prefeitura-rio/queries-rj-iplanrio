@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__pessoa
+    description: "**Descrição**: Dados pessoais dos cidadãos que fazem chamados ao 1746.\n**Frequência de atualização**: Diário\n**Cobertura temporal**: Março de  2011\n**Órgão gestor dos dados**: SEGOVI\n**Publicado por**: Patricia Catandi\n**Publicado por (email)**: patriciabcatandi@gmail.com\n"
+    columns:
+      - name: id_pessoa
+        description: Identificador único da pessoa no banco de dados.
+      - name: cpf
+        description: CPF da pessoa.
+      - name: nome
+        description: Nome da pessoa.
+      - name: documento_identidade
+        description: Documento de identidade da pessoa.
+      - name: numero_matricula
+        description: Número de matrícula da pessoa.
+      - name: nome_mae
+        description: Nome da mãe da pessoa.
+      - name: data_nascimento
+        description: Data de nascimento da pessoa.
+      - name: sexo
+        description: Sexo da pessoa.
+      - name: atividade_profissional
+        description: Atividade profissional da pessoa.
+      - name: id_cargo
+        description: Chave estrangeira que identifica o cargo da pessoa.
+      - name: id_idioma
+        description: Chave estrangeira que identifica o idioma de preferência da pessoa.
+      - name: id_pais_ddi
+        description: Chave estrangeira que identifica o DDI do país do telefone.
+      - name: id_tratamento
+        description: Chave estrangeira que identifica o pronome de tratamento da pessoa.
+      - name: id_escolaridade
+        description: Chave estrangeira que identifica a escolaridade da pessoa.
+      - name: id_tipo_endereco
+        description: Chave estrangeira que identifica o tipo do endereço (ex residencial, comercial)
+      - name: id_bairro_logradouro
+        description: Chave estrangeira que identifica o bairro do logradouro.
+      - name: id_unidade_organizacional
+        description: Chave estrangeira que identifica a unidade organizacional da pessoa.
+      - name: email
+        description: Email da pessoa.
+      - name: telefone_1
+        description: Telefone principal da pessoa.
+      - name: telefone_2
+        description: Telefone secundário da pessoa.
+      - name: telefone_3
+        description: Telefone terciário da pessoa.
+      - name: endereco
+        description: Endereço da pessoa.
+      - name: endereco_numero
+        description: Número do endereço da pessoa.
+      - name: endereco_cep
+        description: CEP do endereço da pessoa.
+      - name: endereco_complemento
+        description: Complemento do endereço da pessoa.
+      - name: endereco_referencia
+        description: Referência do endereço da pessoa.
+      - name: coordenada_x
+        description: Coordenada geográfica X (longitude) do endereço.
+      - name: coordenada_y
+        description: Coordenada geográfica Y (latitude) do endereço.
+      - name: flag_ativo
+        description: Flag que indica se o registro da pessoa está ativo.
+      - name: flag_auditor
+        description: Flag que indica se a pessoa é um auditor.
+      - name: flag_sms
+        description: Flag geral para envio de SMS.
+      - name: flag_email
+        description: Flag geral para envio de email.
+      - name: flag_recebe_sms
+        description: Flag que indica se a pessoa deseja receber SMS.
+      - name: flag_recebe_email
+        description: Flag que indica se a pessoa deseja receber email.
+      - name: flag_reintegracao_sms
+        description: Flag que indica se a pessoa autoriza reintegração por SMS.
+      - name: flag_reintegracao_email
+        description: Flag que indica se a pessoa autoriza reintegração por email.
+      - name: flag_nao_reside_no_municipio
+        description: Flag que indica se a pessoa não reside no município.
+      - name: flag_recebe_notificacao_generica
+        description: Flag que indica se a pessoa deseja receber notificações genéricas.
+      - name: flag_recebe_notificacao_alerta_rio
+        description: Flag que indica se a pessoa deseja receber notificações do Alerta Rio.
+      - name: flag_recebe_notificacao_andamento_chamado
+        description: Flag que indica se a pessoa deseja receber notificações sobre o andamento de seus chamados.
+      - name: data_insercao
+        description: Data de inserção do registro no banco de dados.
+      - name: data_atualizacao
+        description: Data de atualização do registro no banco de dados.
+      - name: extracted_at
+        description: Data e hora em que o registro foi extraído pelo Airbyte.
