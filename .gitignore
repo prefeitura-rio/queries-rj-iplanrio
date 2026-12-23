@@ -47,3 +47,6 @@ README_BRUNO.md
 .qodo
 dbt_internal_packages/
 .claude/
+
+# Rascunhos locais
+sandbox/

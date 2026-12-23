@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__justificativa
+    description: "**Descrição**: Justificativas de status dos chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_sms
+        description: Descrição para envio via SMS.
+      - name: fl_ativo
+        description: Flag que indica se a justificativa está ativa.
+      - name: fl_falha_integracao
+        description: Flag que indica se a justificativa é de falha de integração.
+      - name: id_justificativa
+        description: Identificador único da justificativa.
+        tests:
+          - not_null
+          - unique
+      - name: no_justificativa
+        description: Nome da justificativa.
+      - name: no_justificativa_espanhol
+        description: Nome da justificativa em espanhol.
+      - name: no_justificativa_ingles
+        description: Nome da justificativa em inglês.

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__email_grupo_email
+    description: "**Descrição**: Associação entre e-mails e grupos de e-mail no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: id_cadastro_email_fk
+        description: Chave estrangeira para o cadastro de e-mail.
+      - name: id_email_grupo_email
+        description: Identificador único da associação e-mail/grupo.
+        tests:
+          - not_null
+          - unique
+      - name: id_grupo_email_fk
+        description: Chave estrangeira para o grupo de e-mail.

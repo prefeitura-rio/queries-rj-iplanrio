@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__tipo_endereco
+    description: "**Descrição**: Tipos de endereço cadastrados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_ativo
+        description: Flag que indica se o tipo de endereço está ativo.
+      - name: id_tipo_endereco
+        description: Identificador único do tipo de endereço.
+        tests:
+          - not_null
+          - unique
+      - name: no_tipo_endereco
+        description: Nome do tipo de endereço.

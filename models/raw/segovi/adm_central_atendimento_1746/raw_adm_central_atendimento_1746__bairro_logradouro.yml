@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__bairro_logradouro
+    description: "**Descrição**: Associação entre bairros e logradouros no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: fl_ativo
+        description: Flag que indica se o registro está ativo.
+      - name: id_bairro_fk
+        description: Chave estrangeira para o bairro.
+      - name: id_bairro_logradouro
+        description: Identificador único da associação bairro-logradouro.
+        tests:
+          - not_null
+          - unique
+      - name: id_logradouro_fk
+        description: Chave estrangeira para o logradouro.

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__chamado_sla
+    description: "**Descrição**: SLA dos chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: dt_alvo_bonus
+        description: Data e hora alvo para o bônus do SLA.
+      - name: dt_alvo_diagnostico
+        description: Data e hora alvo para o diagnóstico.
+      - name: dt_alvo_finalizacao
+        description: Data e hora alvo para a finalização do chamado.
+      - name: dt_atualizacao
+        description: Data e hora da última atualização do registro.
+      - name: ic_status_sla_bonus
+        description: Indicador de status do SLA de bônus.
+      - name: ic_status_sla_diagnostico
+        description: Indicador de status do SLA de diagnóstico.
+      - name: ic_status_sla_finalizacao
+        description: Indicador de status do SLA de finalização.
+      - name: ic_tipo
+        description: Indicador do tipo de SLA.
+      - name: ic_tipo_bonus
+        description: Indicador do tipo de SLA de bônus.
+      - name: id_chamado_fk
+        description: Chave estrangeira para o chamado.

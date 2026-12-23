@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__gerador_protocolo
+    description: "**Descrição**: Geradores de protocolo do sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: cd_chave_unica_cti
+        description: Código de chave única CTI.
+      - name: ds_codigo
+        description: Descrição do código do gerador de protocolo.
+      - name: ic_origem
+        description: Indicador de origem do protocolo.
+      - name: id_gerador_protocolo
+        description: Identificador único do gerador de protocolo.
+        tests:
+          - not_null
+          - unique

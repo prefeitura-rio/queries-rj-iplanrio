@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__dicionario_ic
+    description: "**Descrição**: Dicionário de indicadores do sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_coluna
+        description: Descrição da coluna referenciada.
+      - name: ds_ic
+        description: Descrição do indicador.
+      - name: ds_tabela
+        description: Descrição da tabela referenciada.
+      - name: ic
+        description: Valor do indicador.
+      - name: id_dicionario_ic
+        description: Identificador único do registro no dicionário de indicadores.
+        tests:
+          - not_null
+          - unique

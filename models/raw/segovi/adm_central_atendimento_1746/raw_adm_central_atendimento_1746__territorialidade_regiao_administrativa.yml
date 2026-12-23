@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__territorialidade_regiao_administrativa
+    description: "**Descrição**: Territorialidades e regiões administrativas no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_regiao_administrativa
+        description: Descrição da região administrativa.
+      - name: id_territorialidade_fk
+        description: Chave estrangeira para a territorialidade.
+      - name: id_territorialidade_regiao_administrativa
+        description: Identificador único da territorialidade/região administrativa.
+        tests:
+          - not_null
+          - unique
+      - name: no_regiao_administrativa
+        description: Nome da região administrativa.
