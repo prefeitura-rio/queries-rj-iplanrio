@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__envio_email
+    description: "**Descrição**: Registros de envio de e-mails do sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_assunto
+        description: Assunto do e-mail enviado.
+      - name: ds_corpo
+        description: Corpo do e-mail enviado.
+      - name: dt_envio
+        description: Data e hora do envio do e-mail.
+      - name: fl_dados_pessoais
+        description: Flag que indica se o e-mail contém dados pessoais.
+      - name: id_chamado_fk
+        description: Chave estrangeira para o chamado associado.
+      - name: id_envio_email
+        description: Identificador único do envio de e-mail.
+        tests:
+          - not_null
+          - unique
+      - name: id_pessoa_fk
+        description: Chave estrangeira para a pessoa remetente.
+      - name: id_unidade_organizacional_fk
+        description: Chave estrangeira para a unidade organizacional.

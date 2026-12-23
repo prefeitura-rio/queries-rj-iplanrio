@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__responsavel_chamado
+    description: "**Descrição**: Responsáveis pelos chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: cd_ocorrencia
+        description: Código da ocorrência.
+      - name: dt_aceito
+        description: Data e hora em que o chamado foi aceito.
+      - name: dt_aquisicao
+        description: Data e hora de aquisição do chamado.
+      - name: dt_enviado
+        description: Data e hora em que o chamado foi enviado.
+      - name: dt_incompleto_retido
+        description: Data e hora em que o chamado ficou incompleto/retido.
+      - name: fl_aceito
+        description: Flag que indica se o chamado foi aceito.
+      - name: fl_aguardando_integracao
+        description: Flag que indica se o chamado está aguardando integração.
+      - name: fl_contingencia
+        description: Flag que indica se o chamado está em contingência.
+      - name: fl_enviado
+        description: Flag que indica se o chamado foi enviado.
+      - name: fl_recebido
+        description: Flag que indica se o chamado foi recebido.
+      - name: fl_reintegracao_manual
+        description: Flag que indica se o chamado passou por reintegração manual.
+      - name: id_chamado_fk
+        description: Chave estrangeira para o chamado.
+      - name: id_pessoa_fk
+        description: Chave estrangeira para a pessoa responsável.
+      - name: id_responsavel_chamado
+        description: Identificador único do responsável pelo chamado.
+        tests:
+          - not_null
+          - unique
+      - name: id_unidade_organizacional_fk
+        description: Chave estrangeira para a unidade organizacional.
+      - name: nu_tentativa_integracao
+        description: Número de tentativas de integração.
+      - name: nu_tentativa_integracao_incompleto
+        description: Número de tentativas de integração com chamado incompleto.

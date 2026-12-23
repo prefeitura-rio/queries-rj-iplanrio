@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__chamado_vinculado
+    description: "**Descrição**: Vínculos entre chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: dt_insercao
+        description: Data e hora de inserção do vínculo.
+      - name: fl_aceito
+        description: Flag que indica se o vínculo foi aceito.
+      - name: fl_enviado
+        description: Flag que indica se o vínculo foi enviado.
+      - name: ic_vinculo
+        description: Indicador do tipo de vínculo entre os chamados.
+      - name: id_chamado_filho_fk
+        description: Chave estrangeira para o chamado filho.
+      - name: id_chamado_pai_fk
+        description: Chave estrangeira para o chamado pai.
+      - name: id_chamado_vinculado
+        description: Identificador único do vínculo entre chamados.
+        tests:
+          - not_null
+          - unique
+      - name: id_status_fk
+        description: Chave estrangeira para o status do vínculo.
+      - name: nu_reiteracoes
+        description: Número de reiterações do vínculo.
+      - name: nu_tentativa_integracao
+        description: Número de tentativas de integração.
