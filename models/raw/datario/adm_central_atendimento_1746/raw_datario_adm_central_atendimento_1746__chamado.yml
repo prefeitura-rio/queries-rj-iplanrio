@@ -35,10 +35,14 @@ models :
         description: 'Nome do subtipo do chamado.  Ex: Reparo de lâmpada apagada.'
       - name: status
         description: Status do chamado. Ex. Fechado com solução, aberto em andamento, pendente etc.
+      - name: coordenada_x
+        description: Coordenada X (leste) original do chamado (nu_coord_x), em UTM 23S. SAD69 até 2021 e SIRGAS 2000 a partir de 2022. Só é preenchida até 2022.
+      - name: coordenada_y
+        description: Coordenada Y (norte) original do chamado (nu_coord_y), em UTM 23S. SAD69 até 2021 e SIRGAS 2000 a partir de 2022. Só é preenchida até 2022.
       - name: longitude
-        description: Longitude do lugar do evento que motivou o chamado.
+        description: Longitude (SIRGAS 2000) do lugar do evento que motivou o chamado. Vem, nesta ordem, de coordenada_x/y convertida, do número de porta do IPP, da geocodificação de endereços de 2022 ou do ponto do logradouro no bairro do chamado (ver precisao_coordenada). Coordenadas fora do município do Rio são descartadas.
       - name: latitude
-        description: Latitude do lugar do evento que motivou o chamado.
+        description: Latitude (SIRGAS 2000) do lugar do evento que motivou o chamado. Vem, nesta ordem, de coordenada_x/y convertida, do número de porta do IPP, da geocodificação de endereços de 2022 ou do ponto do logradouro no bairro do chamado (ver precisao_coordenada). Coordenadas fora do município do Rio são descartadas.
       - name: data_alvo_finalizacao
         description: Data prevista para o atendimento do chamado. Caso prazo_tipo seja D fica em branco até o diagnóstico ser feito.
       - name: data_alvo_diagnostico
@@ -71,3 +75,15 @@ models :
         description: Data da ultima atualização
       - name: extracted_at
         description: Data e hora em que o registro foi extraído pelo Airbyte.
+      - name: precisao_coordenada
+        description: "Precisão de latitude/longitude: chamado (coordenada registrada no próprio chamado), numero_porta (endereço com número) ou logradouro (ponto do logradouro dentro do bairro do chamado). Nula quando não há coordenada."
+      - name: id_bairro_ipp
+        description: Identificador do bairro (mesma codificação do IPP e do 1746) onde a coordenada cai, pelos limites oficiais atuais do IPP. Quando não há coordenada, usa o id_bairro do chamado. Pode diferir de id_bairro, que vem do cadastro de endereços do 1746 e segue os limites vigentes quando o endereço foi cadastrado (ex. Barra Olímpica só aparece no 1746 a partir de 2025).
+      - name: nome_bairro_ipp
+        description: Nome oficial (IPP) do bairro de id_bairro_ipp.
+      - name: subprefeitura_ipp
+        description: Subprefeitura (IPP) do bairro de id_bairro_ipp.
+      - name: regiao_administrativa_ipp
+        description: Nome da região administrativa (IPP) do bairro de id_bairro_ipp.
+      - name: regiao_planejamento_ipp
+        description: Nome da região de planejamento (IPP) do bairro de id_bairro_ipp.

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__protocolo
+    description: "**Descrição**: View de protocolos do sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: ds_codigo_fk
+        description: Código do gerador de protocolo associado.
+      - name: dt_atualizacao
+        description: Data e hora da última atualização do protocolo.
+      - name: dt_fim
+        description: Data e hora de encerramento do protocolo.
+      - name: dt_inicio
+        description: Data e hora de abertura do protocolo.
+      - name: fl_solicitante_sigiloso
+        description: Flag que indica se o solicitante é sigiloso.
+      - name: id_pessoa_fk
+        description: Chave estrangeira para a pessoa solicitante.
+      - name: id_protocolo
+        description: Identificador único do protocolo.
+        tests:
+          - not_null
+          - unique
+      - name: id_submotivo_fk
+        description: Chave estrangeira para o submotivo.

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: raw_adm_central_atendimento_1746__categoria
+    description: "**Descrição**: Categorias de chamados no sistema 1746.\n**Frequência de atualização**: Diário\n**Órgão gestor dos dados**: SEGOVI\n"
+    columns:
+      - name: cd_externo
+        description: Código externo da categoria.
+      - name: fl_apenas_ouvidor
+        description: Flag que indica se a categoria é exclusiva de ouvidor.
+      - name: fl_ativo
+        description: Flag que indica se a categoria está ativa.
+      - name: fl_permite_siso
+        description: Flag que indica se a categoria permite integração com SISO.
+      - name: ic_tratamento
+        description: Indicador de tratamento da categoria.
+      - name: id_categoria
+        description: Identificador único da categoria.
+        tests:
+          - not_null
+          - unique
+      - name: no_categoria
+        description: Nome da categoria.
