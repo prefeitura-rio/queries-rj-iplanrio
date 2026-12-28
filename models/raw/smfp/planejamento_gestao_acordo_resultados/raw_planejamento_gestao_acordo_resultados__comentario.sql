@@ -12,4 +12,4 @@ SELECT
     SAFE_CAST(comentario AS STRING) as comentario,
     SAFE_CAST(usuarioRegistroID AS STRING) as numero_analista,
     SAFE_CAST(ordem as STRING) as ordem
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'VW_Comentario') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'VW_Comentario') }}
