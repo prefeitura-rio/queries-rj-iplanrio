@@ -13,4 +13,4 @@ SELECT
     SAFE_CAST(codigo_egpweb AS STRING) AS codigo_egpweb,
     SAFE_CAST(relacionada_meta_estrategica AS STRING) AS relacionada_meta_estrategica,
     SAFE_CAST(orgao_ar AS STRING) AS orgao_ar
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'metas_acordo_resultados_ordenacao') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'metas_acordo_resultados_ordenacao') }}

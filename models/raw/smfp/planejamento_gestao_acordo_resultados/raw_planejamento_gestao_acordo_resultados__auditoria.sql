@@ -46,4 +46,4 @@ SELECT
         SAFE_CAST (final_periodo_apurado AS STRING) AS DATE FORMAT 'DD/MM/YYYY'
     ) AS final_periodo_apurado,
     SAFE_CAST (numero_recomendacoes AS INT64) AS quantidade_recomendacoes
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'auditoria') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'auditoria') }}

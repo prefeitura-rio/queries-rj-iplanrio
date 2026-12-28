@@ -12,4 +12,4 @@ SELECT
     SAFE_CAST (descricao_ar AS STRING) AS legenda_chance_ar,
     SAFE_CAST (descricao_unificada_pe_ar AS STRING) AS legenda_chance_unificada,
     SAFE_CAST (caso AS INT64) AS caso
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'avaliacao_meta') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'avaliacao_meta') }}

@@ -1,9 +1,9 @@
 version: 2
 
 sources:
-  - name: planejamento_gestao_dashboard_metas_staging
+  - name: planejamento_gestao_acordo_resultados_staging
     database: rj-iplanrio
-    schema: planejamento_gestao_dashboard_metas_staging
+    schema: planejamento_gestao_acordo_resultados_staging
     tables:
       - name: acordo_resultado
       - name: auditoria

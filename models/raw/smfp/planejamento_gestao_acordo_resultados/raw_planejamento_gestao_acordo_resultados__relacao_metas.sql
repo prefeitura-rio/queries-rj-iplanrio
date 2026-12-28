@@ -17,4 +17,4 @@ SELECT
     SAFE_CAST(SAFE_CAST(ordem_meta_no_orgao AS FLOAT64) AS INT64) AS ordem_meta_no_orgao,
     SAFE_CAST(orgao_pe AS STRING) AS orgao_pe,
     SAFE_CAST(orgao_ar AS STRING) AS orgao_ar
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'relacao_metas') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'relacao_metas') }}
