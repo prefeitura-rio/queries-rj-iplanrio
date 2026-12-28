@@ -26,4 +26,4 @@ SELECT
     SAFE_CAST (
         REPLACE(bonificacao_maxima_sem_auditoria, ",", ".") AS FLOAT64
     ) AS bonificacao_maxima
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'formato_acordo') }} AS t
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'formato_acordo') }} AS t
