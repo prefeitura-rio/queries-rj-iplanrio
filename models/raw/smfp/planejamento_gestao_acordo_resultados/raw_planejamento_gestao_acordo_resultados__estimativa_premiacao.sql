@@ -1,5 +1,6 @@
 {{
     config(
+        materialized='view',
         alias='estimativa_premiacao'
     )
 }}

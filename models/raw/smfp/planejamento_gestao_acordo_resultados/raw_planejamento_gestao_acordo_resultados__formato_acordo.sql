@@ -1,5 +1,6 @@
 {{
     config(
+        materialized='view',
         alias='formato_acordo'
     )
 }}
