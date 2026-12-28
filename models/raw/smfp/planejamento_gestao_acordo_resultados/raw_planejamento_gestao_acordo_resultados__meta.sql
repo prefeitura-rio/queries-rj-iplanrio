@@ -10,7 +10,7 @@ SELECT
     SAFE_CAST(observacao AS STRING) observacao,
     SAFE_CAST(ordemOrgao AS INT64) ordem,
     SAFE_CAST(valorReferencia AS FLOAT64) referencia,
-    SAFE_CAST(dataReferencia AS DATE) data_referencia,
+    SAFE_CAST(dataReferencia AS STRING) data_referencia,
     SAFE_CAST(ano AS INT64) ano,
     SAFE_CAST(fonte AS STRING) fonte,
     SAFE_CAST(formula AS STRING) formula,
