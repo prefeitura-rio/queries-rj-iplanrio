@@ -23,4 +23,4 @@ SELECT
     SAFE_CAST (REPLACE(nota_final, ",", ".") AS FLOAT64) AS nota_final,
     SAFE_CAST (bonus_final AS FLOAT64) AS bonus_final,
     SAFE_CAST (valor_estimado_bonus AS FLOAT64) valor_estimado_bonus
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'acordo_resultado') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'acordo_resultado') }}
