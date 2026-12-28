@@ -57,4 +57,4 @@ CASE
     WHEN resultado_performance_2_prefeito = "Não" THEN FALSE
     ELSE NULL
 END as indicador_resultado_peformance_orgao_2
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'meta_desdobrada') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'meta_desdobrada') }}

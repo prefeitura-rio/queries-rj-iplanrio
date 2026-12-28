@@ -24,4 +24,4 @@ SELECT
     SAFE_CAST (avaliacao_egp AS BOOL) AS avaliacao_egp,
     SAFE_CAST (SAFE_CAST (tipo_recurso AS FLOAT64) AS INT64) AS tipo_recurso,
     SAFE_CAST (decisao_prefeito AS BOOL) AS indicador_decisao_recurso
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'recurso') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'recurso') }}
