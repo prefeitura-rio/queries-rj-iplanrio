@@ -1,5 +1,6 @@
 {{
     config(
+        materialized='view',
         alias='avaliacao_meta'
     )
 }}

@@ -1,5 +1,6 @@
 {{
     config(
+    materialized='view',
         alias='meta_desdobrada'
     )
 }}
