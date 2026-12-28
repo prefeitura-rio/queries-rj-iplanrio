@@ -1,5 +1,6 @@
 {{
     config(
+        materialized='view',
         alias='metas_planejamento_estrategico'
     )
 }}
