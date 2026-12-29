@@ -199,15 +199,8 @@ ranqueado as (
     from dedup
 ),
 
-publicada as (
-    select knowledge_article_id, version_number
-    from ranqueado
-    where publish_status = 'Online' and rn = 1
-),
-
--- Mantem todas as versoes publicadas (vigente + anteriores) + rascunho futuro
--- (versao maior que a publicada, ou rascunho de artigo nunca publicado).
--- Arquivado so quando nao ha publicado.
+-- Mantem so a versao vigente: a ultima Online de cada artigo. Draft, Archived e
+-- versoes Online anteriores ficam apenas no raw.
 selecionadas as (
     select
         r.id,
@@ -250,23 +243,13 @@ selecionadas as (
         r.last_modified_date,
         r._airbyte_extracted_at,
         r.ordem_versao,
-        r.rn,
-        case
-            when r.publish_status = 'Online'   and r.rn = 1  then 'Vigente'
-            when r.publish_status = 'Online'   and r.rn > 1  then 'Versao anterior'
-            when r.publish_status = 'Draft'    and r.rn = 1  then 'Rascunho'
-            when r.publish_status = 'Archived' and r.rn = 1  then 'Arquivado'
-        end                                          as situacao,
-        (r.publish_status = 'Online' and r.rn = 1)   as vigente,
-        (r.publish_status = 'Online' and r.rn > 1)   as versao_anterior,
-        (r.publish_status = 'Draft'  and r.rn = 1)   as rascunho
+        'Vigente'                                    as situacao,
+        true                                         as vigente,
+        false                                        as versao_anterior,
+        false                                        as rascunho
     from ranqueado r
-    left join publicada p   on p.knowledge_article_id = r.knowledge_article_id
-    where (r.publish_status = 'Online')
-       or (r.publish_status = 'Draft' and r.rn = 1
-           and (p.version_number is null or r.version_number > p.version_number))
-       or (r.publish_status = 'Archived' and r.rn = 1
-           and p.version_number is null)
+    where r.publish_status = 'Online'
+      and r.rn = 1
 ),
 
 servico as (
