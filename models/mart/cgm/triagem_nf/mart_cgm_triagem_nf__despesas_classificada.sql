@@ -167,6 +167,7 @@ SELECT
   od.valor_pago AS declaracao_pago_valor,
   od.data_emissao AS declaracao_emissao_data,
   od.data_pagamento AS declaracao_pagamento_data,
+  od.tipo_documento_nome AS declaracao_tipo_documento,
   epd.resultado_extracao_ia AS extracao_resultado,
   epd.pagina_nf_extracao_ia AS extracao_pagina,
   epd.tipo_documento_extracao_ia AS extracao_documento_tipo,

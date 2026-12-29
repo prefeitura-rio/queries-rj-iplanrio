@@ -31,6 +31,7 @@ select
     declaracao_pago_valor as declaracao_pago_valor_osinfo,
     declaracao_emissao_data as declaracao_emissao_data_osinfo,
     declaracao_pagamento_data,
+    declaracao_tipo_documento as declaracao_tipo_documento_osinfo,
 
     -- Dados da extração (Agente de IA)
     extracao_resultado as extracao_resultado_agente_ia,

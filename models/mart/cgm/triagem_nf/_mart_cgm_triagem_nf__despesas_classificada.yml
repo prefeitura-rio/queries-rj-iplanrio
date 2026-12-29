@@ -130,6 +130,11 @@ models:
         description: "Data de pagamento da despesa. Fonte: OSInfo."
         data_type: date
 
+      - name: declaracao_tipo_documento
+        description: "Descrição do tipo de documento declarado no OSInfo (ex.: Nota Fiscal). Fonte: OSInfo."
+        data_type: string
+        quote: true
+
       # Dados de Extração IA
       
       - name: extracao_resultado

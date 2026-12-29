@@ -140,3 +140,8 @@ models:
         description: "Nome da secretaria municipal contratante (ex.: Secretaria Municipal de Saúde)."
         data_type: string
         quote: true
+
+      - name: tipo_documento_nome
+        description: "Descrição do tipo de documento comprobatório declarado no OSInfo (ex.: Nota Fiscal)."
+        data_type: string
+        quote: true

@@ -34,6 +34,8 @@ sources:
         description: "Contratos de gestão"
       - name: administracao_unidade
         description: "Unidades e organizações da administração"
+      - name: tipo_documento
+        description: "Tipos de documentos comprobatórios das despesas declaradas no OSInfo"
 
   - name: brutos_bcadastro
     database: rj-iplanrio

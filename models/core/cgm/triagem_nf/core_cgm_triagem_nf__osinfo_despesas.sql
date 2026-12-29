@@ -54,6 +54,17 @@ WITH
   administracao_unidade AS (
     SELECT cod_unidade, nome_fantasia
     FROM {{ source("adm_contrato_gestao", "administracao_unidade") }}
+  ),
+
+  tipo_documento AS (
+    SELECT
+      CAST(id_tipo_documento AS STRING) AS id_tipo_documento,
+      TRIM(documento) AS tipo_documento_nome
+    FROM {{ source("adm_contrato_gestao", "tipo_documento") }}
+    QUALIFY ROW_NUMBER() OVER (
+      PARTITION BY CAST(id_tipo_documento AS STRING)
+      ORDER BY documento
+    ) = 1
   )
 
 SELECT
@@ -62,7 +73,8 @@ SELECT
   cs.periodo_vigencia_contrato,
   cs.secretaria AS secretaria_nome,
   org.nome_fantasia AS organizacao_nome,
-  uni.nome_fantasia AS unidade_nome
+  uni.nome_fantasia AS unidade_nome,
+  td.tipo_documento_nome
 FROM despesas_norm d
 LEFT JOIN contrato_secretaria cs
   USING (id_contrato)
@@ -70,6 +82,8 @@ LEFT JOIN administracao_unidade uni
   ON uni.cod_unidade = d.cod_unidade
 LEFT JOIN administracao_unidade org
   ON org.cod_unidade = d.cod_organizacao
+LEFT JOIN tipo_documento td
+  ON td.id_tipo_documento = CAST(d.id_tipo_documento AS STRING)
 -- TODO: 10.286 casos com `numero_documento` nulo, por ora ignorados na view:
 WHERE d.numero_documento IS NOT NULL
 -- TODO: 1.021 casos com `cnpj_cpf_normalizado` nulo, por ora ignorados na view:
