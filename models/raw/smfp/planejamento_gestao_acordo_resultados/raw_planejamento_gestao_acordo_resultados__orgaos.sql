@@ -17,4 +17,4 @@ SELECT
     SAFE_CAST(coluna_antiga_ordem_3 AS STRING) AS coluna_antiga_ordem_3,
     SAFE_CAST(balanco AS STRING) AS balanco,
     SAFE_CAST(orgao_ar AS STRING) AS orgao_ar
-FROM {{ source('planejamento_gestao_dashboard_metas_staging', 'orgaos') }}
+FROM {{ source('planejamento_gestao_acordo_resultados_staging', 'orgaos') }}
