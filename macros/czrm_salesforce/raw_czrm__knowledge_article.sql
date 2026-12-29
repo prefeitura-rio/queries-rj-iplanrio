@@ -21,6 +21,10 @@ select
     cast(ArticleCreatedById as string)         as article_created_by_id,
     datetime(FirstPublishedDate, 'UTC')        as first_published_date,
     datetime(LastPublishedDate, 'UTC')         as last_published_date,
+    cast(ArchivedById as string)               as archived_by_id,
+    datetime(ArchivedDate, 'UTC')              as archived_date,
+    cast(ArticleArchivedById as string)        as article_archived_by_id,
+    datetime(ArticleArchivedDate, 'UTC')       as article_archived_date,
     cast(VersionNumber as int64)               as version_number,
     cast(ValidationStatus as string)           as validation_status,
     datetime(NextReviewDate, 'UTC')            as next_review_date,
@@ -82,9 +86,5 @@ select
     cast(Titulo_do_Servico_Automatico__c as boolean) as use_service_name_as_title,
     datetime(_airbyte_extracted_at, 'UTC')     as _airbyte_extracted_at
 from {{ source(source_name, "Knowledge__kav") }}
-qualify row_number() over (
-    partition by KnowledgeArticleId
-    order by SystemModstamp desc, VersionNumber desc
-) = 1
 
 {% endmacro %}

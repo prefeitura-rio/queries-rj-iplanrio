@@ -638,6 +638,10 @@ Enviar e-mail aos membros
 Numero da porta separado do logradouro. Compatibilidade com SGRC.
 {% enddocs %}
 
+{% docs czrm_salesforce__col__block_duplicate_requests %}
+Bloqueia solicitações duplicadas da categoria (`Block_duplicate_requests__c`). O escopo da checagem está em `duplicate_scope`.
+{% enddocs %}
+
 {% docs czrm_salesforce__col__duplicate_scope %}
 Escopo do controle de duplicidade
 {% enddocs %}
@@ -1264,6 +1268,22 @@ Sobrenome
 
 {% docs czrm_salesforce__col__last_published_date %}
 Última publicação
+{% enddocs %}
+
+{% docs czrm_salesforce__col__archived_by_id %}
+Usuário que arquivou esta versão do artigo (`ArchivedById`).
+{% enddocs %}
+
+{% docs czrm_salesforce__col__archived_date %}
+Data em que esta versão do artigo foi arquivada (`ArchivedDate`), em UTC.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__article_archived_by_id %}
+Usuário que arquivou o artigo (`ArticleArchivedById`), valendo para todas as versões.
+{% enddocs %}
+
+{% docs czrm_salesforce__col__article_archived_date %}
+Data em que o artigo foi arquivado (`ArticleArchivedDate`), em UTC, valendo para todas as versões.
 {% enddocs %}
 
 {% docs czrm_salesforce__col__last_referenced_date %}
