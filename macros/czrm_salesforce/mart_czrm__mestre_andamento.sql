@@ -25,6 +25,7 @@ select
     u.name                                          as criado_por,
     a.is_visible_to_citizen                         as visivel_cidadao,
     {{ czrm_datetime_brasilia('a.publication_datetime') }} as publicado_em,
+    just.name                                       as justificativa,
     so.service_id                                   as servico_origem_id,
     so.servico_nome                                 as servico_origem,
     a.origin_service_category                       as config_categoria_origem_id,
@@ -54,6 +55,11 @@ left join (
     select id, name
     from {{ ref(ref_prefix ~ 'work_order_update_event') }}
 ) ev on a.event_name = ev.id
+left join (
+    select id, name
+    from {{ ref(ref_prefix ~ 'justification_catalog') }}
+    where not coalesce(is_deleted, false)
+) just on a.justification = just.id
 where not coalesce(a.is_deleted, false)
 
 {% endmacro %}
