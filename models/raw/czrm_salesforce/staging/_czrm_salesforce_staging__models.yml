@@ -3165,6 +3165,7 @@ models:
             combination_of_columns:
               - knowledge_article_id
               - language
+              - system_modstamp
     columns:
       - name: id
         description: '{{ doc("czrm_salesforce__col__id") }}'
