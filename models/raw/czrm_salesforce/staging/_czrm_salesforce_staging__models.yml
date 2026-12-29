@@ -3099,6 +3099,9 @@ models:
       - name: equivalence_max_window
         description: '{{ doc("czrm_salesforce__col__equivalence_max_window") }}'
         data_type: numeric
+      - name: block_duplicate_requests
+        description: '{{ doc("czrm_salesforce__col__block_duplicate_requests") }}'
+        data_type: boolean
       - name: duplicate_scope
         description: '{{ doc("czrm_salesforce__col__duplicate_scope") }}'
         data_type: string
@@ -3234,6 +3237,18 @@ models:
         data_type: datetime
       - name: last_published_date
         description: '{{ doc("czrm_salesforce__col__last_published_date") }}'
+        data_type: datetime
+      - name: archived_by_id
+        description: '{{ doc("czrm_salesforce__col__archived_by_id") }}'
+        data_type: string
+      - name: archived_date
+        description: '{{ doc("czrm_salesforce__col__archived_date") }}'
+        data_type: datetime
+      - name: article_archived_by_id
+        description: '{{ doc("czrm_salesforce__col__article_archived_by_id") }}'
+        data_type: string
+      - name: article_archived_date
+        description: '{{ doc("czrm_salesforce__col__article_archived_date") }}'
         data_type: datetime
       - name: version_number
         description: '{{ doc("czrm_salesforce__col__version_number") }}'

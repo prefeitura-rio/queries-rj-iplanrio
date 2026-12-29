@@ -63,6 +63,9 @@ models:
       - name: publicado_em
         data_type: datetime
         description: '{{ doc("czrm_salesforce__mart__col__publicado_em") }}'
+      - name: justificativa
+        data_type: string
+        description: '{{ doc("czrm_salesforce__mart__col__justificativa") }}'
       - name: servico_origem_id
         data_type: string
         description: '{{ doc("czrm_salesforce__mart__col__servico_origem_id") }}'
