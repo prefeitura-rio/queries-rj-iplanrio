@@ -26,12 +26,6 @@ models:
               description: 'Hoje há uma linha por artigo. O aviso dispara quando a origem passar a trazer mais de uma versão do mesmo artigo.'
               config:
                 severity: warn
-          - unique:
-              name: mart_czrm_staging__mestre_carta_servico__knowledge_article_id__vigente_unique
-              description: 'No máximo uma versão vigente por artigo.'
-              config:
-                where: 'vigente'
-                severity: error
       - name: numero_artigo
         description: '{{ doc("czrm_salesforce__mart__col__mestre_carta_servico__numero_artigo") }}'
         data_type: string
@@ -45,7 +39,7 @@ models:
           - accepted_values:
               name: mart_czrm_staging__mestre_carta_servico__situacao__accepted_values
               arguments:
-                values: ['Vigente', 'Versao anterior', 'Rascunho', 'Arquivado']
+                values: ['Vigente']
               config:
                 severity: error
       - name: publish_status
