@@ -46,6 +46,7 @@ renamed as (
         {{ adapter.quote("Situacao") }},
         {{ adapter.quote("Cod_Ult_Mov") }},
         {{ adapter.quote("Ult_Movimentacao") }},
+        {{adapter.quote ("Data_mov")}},
         {{ adapter.quote("Tot_Aluno") }},
         SAFE_CAST({{ adapter.quote("alu_id") }} AS STRING) AS {{ adapter.quote("alu_id") }},
         SAFE_CAST({{ adapter.quote("tur_id") }} AS STRING) AS {{ adapter.quote("tur_id") }},
