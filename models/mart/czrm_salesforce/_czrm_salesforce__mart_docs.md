@@ -7,7 +7,7 @@ Tabela mestra de ordens de serviço: 1 linha por OS, com o protocolo desnormaliz
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__mestre_carta_servico %}
-Carta de serviço do portal. 1 linha por versão de artigo do tipo `Carta_de_Servico` (`Knowledge__kav`), sem versões duplicadas e sem registros deletados. Mantém todas as versões publicadas (a vigente e as anteriores), o rascunho mais recente quando é posterior à versão publicada ou o artigo nunca foi publicado, e o arquivado mais recente só quando não há versão publicada. Datas e horas em horário de Brasília (America/Sao_Paulo), convertidas do UTC que o raw `knowledge_article` grava.
+Carta de serviço do portal. 1 linha por artigo do tipo `Carta_de_Servico` (`Knowledge__kav`), só com a versão vigente (a última versão Online, sem duplicadas e sem registros deletados). Rascunhos (Draft), arquivados (Archived) e versões Online anteriores ficam apenas no raw `knowledge_article`. Datas e horas em horário de Brasília (America/Sao_Paulo), convertidas a partir do raw, que está em UTC.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__mestre_pesquisa_satisfacao %}
@@ -391,7 +391,7 @@ Id da versão do artigo (`Knowledge__kav.Id`). Chave da linha.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__knowledge_article_id %}
-Id do artigo (`KnowledgeArticleId`), estável entre versões. Use para juntar a versão vigente com o rascunho futuro.
+Id do artigo (`KnowledgeArticleId`), estável entre versões. Chave de negócio: há uma linha por artigo.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__numero_artigo %}
@@ -403,27 +403,27 @@ Número da versão (`VersionNumber`).
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__situacao %}
-Classificação da versão: `Vigente` (última versão Online), `Versao anterior` (demais versões Online), `Rascunho` (último Draft, quando posterior à versão publicada ou quando não há versão publicada) ou `Arquivado` (último Archived, quando não há versão Online).
+Sempre `Vigente`, pois a mart só traz a última versão Online. Mantida por compatibilidade.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__publish_status %}
-Status de publicação no Salesforce (`PublishStatus`): Online, Draft ou Archived.
+Status de publicação no Salesforce (`PublishStatus`). Sempre `Online`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__vigente %}
-Verdadeiro na última versão Online do artigo (`situacao` = `Vigente`).
+Sempre verdadeiro, pois a mart só traz a versão vigente (última Online). Mantida por compatibilidade com consultas que filtram `where vigente`.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__versao_anterior %}
-Verdadeiro nas versões Online que não são a última (`situacao` = `Versao anterior`).
+Sempre falso: versões Online anteriores ficam só no raw. Mantida por compatibilidade.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__rascunho %}
-Verdadeiro no último Draft selecionado (`situacao` = `Rascunho`).
+Sempre falso: rascunhos (Draft) ficam só no raw. Mantida por compatibilidade.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__ordem_versao %}
-Posição da versão entre todas as versões do artigo (Online, Draft e Archived, sem duplicadas), em ordem decrescente de `versao`: 1 = maior número de versão. Pode ter saltos, porque versões não selecionadas pela mart ficam de fora da tabela.
+Posição da versão vigente entre todas as versões do artigo (Online, Draft e Archived, sem duplicadas), em ordem decrescente de `versao`: 1 = maior número de versão. Maior que 1 quando existe rascunho ou versão arquivada mais nova que a vigente.
 {% enddocs %}
 
 {% docs czrm_salesforce__mart__col__mestre_carta_servico__idioma %}
@@ -868,4 +868,8 @@ Número do protocolo da OS de origem no formato oficial (`Protocolo_Texto__c`, e
 
 {% docs czrm_salesforce__mart__col__descricao_os_origem %}
 Descrição (`WorkOrder.Description`) da OS de origem.
+{% enddocs %}
+
+{% docs czrm_salesforce__mart__col__justificativa %}
+Nome da justificativa do órgão (`Justification_Catalog__c.Name`), ligada pelo campo `Justification__c` do andamento. Nulo quando o andamento não tem justificativa.
 {% enddocs %}

@@ -25,6 +25,7 @@ select
     cast(Equivalence_Mechanism__c as string)   as equivalence_mechanism,
     cast(Equivalence_Radius__c as numeric)     as equivalence_radius,
     cast(Equivalence_Max_Window__c as numeric) as equivalence_max_window,
+    cast(Block_duplicate_requests__c as boolean) as block_duplicate_requests,
     cast(Duplicate_Scope__c as string)         as duplicate_scope,
     cast(Routing_Type__c as string)            as routing_type,
     cast(Transfer_SLA_Block_Percent__c as numeric) as transfer_sla_block_percent,
